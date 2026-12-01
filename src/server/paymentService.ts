@@ -33,6 +33,9 @@ export class KonnectFestPaymentService {
         }
 
         if (verifiedAmount <= 0) {
+            verifiedAmount = parseFloat(paymentGr.getValue('requested_amount') || '0')
+        }
+        if (verifiedAmount <= 0) {
             return { success: false, message: 'Verified amount must be positive.' }
         }
 
@@ -64,7 +67,7 @@ export class KonnectFestPaymentService {
         let walletRes
 
         if (payType === 'initial_registration') {
-            // Update registration status to verified
+            // Update registration status to verified (Organizer creates wallet next)
             const regGr = new GlideRecord('x_2327324_konnect_registration')
             regGr.addQuery('participant', paymentGr.getValue('participant'))
             regGr.addQuery('event', paymentGr.getValue('event'))
@@ -75,11 +78,24 @@ export class KonnectFestPaymentService {
                 regGr.update()
             }
 
-            // Provision or activate participant user identity
+            // Mark participant as verified (ready for Organizer wallet creation)
+            const partGr = new GlideRecord('x_2327324_konnect_participant')
+            if (partGr.get(paymentGr.getValue('participant'))) {
+                partGr.setValue('status', 'verified')
+                partGr.setValue('verification_date', new GlideDateTime().getValue())
+                if (!partGr.getValue('access_password')) {
+                    partGr.setValue('access_password', String(Math.floor(100000 + Math.random() * 900000)))
+                }
+                partGr.update()
+            }
+
+            // Provision user identity
             KonnectFestPaymentService.provisionParticipantAccount(paymentGr.getValue('participant'))
 
-            // Credit wallet
-            walletRes = KonnectFestWalletService.initializeWalletFromPayment(paymentSysId)
+            walletRes = {
+                message: 'Registration fee verified! Ready for Organizer to create wallet and send credentials.',
+                walletSysId: '',
+            }
         } else {
             // Top-up payment credit
             walletRes = KonnectFestWalletService.creditTopUpPayment(paymentSysId)

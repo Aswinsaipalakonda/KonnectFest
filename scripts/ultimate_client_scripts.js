@@ -394,16 +394,23 @@ function renderParticipantsTable(list) {
 
     var html = '';
     list.forEach(function(p) {
-        var stClass = p.status === 'verified' || p.status === 'active' ? 'status-active' : 'status-pending';
-        var stLabel = p.status === 'verified' || p.status === 'active' ? 'Verified & Active' : 'Fee Pending';
+        var st = p.status || 'pending_verification';
+        var stClass = st === 'active' ? 'status-active' : (st === 'verified' ? 'status-pending' : 'status-closed');
+        var stLabel = st === 'active' ? 'Active (Wallet Ready)' : (st === 'verified' ? 'Finance Verified' : 'Fee Pending');
+        var actionCell = st === 'active'
+            ? '<code>' + escapeHtml(p.access_password || 'Sent') + '</code>'
+            : (st === 'verified'
+                ? '<button class="sn-btn sn-btn-emerald" style="padding:4px 10px; font-size:11px;" data-pid="' + p.sys_id + '" onclick="createSingleWallet(this.dataset.pid)">+ Create Wallet</button>'
+                : '<span style="color:#94a3b8; font-size:11px;">Awaiting Finance</span>');
+
         html += '<tr>' +
             '<td><strong>' + escapeHtml(p.full_name) + '</strong></td>' +
             '<td style="color:#0284c7;">' + escapeHtml(p.email) + '</td>' +
             '<td>' + escapeHtml(p.phone || '-') + '</td>' +
             '<td>' + escapeHtml(p.event || '-') + '</td>' +
-            '<td><strong>₹' + (p.initial_wallet_amount || 300) + '</strong></td>' +
+            '<td><strong>₹' + (p.initial_wallet_amount || 0) + '</strong></td>' +
             '<td><span class="badge-status ' + stClass + '">' + stLabel + '</span></td>' +
-            '<td><code>' + escapeHtml(p.access_password || '123456') + '</code></td>' +
+            '<td>' + actionCell + '</td>' +
         '</tr>';
     });
     tbody.innerHTML = html;
@@ -888,7 +895,9 @@ function submitModalOnboardStall() {
         headers: getAuthHeaders(),
         body: JSON.stringify({
             action: 'create',
+            name: brand,
             business_name: brand,
+            event_sys_id: activeEventSysId,
             stall_number: stallNo,
             category: cat,
             contact_person: contact,
@@ -905,6 +914,24 @@ function submitModalOnboardStall() {
     })
     .catch(function(err) {
         showToast('Error onboarding stall: ' + err.message, 'error');
+    });
+}
+
+function createSingleWallet(partSysId) {
+    fetch('/api/x_2327324_konnect/konnectfest/organizer/bulk-allocate', {
+        credentials: 'omit',
+        method: 'POST',
+        headers: getAuthHeaders(),
+        body: JSON.stringify({ event_sys_id: activeEventSysId, participant_sys_id: partSysId })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(res) {
+        var d = res.result || res;
+        showToast(d.message || 'Wallet created and welcome email sent!', d.success ? 'success' : 'error');
+        loadOverview();
+    })
+    .catch(function(err) {
+        showToast('Wallet creation error: ' + err.message, 'error');
     });
 }
 
@@ -1185,10 +1212,10 @@ function copyModalUtr() {
 
 function approveFromModal() {
     if (!activeProofItem) return;
-    if (activeProofItem.registration_number || activeProofItem.full_name) {
-        verifyRegistration(activeProofItem.sys_id);
+    if (activeProofItem.type === 'initial_registration') {
+        verifyRegistration(activeProofItem.payment_sys_id || activeProofItem.sys_id);
     } else {
-        verifyPayment(activeProofItem.sys_id);
+        verifyPayment(activeProofItem.payment_sys_id || activeProofItem.sys_id);
     }
     closeProofModal();
 }
@@ -1199,17 +1226,17 @@ function rejectFromModal() {
     closeProofModal();
 }
 
-function verifyRegistration(sysId) {
+function verifyRegistration(paymentSysId) {
     fetch('/api/x_2327324_konnect/konnectfest/finance/verify-payment', {
         credentials: 'omit',
         method: 'POST',
         headers: getAuthHeaders(),
-        body: JSON.stringify({ registration_sys_id: sysId })
+        body: JSON.stringify({ payment_sys_id: paymentSysId })
     })
     .then(function(r) { return r.json(); })
     .then(function(res) {
         var d = res.result || res;
-        showToast(d.message || 'Registration verified! Account activated.', 'success');
+        showToast(d.message || 'Registration verified! Organizer can now create wallet.', d.success ? 'success' : 'error');
         loadFinanceQueues();
     })
     .catch(function(err) {
