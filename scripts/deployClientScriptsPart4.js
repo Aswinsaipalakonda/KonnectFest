@@ -413,7 +413,7 @@ function renderTopUpQR() {
     var amt = parseFloat(document.getElementById('topUpAmount').value || '500');
     var area = document.getElementById('topUpQrArea');
     var box = document.getElementById('topUpQrContainer');
-    if (area &amp;&amp; box) {
+    if (area && box) {
         area.style.display = 'block';
         box.innerHTML = '';
         var npci = 'upi://pay?pa=9849600480@ybl&amp;pn=KonnectFest&amp;am=' + amt.toFixed(2) + '&amp;cu=INR&amp;tn=TOPUP';
@@ -515,7 +515,7 @@ function loadParticipantDashboard() {
             document.getElementById('dispCouponsBal').textContent = (d.wallet.available_balance || 0) + ' Coupons';
         }
         var container = document.getElementById('pTxList');
-        if (container &amp;&amp; d.transactions &amp;&amp; d.transactions.length > 0) {
+        if (container && d.transactions && d.transactions.length > 0) {
             var html = '';
             d.transactions.forEach(function(tx) {
                 html += '<div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--sn-border);">' +
@@ -746,7 +746,7 @@ function startPollingForPayment() {
         .then(function(res) {
             var d = res.result || res;
             if (d.recentTransactions) {
-                var found = d.recentTransactions.find(function(t) { return t.sys_id === activeQrTxSysId &amp;&amp; t.status === 'success'; });
+                var found = d.recentTransactions.find(function(t) { return t.sys_id === activeQrTxSysId && t.status === 'success'; });
                 if (found) {
                     clearInterval(poller);
                     if (qrCountdownInterval) clearInterval(qrCountdownInterval);
@@ -772,7 +772,7 @@ function loadVendorDashboard() {
         }
         var totalCoupons = 0;
         var tbody = document.getElementById('vendorSalesBody');
-        if (tbody &amp;&amp; d.recentTransactions &amp;&amp; d.recentTransactions.length > 0) {
+        if (tbody && d.recentTransactions && d.recentTransactions.length > 0) {
             var html = '';
             d.recentTransactions.forEach(function(tx) {
                 totalCoupons += (tx.amount || 0);
