@@ -100,56 +100,31 @@ function renderOrganizerData(d) {
     var dashSel = document.getElementById('dashEventSelect');
     var editSel = document.getElementById('editEventSelector');
 
-    if (events.length > 0) {
+    if (events.length === 0) {
+        if (dashSel) dashSel.innerHTML = '<option value="">No events yet</option>';
+        var heroEmpty = document.getElementById('heroEventTitle');
+        if (heroEmpty) heroEmpty.textContent = 'No Events Created Yet';
+    } else {
         if (!activeEventSysId) {
-            // Find active or take first
             var act = events.find(function(e) { return e.state === 'active' || e.state === 'registration_open'; });
             activeEventSysId = act ? act.sys_id : events[0].sys_id;
         }
-
         if (dashSel) {
-            var prevVal = dashSel.value;
             dashSel.innerHTML = '';
             events.forEach(function(ev) {
                 var opt = document.createElement('option');
                 opt.value = ev.sys_id;
-                opt.textContent = ev.name + (ev.state === 'active' ? ' (Active)' : (ev.state === 'registration_open' ? ' (Open)' : ''));
+                opt.textContent = ev.name + (ev.state === 'active' ? ' (Active)' : (ev.state === 'registration_open' ? ' (Open)' : ' (' + ev.state + ')'));
                 if (ev.sys_id === activeEventSysId) opt.selected = true;
                 dashSel.appendChild(opt);
             });
         }
-
-        if (editSel) {
-            var prevEditVal = editSel.value;
-            editSel.innerHTML = '<option value="">-- Choose Event to Edit --</option>';
-            events.forEach(function(ev) {
-                var opt = document.createElement('option');
-                opt.value = ev.sys_id;
-                opt.textContent = ev.name;
-                if (ev.sys_id === activeEventSysId) opt.selected = true;
-                editSel.appendChild(opt);
-            });
-        }
-
-        // Active Event Details for Header & Edit Form
         var currentEv = events.find(function(e) { return e.sys_id === activeEventSysId; }) || events[0];
         var heroTitle = document.getElementById('heroEventTitle');
         if (heroTitle) heroTitle.textContent = currentEv.name;
-
-        if (!isFormFieldFocused) {
-            var inName = document.getElementById('fEvName');
-            if (inName) inName.value = currentEv.name || '';
-            var inFee = document.getElementById('fEvFee');
-            if (inFee) inFee.value = currentEv.registration_fee !== undefined ? currentEv.registration_fee : 300;
-            var inUpi = document.getElementById('fEvUpi');
-            if (inUpi) inUpi.value = currentEv.upi_id || '';
-            var inPayee = document.getElementById('fEvPayee');
-            if (inPayee) inPayee.value = currentEv.upi_payee_name || '';
-            var inState = document.getElementById('fEvState');
-            if (inState) inState.value = currentEv.state || 'registration_open';
-            var inDesc = document.getElementById('fEvDesc');
-            if (inDesc) inDesc.value = currentEv.description || '';
-        }
+    }
+    if (!isFormFieldFocused) {
+        renderEventCards(events);
     }
 
     // 2. Dynamic Real KPIs (NO FALSY HARDCODED NUMBERS!)
@@ -546,6 +521,157 @@ function renderAuditTable(list) {
         '</tr>';
     });
     tbody.innerHTML = html;
+}
+
+
+var walletList = [];
+
+function renderEventCards(events) {
+    var grid = document.getElementById('eventCardsGrid');
+    if (!grid) return;
+    if (!events || events.length === 0) {
+        grid.innerHTML = '<div class="event-card-item" style="grid-column:1/-1; text-align:center; padding:36px;">' +
+            '<p style="color:#64748b; font-size:14px; margin-bottom:12px;">No festival events created yet.</p>' +
+            '<button class="sn-btn sn-btn-primary" onclick="openCreateEventModal()">+ Create First Event</button>' +
+        '</div>';
+        return;
+    }
+
+    var html = '';
+    events.forEach(function(ev) {
+        var isActive = ev.state === 'active';
+        var lifecycleVal = isActive ? 'registration_open' : (ev.state || 'draft');
+        var badgeCls = isActive ? 'status-active' : (ev.state === 'registration_open' ? 'status-pending' : 'status-closed');
+        var badgeTxt = isActive ? 'ACTIVE (ON)' : (ev.state || 'draft').replace(/_/g, ' ').toUpperCase();
+
+        html += '<div class="event-card-item">' +
+            '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; cursor:pointer;" onclick="openEditEventModal(\'' + ev.sys_id + '\')">' +
+                '<div>' +
+                    '<h3 style="font-size:16px; font-weight:700; color:#0f172a; margin-bottom:2px;">' + escapeHtml(ev.name) + '</h3>' +
+                    '<span style="font-size:11px; color:#0284c7; font-weight:600;">Click card to edit details ✎</span>' +
+                '</div>' +
+                '<span class="badge-status ' + badgeCls + '">' + escapeHtml(badgeTxt) + '</span>' +
+            '</div>' +
+            '<div style="font-size:12px; color:#475569; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:10px;">' +
+                '<div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Reg Fee:</span><strong>' + formatINR(ev.registration_fee || 0) + '</strong></div>' +
+                '<div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Receiving UPI:</span><code>' + escapeHtml(ev.upi_id || '-') + '</code></div>' +
+                '<div style="display:flex; justify-content:space-between;"><span>Payee Name:</span><strong>' + escapeHtml(ev.upi_payee_name || '-') + '</strong></div>' +
+            '</div>' +
+            '<div class="form-grid-2" style="gap:10px;">' +
+                '<div>' +
+                    '<label class="form-label" style="font-size:11px;">Lifecycle Status</label>' +
+                    '<select id="cardLife_' + ev.sys_id + '" class="sn-select" style="width:100%; font-size:12px;" onfocus="onFormFieldFocus()" onblur="onFormFieldBlur()">' +
+                        '<option value="draft"' + (lifecycleVal === 'draft' ? ' selected' : '') + '>Draft</option>' +
+                        '<option value="registration_open"' + (lifecycleVal === 'registration_open' ? ' selected' : '') + '>Open Registrations</option>' +
+                        '<option value="completed"' + (lifecycleVal === 'completed' ? ' selected' : '') + '>Complete (Refunds)</option>' +
+                        '<option value="closed"' + (lifecycleVal === 'closed' ? ' selected' : '') + '>Closed</option>' +
+                    '</select>' +
+                '</div>' +
+                '<div>' +
+                    '<label class="form-label" style="font-size:11px;">Active Status</label>' +
+                    '<select id="cardActive_' + ev.sys_id + '" class="sn-select" style="width:100%; font-size:12px;" onfocus="onFormFieldFocus()" onblur="onFormFieldBlur()">' +
+                        '<option value="off"' + (!isActive ? ' selected' : '') + '>OFF</option>' +
+                        '<option value="on"' + (isActive ? ' selected' : '') + '>ON (Active)</option>' +
+                    '</select>' +
+                '</div>' +
+            '</div>' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:4px;">' +
+                '<button class="sn-btn sn-btn-secondary" style="flex:1; justify-content:center; font-size:12px;" onclick="openEditEventModal(\'' + ev.sys_id + '\')">✎ Edit Details</button>' +
+                '<button class="sn-btn sn-btn-primary" style="flex:1; justify-content:center; font-size:12px;" onclick="saveEventCard(\'' + ev.sys_id + '\')">Save</button>' +
+            '</div>' +
+        '</div>';
+    });
+    grid.innerHTML = html;
+}
+
+function openEditEventModal(evSysId) {
+    var events = (currentOverviewData && currentOverviewData.events) || [];
+    var ev = events.find(function(e) { return e.sys_id === evSysId; });
+    if (!ev) return;
+    document.getElementById('editEvSysId').value = ev.sys_id;
+    document.getElementById('editEvName').value = ev.name || '';
+    document.getElementById('editEvFee').value = ev.registration_fee !== undefined ? ev.registration_fee : 300;
+    document.getElementById('editEvUpi').value = ev.upi_id || '';
+    document.getElementById('editEvPayee').value = ev.upi_payee_name || '';
+    document.getElementById('editEvDesc').value = ev.description || '';
+    openModal('modalEditEvent');
+}
+
+function submitModalEditEvent() {
+    var evId = document.getElementById('editEvSysId').value;
+    var name = (document.getElementById('editEvName').value || '').trim();
+    var fee = parseFloat(document.getElementById('editEvFee').value) || 0;
+    var upi = (document.getElementById('editEvUpi').value || '').trim();
+    var payee = (document.getElementById('editEvPayee').value || '').trim();
+    var desc = (document.getElementById('editEvDesc').value || '').trim();
+
+    if (!name || !upi || !payee) {
+        return showToast('Event Name, Receiving UPI ID, and Payee Name are required.', 'error');
+    }
+
+    fetch('/api/x_2327324_konnect/konnectfest/organizer/event', {
+        credentials: 'omit',
+        method: 'POST',
+        headers: getAuthHeaders(),
+        body: JSON.stringify({
+            action: 'update_event',
+            event_sys_id: evId,
+            name: name,
+            registration_fee: fee,
+            upi_id: upi,
+            upi_payee_name: payee,
+            description: desc
+        })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(res) {
+        var d = res.result || res;
+        closeModal('modalEditEvent');
+        showToast(d.message || 'Event details updated!', d.success ? 'success' : 'error');
+        isFormFieldFocused = false;
+        loadOverview();
+    })
+    .catch(function(err) {
+        showToast('Update failed: ' + err.message, 'error');
+    });
+}
+
+function saveEventCard(evSysId) {
+    var lifeSel = document.getElementById('cardLife_' + evSysId);
+    var actSel = document.getElementById('cardActive_' + evSysId);
+    var targetState = (actSel && actSel.value === 'on') ? 'active' : (lifeSel ? lifeSel.value : 'registration_open');
+
+    fetch('/api/x_2327324_konnect/konnectfest/organizer/event', {
+        credentials: 'omit',
+        method: 'POST',
+        headers: getAuthHeaders(),
+        body: JSON.stringify({
+            action: 'update_event',
+            event_sys_id: evSysId,
+            state: targetState
+        })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(res) {
+        var d = res.result || res;
+        showToast('Event status saved: ' + targetState, d.success ? 'success' : 'error');
+        isFormFieldFocused = false;
+        loadOverview();
+    })
+    .catch(function(err) {
+        showToast('Save error: ' + err.message, 'error');
+    });
+}
+
+function filterWallets(q) {
+    q = (q || '').toLowerCase().trim();
+    var list = (currentOverviewData && currentOverviewData.wallets) || [];
+    if (!q) return renderWalletsTable(list);
+    var filtered = list.filter(function(w) {
+        return (w.wallet_id || '').toLowerCase().includes(q) ||
+               (w.participant || '').toLowerCase().includes(q);
+    });
+    renderWalletsTable(filtered);
 }
 
 function onDashEventChange(val) {

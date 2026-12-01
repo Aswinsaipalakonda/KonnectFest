@@ -9,7 +9,7 @@ const logoDataUri = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAMC
 // ==============================================================
 const registerClientScript = `
 var createdPaymentId = '';
-var selectedRegFee = 300;
+var selectedRegFee = 0;
 var proofBase64 = '';
 
 function safeFetch(url, options) {
@@ -36,14 +36,63 @@ function showToast(msg, type) {
 
 function onEventSelectChange(sel) {
     var opt = sel.options[sel.selectedIndex];
-    if (opt) {
-        selectedRegFee = parseFloat(opt.getAttribute('data-fee') || '300');
+    if (opt && opt.value) {
+        selectedRegFee = parseFloat(opt.getAttribute('data-fee') || '0');
         var dFee = document.getElementById('dispRegFee');
         if (dFee) dFee.textContent = '₹' + selectedRegFee.toFixed(2);
         var qAmt = document.getElementById('qrDispAmt');
         if (qAmt) qAmt.textContent = '₹' + selectedRegFee.toFixed(2);
+    } else {
+        selectedRegFee = 0;
+        var dFee2 = document.getElementById('dispRegFee');
+        if (dFee2) dFee2.textContent = '₹0.00';
     }
 }
+
+function loadPublicEvents() {
+    safeFetch('/api/x_2327324_konnect/konnectfest/public/events')
+    .then(function(r) { return r.json(); })
+    .then(function(res) {
+        var d = res.result || res;
+        var events = d.events || [];
+        var sel = document.getElementById('rEvent');
+        var btn = document.getElementById('btnProceed');
+        if (!sel) return;
+        sel.innerHTML = '';
+        if (events.length === 0) {
+            var emptyOpt = document.createElement('option');
+            emptyOpt.value = '';
+            emptyOpt.textContent = 'No active events open for registration yet';
+            sel.appendChild(emptyOpt);
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = 'Registrations Currently Closed';
+            }
+            onEventSelectChange(sel);
+            return;
+        }
+        events.forEach(function(ev) {
+            var opt = document.createElement('option');
+            opt.value = ev.sys_id;
+            opt.setAttribute('data-fee', ev.registration_fee || 0);
+            opt.textContent = ev.name + ' (' + (ev.state === 'active' ? 'Active' : 'Registration Open') + ')';
+            sel.appendChild(opt);
+        });
+        if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Proceed to Registration Fee Payment →';
+        }
+        onEventSelectChange(sel);
+    })
+    .catch(function() {
+        var sel = document.getElementById('rEvent');
+        if (sel) sel.innerHTML = '<option value="">Unable to load events</option>';
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    loadPublicEvents();
+});
 
 function handleProofFileSelected(event) {
     var file = event.target.files[0];
