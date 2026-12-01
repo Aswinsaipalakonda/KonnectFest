@@ -545,7 +545,7 @@ function renderEventCards(events) {
         var badgeTxt = isActive ? 'ACTIVE (ON)' : (ev.state || 'draft').replace(/_/g, ' ').toUpperCase();
 
         html += '<div class="event-card-item">' +
-            '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; cursor:pointer;" onclick="openEditEventModal(\'' + ev.sys_id + '\')">' +
+            '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; cursor:pointer;" data-ev-id="' + ev.sys_id + '" onclick="openEditEventModal(this.dataset.evId)">' +
                 '<div>' +
                     '<h3 style="font-size:16px; font-weight:700; color:#0f172a; margin-bottom:2px;">' + escapeHtml(ev.name) + '</h3>' +
                     '<span style="font-size:11px; color:#0284c7; font-weight:600;">Click card to edit details ✎</span>' +
@@ -576,8 +576,8 @@ function renderEventCards(events) {
                 '</div>' +
             '</div>' +
             '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:4px;">' +
-                '<button class="sn-btn sn-btn-secondary" style="flex:1; justify-content:center; font-size:12px;" onclick="openEditEventModal(\'' + ev.sys_id + '\')">✎ Edit Details</button>' +
-                '<button class="sn-btn sn-btn-primary" style="flex:1; justify-content:center; font-size:12px;" onclick="saveEventCard(\'' + ev.sys_id + '\')">Save</button>' +
+                '<button class="sn-btn sn-btn-secondary" style="flex:1; justify-content:center; font-size:12px;" data-ev-id="' + ev.sys_id + '" onclick="openEditEventModal(this.dataset.evId)">✎ Edit Details</button>' +
+                '<button class="sn-btn sn-btn-primary" style="flex:1; justify-content:center; font-size:12px;" data-ev-id="' + ev.sys_id + '" onclick="saveEventCard(this.dataset.evId)">Save</button>' +
             '</div>' +
         '</div>';
     });
