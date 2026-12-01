@@ -232,3 +232,49 @@ export const aclSettlementWrite = Acl({
     roles: [roleFinancer, roleOrganizerAdmin],
     description: 'Allow Financers and Organizers to manage settlements',
 })
+
+// 12. UI PAGE ACLS
+export const aclUiPageRegister = Acl({
+    $id: Now.ID['acl_uipage_register'],
+    type: 'ui_page',
+    name: 'x_2327324_konnect_register',
+    operation: 'read',
+    roles: ['public'],
+    description: 'Allow public access to Attendee Registration Page',
+})
+
+export const aclUiPageParticipant = Acl({
+    $id: Now.ID['acl_uipage_participant'],
+    type: 'ui_page',
+    name: 'x_2327324_konnect_participant_portal',
+    operation: 'read',
+    roles: ['public'],
+    description: 'Allow public access to Participant Mobile Portal (authenticated via Email+PIN/OTP)',
+})
+
+export const aclUiPageOrganizer = Acl({
+    $id: Now.ID['acl_uipage_organizer'],
+    type: 'ui_page',
+    name: 'x_2327324_konnect_organizer_dashboard',
+    operation: 'read',
+    roles: [roleOrganizerAdmin],
+    description: 'Allow Organizer/Admin to access Organizer Command Center',
+})
+
+export const aclUiPageFinance = Acl({
+    $id: Now.ID['acl_uipage_finance'],
+    type: 'ui_page',
+    name: 'x_2327324_konnect_financer_workspace',
+    operation: 'read',
+    roles: [roleFinancer, roleOrganizerAdmin],
+    description: 'Allow Financers and Organizers to access Finance Workspace',
+})
+
+export const aclUiPageVendor = Acl({
+    $id: Now.ID['acl_uipage_vendor'],
+    type: 'ui_page',
+    name: 'x_2327324_konnect_vendor_workspace',
+    operation: 'read',
+    roles: [roleVendor, roleOrganizerAdmin],
+    description: 'Allow Vendors and Organizers to access Vendor POS Terminal',
+})

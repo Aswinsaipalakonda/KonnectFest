@@ -214,6 +214,101 @@ function renderOrganizerData(d) {
 
     // 10. Audit Log View
     renderAuditTable(d.auditLogs || []);
+
+    // 11. Dynamic Hourly Trend & AI Insights & Coupon Recipients
+    renderHourlyTrend(d.hourlyTrend || []);
+    renderAiInsights(d.aiInsights || []);
+    populateCouponRecipients(d.registrations || []);
+}
+
+function renderHourlyTrend(trend) {
+    var box = document.getElementById('trendBarsBox');
+    if (!box) return;
+    var maxC = 0;
+    trend.forEach(function(b) { if ((b.count || 0) > maxC) maxC = b.count; });
+    if (maxC === 0) {
+        box.innerHTML = '<div style="width:100%; text-align:center; color:#94a3b8; font-size:12px; align-self:center;">No completed coupon transactions recorded yet. Bars will populate live as purchases occur.</div>';
+        return;
+    }
+    var html = '';
+    trend.forEach(function(b) {
+        var pct = Math.max(6, Math.round(((b.count || 0) / maxC) * 100));
+        var col = (b.count === maxC) ? '#0284c7' : '#38bdf8';
+        html += '<div class="trend-col" title="' + escapeHtml(b.label) + ': ' + (b.count || 0) + ' transactions">' +
+            '<div class="trend-bar" style="height:' + pct + '%; background:' + col + ';"></div>' +
+            '<span class="trend-label">' + escapeHtml(b.label) + '</span>' +
+        '</div>';
+    });
+    box.innerHTML = html;
+}
+
+function renderAiInsights(insights) {
+    var box = document.getElementById('reportsAiInsightsBox');
+    if (!box) return;
+    if (!insights || insights.length === 0) {
+        box.innerHTML = '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:14px; color:#64748b; font-size:13px;">No insights available yet.</div>';
+        return;
+    }
+    var html = '';
+    insights.forEach(function(ins) {
+        var bg = ins.type === 'success' ? '#f0fdf4' : (ins.type === 'float' ? '#eff6ff' : '#f8fafc');
+        var bd = ins.type === 'success' ? '#bbf7d0' : (ins.type === 'float' ? '#bfdbfe' : '#e2e8f0');
+        var tc = ins.type === 'success' ? '#166534' : (ins.type === 'float' ? '#1e40af' : '#0f172a');
+        html += '<div style="background:' + bg + '; border:1px solid ' + bd + '; border-radius:8px; padding:14px;">' +
+            '<strong style="color:' + tc + '; font-size:13px;">' + escapeHtml(ins.title) + '</strong>' +
+            '<p style="font-size:12px; color:#334155; margin-top:4px;">' + escapeHtml(ins.text) + '</p>' +
+        '</div>';
+    });
+    box.innerHTML = html;
+}
+
+function populateCouponRecipients(regs) {
+    var sel = document.getElementById('issueCouponTarget');
+    if (!sel) return;
+    var prev = sel.value || 'ALL_VERIFIED';
+    sel.innerHTML = '<option value="ALL_VERIFIED">All Active Verified Participants</option>';
+    (regs || []).forEach(function(p) {
+        if (p.status === 'verified' || p.status === 'active') {
+            var opt = document.createElement('option');
+            opt.value = p.sys_id;
+            opt.textContent = (p.full_name || 'Participant') + ' (' + (p.email || '') + ')';
+            if (opt.value === prev) opt.selected = true;
+            sel.appendChild(opt);
+        }
+    });
+}
+
+function submitIssueCoupons() {
+    var target = document.getElementById('issueCouponTarget').value || 'ALL_VERIFIED';
+    var amount = parseFloat(document.getElementById('issueCouponAmount').value || '0');
+    var reason = (document.getElementById('issueCouponReason').value || '').trim() || 'Organizer Digital Coupon Distribution';
+    if (!amount || amount <= 0) {
+        return showToast('Please enter a valid coupon amount greater than 0.', 'error');
+    }
+    fetch('/api/x_2327324_konnect/konnectfest/organizer/event', {
+        credentials: 'omit',
+        method: 'POST',
+        headers: getAuthHeaders(),
+        body: JSON.stringify({
+            action: 'issue_coupons',
+            target: target,
+            amount: amount,
+            reason: reason
+        })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(res) {
+        var d = res.result || res;
+        showToast(d.message || 'Coupons distributed!', d.success ? 'success' : 'error');
+        if (d.success) {
+            document.getElementById('issueCouponAmount').value = '';
+            document.getElementById('issueCouponReason').value = '';
+            loadOverview();
+        }
+    })
+    .catch(function(err) {
+        showToast('Coupon distribution error: ' + err.message, 'error');
+    });
 }
 
 function renderDashboardVendors(vendors) {

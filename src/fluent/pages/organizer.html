@@ -856,14 +856,7 @@
                             <span style="font-size:11px; color:#64748b;">Hourly gross purchases</span>
                         </div>
                         <div class="trend-bars-container" id="trendBarsBox">
-                            <div class="trend-col"><div class="trend-bar" style="height:35%;"></div><span class="trend-label">8 AM</span></div>
-                            <div class="trend-col"><div class="trend-bar" style="height:48%;"></div><span class="trend-label">10 AM</span></div>
-                            <div class="trend-col"><div class="trend-bar" style="height:62%;"></div><span class="trend-label">12 PM</span></div>
-                            <div class="trend-col"><div class="trend-bar" style="height:55%;"></div><span class="trend-label">2 PM</span></div>
-                            <div class="trend-col"><div class="trend-bar" style="height:70%;"></div><span class="trend-label">4 PM</span></div>
-                            <div class="trend-col"><div class="trend-bar" style="height:95%; background:#0284c7;"></div><span class="trend-label">6 PM</span></div>
-                            <div class="trend-col"><div class="trend-bar" style="height:80%;"></div><span class="trend-label">8 PM</span></div>
-                            <div class="trend-col"><div class="trend-bar" style="height:40%;"></div><span class="trend-label">10 PM</span></div>
+                            <div style="width:100%; text-align:center; color:#94a3b8; font-size:12px; align-self:center;">No transactions recorded yet.</div>
                         </div>
                     </div>
 
@@ -1133,13 +1126,34 @@
 
             <!-- 7. DIGITAL COUPONS VIEW -->
             <div id="viewCoupons" class="workspace-view">
-                <h2 style="font-size:18px; font-weight:700; margin-bottom:4px;">Digital Coupons &amp; Token Lifecycle</h2>
-                <p style="font-size:13px; color:#64748b; margin-bottom:18px;">Track single-use 120-second dynamic POS tokens generated across stalls.</p>
+                <h2 style="font-size:18px; font-weight:700; margin-bottom:4px;">Digital Coupons Distribution &amp; Lifecycle</h2>
+                <p style="font-size:13px; color:#64748b; margin-bottom:18px;">Create and distribute digital coupons directly to verified participants and monitor 120s POS tokens.</p>
+
+                <div class="form-card" style="margin-bottom:20px;">
+                    <h3 style="font-size:15px; font-weight:700; margin-bottom:12px;">Issue &amp; Distribute Digital Coupons</h3>
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label">Recipient Scope <span class="req">*</span></label>
+                            <select id="issueCouponTarget" class="sn-select" style="width:100%;">
+                                <option value="ALL_VERIFIED">All Active Verified Participants</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Coupon Value (1 Coupon = ₹1) <span class="req">*</span></label>
+                            <input type="number" id="issueCouponAmount" class="form-input" placeholder="Enter coupon amount (e.g. 200)" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Distribution Reason / Campaign</label>
+                        <input type="text" id="issueCouponReason" class="form-input" placeholder="e.g. Welcome Bonus / Pre-paid Event Bundle" />
+                    </div>
+                    <button class="sn-btn sn-btn-emerald" onclick="submitIssueCoupons()">🎟 Create &amp; Distribute Coupons</button>
+                </div>
 
                 <div class="form-card">
                     <h3 style="font-size:15px; font-weight:700; margin-bottom:8px;">Digital Coupon Protocol Details</h3>
                     <p style="font-size:13px; color:#475569; line-height:1.6; margin-bottom:14px;">
-                        KonnectFest replaces physical cash and external UPI at stalls with digital coupons (1 Coupon = ₹1 INR). Tokens expire in 120 seconds to prevent replay attacks and double-spending.
+                        KonnectFest replaces physical cash and paper coupons at stalls with single-use digital coupons (1 Coupon = ₹1 INR). Tokens expire in 120 seconds to prevent replay attacks and double-spending.
                     </p>
                     <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
                         <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:12px;">
@@ -1184,25 +1198,16 @@
             <!-- 9. REPORTS and ANALYTICS VIEW -->
             <div id="viewReports" class="workspace-view">
                 <h2 style="font-size:18px; font-weight:700; margin-bottom:4px;">Commerce Reports &amp; Now Assist AI Insights</h2>
-                <p style="font-size:13px; color:#64748b; margin-bottom:18px;">Automated intelligence on footfall rushes, best-selling inventory, and float health.</p>
+                <p style="font-size:13px; color:#64748b; margin-bottom:18px;">Live server-computed intelligence on footfall rushes, stall performance, and float health.</p>
 
                 <div class="form-card" style="max-width:100%; margin-bottom:20px;">
                     <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
                         <span style="font-size:18px;">✨</span>
-                        <h3 style="font-size:16px; font-weight:700; color:#0f172a;">Now Assist AI Commerce Analysis</h3>
+                        <h3 style="font-size:16px; font-weight:700; color:#0f172a;">Now Assist AI Commerce Analysis (Live)</h3>
                     </div>
-                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
-                        <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:14px;">
-                            <strong style="color:#166534; font-size:13px;">🏆 Peak Velocity Prediction</strong>
-                            <p style="font-size:12px; color:#14532d; margin-top:4px;">
-                                Peak purchase frequency occurs between <strong>6:00 PM - 8:30 PM</strong> during concert performances. Recommend pre-staging extra beverage counters.
-                            </p>
-                        </div>
-                        <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:14px;">
-                            <strong style="color:#1e40af; font-size:13px;">📊 Float Liability Coverage</strong>
-                            <p style="font-size:12px; color:#1e3a8a; margin-top:4px;">
-                                Current verified attendee float exceeds active vendor redemptions by 100%. No liquidity strain detected across committee accounts.
-                            </p>
+                    <div id="reportsAiInsightsBox" style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:14px; color:#64748b; font-size:13px;">
+                            Loading live commerce insights...
                         </div>
                     </div>
                 </div>

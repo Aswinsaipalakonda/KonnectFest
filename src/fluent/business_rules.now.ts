@@ -3,6 +3,8 @@ import {
     preventLedgerModification,
     guardWalletBalance,
     onPaymentStatusVerified,
+    guardPurchaseTxState,
+    guardDuplicateUtr,
 } from '../server/businessRules'
 
 /**
@@ -62,5 +64,35 @@ export const brPaymentVerifiedTrigger = BusinessRule({
     script: onPaymentStatusVerified,
     order: 100,
     active: true,
-    description: 'Automatically credits wallet and provisions participant user identity when Finance verifies payment',
+    description: 'Automatically activates participant and credits wallet on top-up verification',
+})
+
+/**
+ * 5. Purchase Transaction Idempotency & QR Expiry Guard
+ */
+export const brPurchaseTxGuard = BusinessRule({
+    $id: Now.ID['br_purchase_tx_guard'],
+    name: 'KonnectFest_PurchaseTx_ExpiryAndIdempotency',
+    table: 'x_2327324_konnect_purchase_tx',
+    when: 'before',
+    action: ['update'],
+    script: guardPurchaseTxState,
+    order: 50,
+    active: true,
+    description: 'Prevents duplicate redemption or expired 120s QR execution at the database layer',
+})
+
+/**
+ * 6. Duplicate Bank UTR Guard
+ */
+export const brPaymentDuplicateUtr = BusinessRule({
+    $id: Now.ID['br_payment_duplicate_utr'],
+    name: 'KonnectFest_Payment_DuplicateUtrGuard',
+    table: 'x_2327324_konnect_payment',
+    when: 'before',
+    action: ['insert', 'update'],
+    script: guardDuplicateUtr,
+    order: 50,
+    active: true,
+    description: 'Prevents reusing an already-verified 12-digit UTR reference',
 })

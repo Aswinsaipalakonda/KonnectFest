@@ -81,39 +81,88 @@ export function onPaymentStatusVerified(current: GlideRecord, previous: GlideRec
             walletSysId = walletGr.insert()
         }
 
-        const newAvailable = currentAvailable + amount
         const payType = current.getValue('type')
+        const newAvailable = (payType === 'initial_registration') ? currentAvailable : (currentAvailable + amount)
         const entryType = (payType === 'initial_registration') ? 'initial_credit' : 'top_up'
         const idempotencyKey = `AUTO_${paymentSysId}_${participantSysId}`
 
-        // 3. Create Ledger entry
-        const ledgerGr = new GlideRecord('x_2327324_konnect_wallet_ledger')
-        ledgerGr.initialize()
-        ledgerGr.setValue('wallet', walletSysId)
-        ledgerGr.setValue('participant', participantSysId)
-        ledgerGr.setValue('event', eventSysId)
-        ledgerGr.setValue('entry_type', entryType)
-        ledgerGr.setValue('amount', amount)
-        ledgerGr.setValue('available_balance_before', currentAvailable)
-        ledgerGr.setValue('available_balance_after', newAvailable)
-        ledgerGr.setValue('reserved_balance_before', currentReserved)
-        ledgerGr.setValue('reserved_balance_after', currentReserved)
-        ledgerGr.setValue('source_payment', paymentSysId)
-        ledgerGr.setValue('idempotency_key', idempotencyKey)
-        ledgerGr.setValue('status', 'posted')
-        ledgerGr.setValue('notes', `Automatic verified credit from payment ${current.getValue('number')}`)
-        ledgerGr.insert()
+        // 3. Create Ledger entry (only for wallet top-ups; registration fee is admission only)
+        if (payType !== 'initial_registration') {
+            const ledgerGr = new GlideRecord('x_2327324_konnect_wallet_ledger')
+            ledgerGr.initialize()
+            ledgerGr.setValue('wallet', walletSysId)
+            ledgerGr.setValue('participant', participantSysId)
+            ledgerGr.setValue('event', eventSysId)
+            ledgerGr.setValue('entry_type', entryType)
+            ledgerGr.setValue('amount', amount)
+            ledgerGr.setValue('available_balance_before', currentAvailable)
+            ledgerGr.setValue('available_balance_after', newAvailable)
+            ledgerGr.setValue('reserved_balance_before', currentReserved)
+            ledgerGr.setValue('reserved_balance_after', currentReserved)
+            ledgerGr.setValue('source_payment', paymentSysId)
+            ledgerGr.setValue('idempotency_key', idempotencyKey)
+            ledgerGr.setValue('status', 'posted')
+            ledgerGr.setValue('notes', `Automatic verified credit from payment ${current.getValue('number')}`)
+            ledgerGr.insert()
 
-        // 4. Update Wallet Balance
-        walletGr.setValue('available_balance', newAvailable)
-        walletGr.setValue('last_transaction_date', new GlideDateTime().getValue())
-        walletGr.update()
+            // 4. Update Wallet Balance
+            walletGr.setValue('available_balance', newAvailable)
+            walletGr.setValue('last_transaction_date', new GlideDateTime().getValue())
+            walletGr.update()
+        }
 
         // 5. Update payment credit status
-        current.setValue('wallet_credit_status', 'credited')
+        current.setValue('wallet_credit_status', (payType === 'initial_registration') ? 'not_applicable' : 'credited')
         current.setValue('wallet_credit_timestamp', new GlideDateTime().getValue())
         current.update()
 
-        gs.info(`[KonnectFest] Auto-credited ₹${amount} to Wallet ${walletSysId}. New available: ₹${newAvailable}`)
+        gs.info(`[KonnectFest] Payment ${current.getValue('number')} (${payType}) processed. Wallet ${walletSysId} available: ₹${newAvailable}`)
+    }
+}
+
+/**
+ * Guards purchase transactions against duplicate redemption or expired QR execution.
+ */
+export function guardPurchaseTxState(current: GlideRecord, previous: GlideRecord) {
+    const prevStatus = previous ? previous.getValue('status') : ''
+    const nextStatus = current.getValue('status')
+
+    // Block re-completing an already completed transaction (idempotency)
+    if (prevStatus === 'completed' && nextStatus === 'completed') {
+        gs.addErrorMessage('Duplicate redemption blocked: This QR transaction has already been redeemed.')
+        current.setAbortAction(true)
+        return
+    }
+
+    // Check QR expiry when transitioning to completed
+    if (prevStatus !== 'completed' && nextStatus === 'completed') {
+        const expStr = current.getValue('qr_expires_at')
+        if (expStr) {
+            const expTime = new GlideDateTime(expStr).getNumericValue()
+            const nowTime = new GlideDateTime().getNumericValue()
+            if (nowTime > expTime) {
+                gs.addErrorMessage('QR token has expired. Please ask the vendor to generate a fresh 120s QR.')
+                current.setAbortAction(true)
+                return
+            }
+        }
+    }
+}
+
+/**
+ * Prevents reusing an already-verified 12-digit UTR reference across payments.
+ */
+export function guardDuplicateUtr(current: GlideRecord) {
+    const utr = (current.getValue('utr_reference') || '').trim()
+    if (!utr) return
+
+    const dupGr = new GlideRecord('x_2327324_konnect_payment')
+    dupGr.addQuery('utr_reference', utr)
+    dupGr.addQuery('status', 'verified')
+    dupGr.addQuery('sys_id', '!=', current.getUniqueValue())
+    dupGr.query()
+    if (dupGr.hasNext()) {
+        gs.addErrorMessage(`Duplicate UTR detected (${utr}). This bank reference has already been verified.`)
+        current.setAbortAction(true)
     }
 }
