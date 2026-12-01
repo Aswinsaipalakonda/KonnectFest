@@ -1240,7 +1240,7 @@
                 </div>
                 <div class="form-group">
                     <label class="form-label">Event Registration Fee (INR) <span class="req">*</span></label>
-                    <input type="number" id="mEvFee" class="form-input" placeholder="e.g. 300.00" value="300" />
+                    <input type="number" id="mEvFee" class="form-input" placeholder="Enter registration fee (e.g. 300)" min="0" />
                 </div>
                 <div class="form-grid-2">
                     <div class="form-group">
@@ -1252,13 +1252,21 @@
                         <input type="text" id="mEvPayee" class="form-input" placeholder="e.g. KonnectFest Committee" />
                     </div>
                 </div>
-                <div class="form-group">
-                    <label class="form-label">Lifecycle Status</label>
-                    <select id="mEvState" class="sn-select" style="width:100%;">
-                        <option value="registration_open">Registration Open</option>
-                        <option value="active">Active / Live Fest</option>
-                        <option value="draft">Draft</option>
-                    </select>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Event Status</label>
+                        <select id="mEvActive" class="sn-select" style="width:100%;">
+                            <option value="on">ON</option>
+                            <option value="off">OFF</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Registrations</label>
+                        <select id="mEvReg" class="sn-select" style="width:100%;">
+                            <option value="open">Open</option>
+                            <option value="closed">Closed</option>
+                        </select>
+                    </div>
                 </div>
                 <div class="form-group">
                     <label class="form-label">Description / Guidelines</label>
@@ -1267,7 +1275,7 @@
             </div>
             <div class="modal-footer">
                 <button class="sn-btn sn-btn-secondary" onclick="closeModal('modalCreateEvent')">Cancel</button>
-                <button class="sn-btn sn-btn-primary" onclick="submitModalCreateEvent()">Create &amp; Activate Event</button>
+                <button id="btnCreateEvSubmit" class="sn-btn sn-btn-primary" onclick="submitModalCreateEvent()">Create Event</button>
             </div>
         </div>
     </div>

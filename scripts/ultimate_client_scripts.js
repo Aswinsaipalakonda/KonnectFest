@@ -539,10 +539,11 @@ function renderEventCards(events) {
 
     var html = '';
     events.forEach(function(ev) {
-        var isActive = ev.state === 'active';
-        var lifecycleVal = isActive ? 'registration_open' : (ev.state || 'draft');
-        var badgeCls = isActive ? 'status-active' : (ev.state === 'registration_open' ? 'status-pending' : 'status-closed');
-        var badgeTxt = isActive ? 'ACTIVE (ON)' : (ev.state || 'draft').replace(/_/g, ' ').toUpperCase();
+        var st = ev.state || 'draft';
+        var isEventOn = (st !== 'draft');
+        var isRegOpen = (st === 'registration_open' || st === 'active');
+        var badgeCls = !isEventOn ? 'status-closed' : (isRegOpen ? 'status-active' : 'status-pending');
+        var badgeTxt = !isEventOn ? 'EVENT OFF' : (isRegOpen ? 'ON • REG OPEN' : 'ON • REG CLOSED');
 
         html += '<div class="event-card-item">' +
             '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; cursor:pointer;" data-ev-id="' + ev.sys_id + '" onclick="openEditEventModal(this.dataset.evId)">' +
@@ -559,25 +560,24 @@ function renderEventCards(events) {
             '</div>' +
             '<div class="form-grid-2" style="gap:10px;">' +
                 '<div>' +
-                    '<label class="form-label" style="font-size:11px;">Lifecycle Status</label>' +
-                    '<select id="cardLife_' + ev.sys_id + '" class="sn-select" style="width:100%; font-size:12px;" onfocus="onFormFieldFocus()" onblur="onFormFieldBlur()">' +
-                        '<option value="draft"' + (lifecycleVal === 'draft' ? ' selected' : '') + '>Draft</option>' +
-                        '<option value="registration_open"' + (lifecycleVal === 'registration_open' ? ' selected' : '') + '>Open Registrations</option>' +
-                        '<option value="completed"' + (lifecycleVal === 'completed' ? ' selected' : '') + '>Complete (Refunds)</option>' +
-                        '<option value="closed"' + (lifecycleVal === 'closed' ? ' selected' : '') + '>Closed</option>' +
+                    '<label class="form-label" style="font-size:11px;">Event</label>' +
+                    '<select id="cardEvOn_' + ev.sys_id + '" class="sn-select" style="width:100%; font-size:12px;" onfocus="onFormFieldFocus()" onblur="onFormFieldBlur()">' +
+                        '<option value="on"' + (isEventOn ? ' selected' : '') + '>ON</option>' +
+                        '<option value="off"' + (!isEventOn ? ' selected' : '') + '>OFF</option>' +
                     '</select>' +
                 '</div>' +
                 '<div>' +
-                    '<label class="form-label" style="font-size:11px;">Active Status</label>' +
-                    '<select id="cardActive_' + ev.sys_id + '" class="sn-select" style="width:100%; font-size:12px;" onfocus="onFormFieldFocus()" onblur="onFormFieldBlur()">' +
-                        '<option value="off"' + (!isActive ? ' selected' : '') + '>OFF</option>' +
-                        '<option value="on"' + (isActive ? ' selected' : '') + '>ON (Active)</option>' +
+                    '<label class="form-label" style="font-size:11px;">Registrations</label>' +
+                    '<select id="cardRegOpen_' + ev.sys_id + '" class="sn-select" style="width:100%; font-size:12px;" onfocus="onFormFieldFocus()" onblur="onFormFieldBlur()">' +
+                        '<option value="open"' + (isRegOpen ? ' selected' : '') + '>Open</option>' +
+                        '<option value="closed"' + (!isRegOpen ? ' selected' : '') + '>Closed</option>' +
                     '</select>' +
                 '</div>' +
             '</div>' +
-            '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:4px;">' +
-                '<button class="sn-btn sn-btn-secondary" style="flex:1; justify-content:center; font-size:12px;" data-ev-id="' + ev.sys_id + '" onclick="openEditEventModal(this.dataset.evId)">✎ Edit Details</button>' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-top:4px;">' +
+                '<button class="sn-btn sn-btn-secondary" style="padding:6px 10px; font-size:12px;" data-ev-id="' + ev.sys_id + '" onclick="copyEventRegLink(this.dataset.evId)" title="Copy direct registration link">🔗 Link</button>' +
                 '<button class="sn-btn sn-btn-primary" style="flex:1; justify-content:center; font-size:12px;" data-ev-id="' + ev.sys_id + '" onclick="saveEventCard(this.dataset.evId)">Save</button>' +
+                '<button class="sn-btn sn-btn-danger" style="padding:6px 10px; font-size:12px;" data-ev-id="' + ev.sys_id + '" onclick="deleteEventCard(this.dataset.evId)">🗑 Delete</button>' +
             '</div>' +
         '</div>';
     });
@@ -637,9 +637,11 @@ function submitModalEditEvent() {
 }
 
 function saveEventCard(evSysId) {
-    var lifeSel = document.getElementById('cardLife_' + evSysId);
-    var actSel = document.getElementById('cardActive_' + evSysId);
-    var targetState = (actSel && actSel.value === 'on') ? 'active' : (lifeSel ? lifeSel.value : 'registration_open');
+    var onSel = document.getElementById('cardEvOn_' + evSysId);
+    var regSel = document.getElementById('cardRegOpen_' + evSysId);
+    var isOn = onSel ? (onSel.value === 'on') : true;
+    var isOpen = regSel ? (regSel.value === 'open') : true;
+    var targetState = !isOn ? 'draft' : (isOpen ? 'registration_open' : 'closed');
 
     fetch('/api/x_2327324_konnect/konnectfest/organizer/event', {
         credentials: 'omit',
@@ -654,13 +656,47 @@ function saveEventCard(evSysId) {
     .then(function(r) { return r.json(); })
     .then(function(res) {
         var d = res.result || res;
-        showToast('Event status saved: ' + targetState, d.success ? 'success' : 'error');
+        showToast('Saved! Event: ' + (isOn ? 'ON' : 'OFF') + ', Registrations: ' + (isOpen ? 'Open' : 'Closed'), d.success ? 'success' : 'error');
         isFormFieldFocused = false;
         loadOverview();
     })
     .catch(function(err) {
         showToast('Save error: ' + err.message, 'error');
     });
+}
+
+function deleteEventCard(evSysId) {
+    if (!confirm('Are you sure you want to permanently delete this event?')) return;
+    fetch('/api/x_2327324_konnect/konnectfest/organizer/event', {
+        credentials: 'omit',
+        method: 'POST',
+        headers: getAuthHeaders(),
+        body: JSON.stringify({
+            action: 'delete_event',
+            event_sys_id: evSysId
+        })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(res) {
+        var d = res.result || res;
+        showToast(d.message || 'Event deleted.', d.success ? 'success' : 'error');
+        if (activeEventSysId === evSysId) activeEventSysId = '';
+        loadOverview();
+    })
+    .catch(function(err) {
+        showToast('Delete error: ' + err.message, 'error');
+    });
+}
+
+function copyEventRegLink(evSysId) {
+    var url = window.location.origin + '/x_2327324_konnect_register.do?event=' + encodeURIComponent(evSysId);
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(function() {
+            showToast('Direct event registration link copied!', 'success');
+        });
+    } else {
+        prompt('Copy direct event registration link:', url);
+    }
 }
 
 function filterWallets(q) {
@@ -761,27 +797,37 @@ function quickTransitionState(st) {
 }
 
 function openCreateEventModal() {
-    // Reset all inputs to clean empty state!
     document.getElementById('mEvName').value = '';
-    document.getElementById('mEvFee').value = '300';
+    document.getElementById('mEvFee').value = '';
     document.getElementById('mEvUpi').value = '';
     document.getElementById('mEvPayee').value = '';
     document.getElementById('mEvDesc').value = '';
-    document.getElementById('mEvState').value = 'registration_open';
+    document.getElementById('mEvActive').value = 'on';
+    document.getElementById('mEvReg').value = 'open';
+    var btn = document.getElementById('btnCreateEvSubmit');
+    if (btn) { btn.disabled = false; btn.textContent = 'Create Event'; }
     openModal('modalCreateEvent');
 }
 
 function submitModalCreateEvent() {
+    var btn = document.getElementById('btnCreateEvSubmit');
+    if (btn && btn.disabled) return;
+
     var name = (document.getElementById('mEvName').value || '').trim();
-    var fee = parseFloat(document.getElementById('mEvFee').value) || 300;
+    var feeStr = (document.getElementById('mEvFee').value || '').trim();
+    var fee = parseFloat(feeStr);
     var upi = (document.getElementById('mEvUpi').value || '').trim();
     var payee = (document.getElementById('mEvPayee').value || '').trim();
-    var state = document.getElementById('mEvState').value;
+    var isOn = (document.getElementById('mEvActive').value === 'on');
+    var isOpen = (document.getElementById('mEvReg').value === 'open');
+    var state = !isOn ? 'draft' : (isOpen ? 'registration_open' : 'closed');
     var desc = (document.getElementById('mEvDesc').value || '').trim();
 
-    if (!name || !upi || !payee) {
-        return showToast('Please enter Event Name, Receiving UPI ID, and Payee Name.', 'error');
+    if (!name || !upi || !payee || feeStr === '' || isNaN(fee) || fee < 0) {
+        return showToast('Please enter Event Name, Registration Fee, Receiving UPI ID, and Payee Name.', 'error');
     }
+
+    if (btn) { btn.disabled = true; btn.textContent = 'Creating...'; }
 
     var payload = {
         action: 'create',
@@ -801,6 +847,7 @@ function submitModalCreateEvent() {
     })
     .then(function(r) { return r.json(); })
     .then(function(res) {
+        if (btn) { btn.disabled = false; btn.textContent = 'Create Event'; }
         var d = res.result || res;
         if (!d.success) return showToast(d.message || 'Creation failed', 'error');
         closeModal('modalCreateEvent');
@@ -809,6 +856,7 @@ function submitModalCreateEvent() {
         loadOverview();
     })
     .catch(function(err) {
+        if (btn) { btn.disabled = false; btn.textContent = 'Create Event'; }
         showToast('Error creating event: ' + err.message, 'error');
     });
 }

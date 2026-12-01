@@ -34,19 +34,42 @@ function showToast(msg, type) {
     setTimeout(function() { b.style.display = 'none'; }, 4000);
 }
 
+var loadedPublicEvents = [];
+
 function onEventSelectChange(sel) {
     var opt = sel.options[sel.selectedIndex];
+    var closedBox = document.getElementById('regClosedState');
+    var formFields = document.getElementById('regFormFields');
+    var closedMsg = document.getElementById('regClosedMsg');
+
     if (opt && opt.value) {
+        var evState = opt.getAttribute('data-state') || '';
         selectedRegFee = parseFloat(opt.getAttribute('data-fee') || '0');
         var dFee = document.getElementById('dispRegFee');
         if (dFee) dFee.textContent = '₹' + selectedRegFee.toFixed(2);
         var qAmt = document.getElementById('qrDispAmt');
         if (qAmt) qAmt.textContent = '₹' + selectedRegFee.toFixed(2);
+
+        if (evState === 'closed' || evState === 'completed') {
+            if (closedBox) closedBox.style.display = 'block';
+            if (formFields) formFields.style.display = 'none';
+            if (closedMsg) closedMsg.textContent = 'Registrations are currently closed for ' + (opt.getAttribute('data-name') || 'this event') + '.';
+        } else {
+            if (closedBox) closedBox.style.display = 'none';
+            if (formFields) formFields.style.display = 'block';
+        }
     } else {
         selectedRegFee = 0;
         var dFee2 = document.getElementById('dispRegFee');
         if (dFee2) dFee2.textContent = '₹0.00';
     }
+}
+
+function getQueryEventId() {
+    try {
+        var params = new URLSearchParams(window.location.search);
+        return params.get('event') || '';
+    } catch (e) { return ''; }
 }
 
 function loadPublicEvents() {
@@ -55,33 +78,38 @@ function loadPublicEvents() {
     .then(function(res) {
         var d = res.result || res;
         var events = d.events || [];
+        loadedPublicEvents = events;
+        var noEvBox = document.getElementById('noEventsState');
+        var step1 = document.getElementById('step1Card');
         var sel = document.getElementById('rEvent');
-        var btn = document.getElementById('btnProceed');
         if (!sel) return;
-        sel.innerHTML = '';
+
+        var s2 = document.getElementById('step2Card');
+        var s3 = document.getElementById('step3Card');
+        if ((s2 && s2.style.display === 'block') || (s3 && s3.style.display === 'block')) return;
+
         if (events.length === 0) {
-            var emptyOpt = document.createElement('option');
-            emptyOpt.value = '';
-            emptyOpt.textContent = 'No active events open for registration yet';
-            sel.appendChild(emptyOpt);
-            if (btn) {
-                btn.disabled = true;
-                btn.textContent = 'Registrations Currently Closed';
-            }
-            onEventSelectChange(sel);
+            if (noEvBox) noEvBox.style.display = 'block';
+            if (step1) step1.style.display = 'none';
             return;
         }
+
+        if (noEvBox) noEvBox.style.display = 'none';
+        if (step1) step1.style.display = 'block';
+
+        var prevSel = sel.value || getQueryEventId();
+        sel.innerHTML = '';
         events.forEach(function(ev) {
             var opt = document.createElement('option');
             opt.value = ev.sys_id;
             opt.setAttribute('data-fee', ev.registration_fee || 0);
-            opt.textContent = ev.name + ' (' + (ev.state === 'active' ? 'Active' : 'Registration Open') + ')';
+            opt.setAttribute('data-state', ev.state || 'registration_open');
+            opt.setAttribute('data-name', ev.name || 'Event');
+            var stLabel = (ev.state === 'closed' || ev.state === 'completed') ? 'Registrations Closed' : 'Registrations Open';
+            opt.textContent = ev.name + ' (' + stLabel + ')';
+            if (prevSel && ev.sys_id === prevSel) opt.selected = true;
             sel.appendChild(opt);
         });
-        if (btn) {
-            btn.disabled = false;
-            btn.textContent = 'Proceed to Registration Fee Payment →';
-        }
         onEventSelectChange(sel);
     })
     .catch(function() {
@@ -92,6 +120,7 @@ function loadPublicEvents() {
 
 document.addEventListener('DOMContentLoaded', function() {
     loadPublicEvents();
+    setInterval(loadPublicEvents, 5000);
 });
 
 function handleProofFileSelected(event) {
