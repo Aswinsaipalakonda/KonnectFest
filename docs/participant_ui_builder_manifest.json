@@ -1,0 +1,63 @@
+{
+  "experience": "KonnectFest Participant Portal",
+  "url": "https://sya-nov-1768-0008.lab.service-now.com/now/konnectfest/participant",
+  "app_config_sys_id": "e8425b17cdf413107f4486653d4141e3",
+  "page_registry_sys_id": "1d429f17cdf413107f4486653d414110",
+  "routes": [
+    {
+      "sys_id": "4762df57cdf413107f4486653d4141ef",
+      "route_type": "wallet",
+      "name": "My Wallet",
+      "order": "30"
+    },
+    {
+      "sys_id": "6d82db97cdf413107f4486653d414114",
+      "route_type": "transactions",
+      "name": "Transactions",
+      "order": "60"
+    },
+    {
+      "sys_id": "9c525357cdf413107f4486653d414163",
+      "route_type": "dashboard",
+      "name": "Dashboard",
+      "order": "10"
+    },
+    {
+      "sys_id": "a1721797cdf413107f4486653d414151",
+      "route_type": "topup",
+      "name": "Top-up Wallet",
+      "order": "40"
+    },
+    {
+      "sys_id": "ab721b97cdf413107f4486653d41411c",
+      "route_type": "scan-pay",
+      "name": "Scan & Pay",
+      "order": "50"
+    },
+    {
+      "sys_id": "b192d3d7cdf413107f4486653d414196",
+      "route_type": "refund",
+      "name": "Refund Request",
+      "order": "80"
+    },
+    {
+      "sys_id": "bb82df97cdf413107f4486653d4141b1",
+      "route_type": "coupons",
+      "name": "My Coupons",
+      "order": "70"
+    },
+    {
+      "sys_id": "bf92d7d7cdf413107f4486653d4141f2",
+      "route_type": "event-info",
+      "name": "Event Info",
+      "order": "90"
+    },
+    {
+      "sys_id": "d252d757cdf413107f4486653d41419e",
+      "route_type": "registration",
+      "name": "My Registration",
+      "order": "20"
+    }
+  ],
+  "data_brokers": []
+}
