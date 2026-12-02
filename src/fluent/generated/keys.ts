@@ -145,6 +145,10 @@ declare global {
                         table: 'sys_security_acl'
                         id: '756f575c9e36496492d5eb9a5e9ce9bb'
                     }
+                    acl_ux_route_vendor_ws: {
+                        table: 'sys_security_acl'
+                        id: '3bb1e435cef64fb39b8db3cdeec9fae5'
+                    }
                     acl_vendor_ledger_read: {
                         table: 'sys_security_acl'
                         id: 'bf4fd395e3614b4590acafe2a90b512d'
@@ -285,9 +289,45 @@ declare global {
                         table: 'sys_ux_applicability_m2m_list'
                         id: '07d39b5ec0704068ab045bfd17d49f02'
                     }
+                    app_list_ven_alll: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: '4405f186b0b0464d8aac88b3c4c34429'
+                    }
+                    app_list_ven_coup: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: 'd4b248ef4e0f4cb38a2c3d4028b36c4e'
+                    }
+                    app_list_ven_fail: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: 'b9c553aa67de4981bae49df0707fecee'
+                    }
+                    app_list_ven_pend: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: 'c6d74b6bd86446aba4876424e57a0bb5'
+                    }
+                    app_list_ven_set: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: '5b1626cfae414b5d8532453d4d92688a'
+                    }
+                    app_list_ven_stall: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: '831e431177fe4cf5a67b490d13e28c48'
+                    }
+                    app_list_ven_succ: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: 'e2d7049b36d6423a81d7e08f684a7d26'
+                    }
+                    app_list_ven_uns: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: '8e725df7e1ee405bac46256dc5c66a19'
+                    }
                     app_organizer_workspace: {
                         table: 'sys_ux_applicability'
                         id: '5eaf20d47963489e855ebdefc470dcf1'
+                    }
+                    app_vendor_workspace: {
+                        table: 'sys_ux_applicability'
+                        id: 'a0dec52fa8194a0e84d3c83038eb3ab5'
                     }
                     atf_suite_konnectfest: {
                         table: 'sys_atf_test_suite'
@@ -344,6 +384,22 @@ declare global {
                     br_purchase_tx_guard: {
                         table: 'sys_script'
                         id: '9aa92247a3bf4e8a8791e8859bf73795'
+                    }
+                    br_vendor_isolate_ledger: {
+                        table: 'sys_script'
+                        id: '9c95c9acdde74a99a807ea05b545d705'
+                    }
+                    br_vendor_isolate_settlement: {
+                        table: 'sys_script'
+                        id: 'fa9a6cf95a4543d383e02027937b0fb2'
+                    }
+                    br_vendor_isolate_stall: {
+                        table: 'sys_script'
+                        id: '6582530c36844f9cbfa7151d43972e95'
+                    }
+                    br_vendor_isolate_tx: {
+                        table: 'sys_script'
+                        id: '9bb620acc46f4dafa879e67ceaa12af0'
                     }
                     br_vendor_ledger_immutable: {
                         table: 'sys_script'
@@ -410,6 +466,18 @@ declare global {
                         table: 'sys_ux_list_category'
                         id: 'abdce24141d24ee8a16dfd085bbacfe7'
                     }
+                    cat_ven_ledger: {
+                        table: 'sys_ux_list_category'
+                        id: '875c612029054e61a985a00314863dd8'
+                    }
+                    cat_ven_pos: {
+                        table: 'sys_ux_list_category'
+                        id: '00acc292b2f941bd9a71fe0489ea923e'
+                    }
+                    cat_ven_stall: {
+                        table: 'sys_ux_list_category'
+                        id: '3f6a4d3e8f8e46949389af24c3371c38'
+                    }
                     cat_vendor_onboarding: {
                         table: 'sc_cat_item_producer'
                         id: 'a8d278888d3d4b42927fb96ace6ca187'
@@ -426,6 +494,10 @@ declare global {
                     list_cfg_organizer_workspace: {
                         table: 'sys_ux_list_menu_config'
                         id: '38122ac85ebf4b36994d9a34fdfbafe4'
+                    }
+                    list_cfg_vendor_workspace: {
+                        table: 'sys_ux_list_menu_config'
+                        id: '69fca10b75c040508e6c0f95dfcca0e0'
                     }
                     list_fin_all_payments: {
                         table: 'sys_ux_list'
@@ -542,6 +614,38 @@ declare global {
                     list_org_wallets: {
                         table: 'sys_ux_list'
                         id: '151d7324051d4914b990d4e88d2f8ea5'
+                    }
+                    list_ven_all_ledger: {
+                        table: 'sys_ux_list'
+                        id: '799fd030fbcc4e7f89a1d01e0ac85de4'
+                    }
+                    list_ven_coupons: {
+                        table: 'sys_ux_list'
+                        id: '44c56293120f4ad38cdee8944eeb45d4'
+                    }
+                    list_ven_failed_tx: {
+                        table: 'sys_ux_list'
+                        id: '931826cc1ed345a88a1e4252f9f0f2b1'
+                    }
+                    list_ven_my_stall: {
+                        table: 'sys_ux_list'
+                        id: '0b976822daeb4a1dae658318190546a9'
+                    }
+                    list_ven_pending_qr: {
+                        table: 'sys_ux_list'
+                        id: 'deec8f331aba4829a8a81d45e34f1d75'
+                    }
+                    list_ven_settlements: {
+                        table: 'sys_ux_list'
+                        id: 'a3d9265064e04e04b0115551e084f987'
+                    }
+                    list_ven_success_sales: {
+                        table: 'sys_ux_list'
+                        id: '6184da2ad36c44c4998211c6a982a034'
+                    }
+                    list_ven_unsettled: {
+                        table: 'sys_ux_list'
+                        id: '1c38c29e2f254e8d86cfc5e262634a82'
                     }
                     menu_konnectfest: {
                         table: 'sys_app_application'
@@ -679,6 +783,10 @@ declare global {
                         table: 'sysevent_email_action'
                         id: '8e57d793a9cd43fdb1de99a30c347c24'
                     }
+                    notif_ven_purchase_success: {
+                        table: 'sysevent_email_action'
+                        id: '13249dcc4fe54f84969d40dddac03e89'
+                    }
                     notif_wallet_topup: {
                         table: 'sysevent_email_action'
                         id: 'e6a74a4dae7d40ea94cec529a1d4fd4a'
@@ -702,6 +810,14 @@ declare global {
                     par_dash_tab_organizer_1: {
                         table: 'par_dashboard_tab'
                         id: '42aa192ba1c54358b1745373e2627779'
+                    }
+                    par_dash_tab_vendor_1: {
+                        table: 'par_dashboard_tab'
+                        id: 'c2bd99ee117e4b39b8b00de455d4e9b5'
+                    }
+                    par_dash_vendor_overview: {
+                        table: 'par_dashboard'
+                        id: '96cf49dd5fe740f2afdac69503d05f64'
                     }
                     rep_event_summary_bar: {
                         table: 'sys_report'
@@ -746,6 +862,14 @@ declare global {
                     rep_settlement_status: {
                         table: 'sys_report'
                         id: '3545504d258e4ebba1c362f4b6269efc'
+                    }
+                    rep_ven_ledger_summary: {
+                        table: 'sys_report'
+                        id: 'e62d1ed213dd47ad9ec2f04a1a8ed95d'
+                    }
+                    rep_ven_tx_status: {
+                        table: 'sys_report'
+                        id: 'bfe36769f2a84a62b2b9e23ccb454f7b'
                     }
                     rep_vendor_redemptions: {
                         table: 'sys_report'
@@ -883,6 +1007,10 @@ declare global {
                         table: 'sys_script_include'
                         id: 'bdffede587894e22ad9d1c1db5276095'
                     }
+                    si_vendor_api: {
+                        table: 'sys_script_include'
+                        id: '3e09c2fd1edc4a97a666e37e56f90620'
+                    }
                     si_wallet_helper: {
                         table: 'sys_script_include'
                         id: '859213d74d034a4bb4e0d17b6eae808c'
@@ -914,6 +1042,10 @@ declare global {
                     src_server_settlementService_ts: {
                         table: 'sys_module'
                         id: '40eb512e3e2748de9426d6c7da4d4739'
+                    }
+                    src_server_vendorRules_ts: {
+                        table: 'sys_module'
+                        id: '0bec2f34b7824505af2a594a3baef6e5'
                     }
                     src_server_walletService_ts: {
                         table: 'sys_module'
@@ -1002,6 +1134,18 @@ declare global {
                     ua_org_suspend_vendor: {
                         table: 'sys_ui_action'
                         id: '6300666b5bca48fdb01cc2b473a6934e'
+                    }
+                    ua_ven_cancel_tx: {
+                        table: 'sys_ui_action'
+                        id: '04d8dc46c8314cdd97259c3c6c4310b8'
+                    }
+                    ua_ven_generate_qr: {
+                        table: 'sys_ui_action'
+                        id: '4dd43193bc584529b279378c4675dde0'
+                    }
+                    ua_ven_regenerate_qr: {
+                        table: 'sys_ui_action'
+                        id: 'c947a9ce860542cf88b63bda6514a6db'
                     }
                     ws_konnectfest_financer: {
                         table: 'sys_ux_page_registry'
@@ -1186,6 +1330,98 @@ declare global {
                     'ws_konnectfest_organizer_sys_ux_screen_type_simple-list': {
                         table: 'sys_ux_screen_type'
                         id: '03159ee2d9a34df7b9626fa4c2a663e8'
+                    }
+                    ws_konnectfest_vendor: {
+                        table: 'sys_ux_page_registry'
+                        id: '665d91fa2edf40db96019cacb8bf07b3'
+                    }
+                    ws_konnectfest_vendor_sys_ux_app_config_workspace: {
+                        table: 'sys_ux_app_config'
+                        id: 'f3eb16c918e54095a931f711d7e50280'
+                    }
+                    ws_konnectfest_vendor_sys_ux_app_route_home: {
+                        table: 'sys_ux_app_route'
+                        id: '64acdfdd1e274220af903bf5daecb322'
+                    }
+                    ws_konnectfest_vendor_sys_ux_app_route_list: {
+                        table: 'sys_ux_app_route'
+                        id: 'fe9ca4e9196e4350b3d28efb588c418e'
+                    }
+                    ws_konnectfest_vendor_sys_ux_app_route_record: {
+                        table: 'sys_ux_app_route'
+                        id: '5e7d6a3f5c204ffe982e29e14433af24'
+                    }
+                    'ws_konnectfest_vendor_sys_ux_app_route_simple-list': {
+                        table: 'sys_ux_app_route'
+                        id: '934faedd7d52493f99864288c5ea0b1e'
+                    }
+                    ws_konnectfest_vendor_sys_ux_macroponent_record: {
+                        table: 'sys_ux_macroponent'
+                        id: 'cf12562ff67d457085709af743ecd9c1'
+                    }
+                    ws_konnectfest_vendor_sys_ux_page_property_chrome_footer: {
+                        table: 'sys_ux_page_property'
+                        id: '5e8531f689d946db9cfc675a3c489a05'
+                    }
+                    ws_konnectfest_vendor_sys_ux_page_property_chrome_header: {
+                        table: 'sys_ux_page_property'
+                        id: '2b680c338f7a46f887a533bbf400b340'
+                    }
+                    ws_konnectfest_vendor_sys_ux_page_property_chrome_tab: {
+                        table: 'sys_ux_page_property'
+                        id: '5267a7ed6f9548569f64055a6796ffc1'
+                    }
+                    ws_konnectfest_vendor_sys_ux_page_property_chrome_toolbar: {
+                        table: 'sys_ux_page_property'
+                        id: '8638a413cefd4ef2a98fffadcda3b63a'
+                    }
+                    ws_konnectfest_vendor_sys_ux_page_property_listConfigId: {
+                        table: 'sys_ux_page_property'
+                        id: 'f6991b93ef8e4378b2add795c36713e3'
+                    }
+                    ws_konnectfest_vendor_sys_ux_page_property_view: {
+                        table: 'sys_ux_page_property'
+                        id: '469ed4727d6c4f6b841c0f1f0fc12f5f'
+                    }
+                    ws_konnectfest_vendor_sys_ux_page_property_wbApplicabilityConfigId: {
+                        table: 'sys_ux_page_property'
+                        id: 'bc3c607d2c8b41cf84652626c6a28971'
+                    }
+                    ws_konnectfest_vendor_sys_ux_registry_m2m_category_unifiedNav: {
+                        table: 'sys_ux_registry_m2m_category'
+                        id: 'eb3c2349104c4f53bf261b81a901b276'
+                    }
+                    ws_konnectfest_vendor_sys_ux_screen_home: {
+                        table: 'sys_ux_screen'
+                        id: 'b64ab34505ef48ea99cf44b10fc1d79d'
+                    }
+                    ws_konnectfest_vendor_sys_ux_screen_list: {
+                        table: 'sys_ux_screen'
+                        id: '92bbc65b5abf48c090aa6c4d00087245'
+                    }
+                    ws_konnectfest_vendor_sys_ux_screen_record: {
+                        table: 'sys_ux_screen'
+                        id: 'd003bdb3c0304ca2896d8521b64fa098'
+                    }
+                    'ws_konnectfest_vendor_sys_ux_screen_simple-list': {
+                        table: 'sys_ux_screen'
+                        id: '646e5ddc67df4c408a8b9d9e7ad7af2a'
+                    }
+                    ws_konnectfest_vendor_sys_ux_screen_type_home: {
+                        table: 'sys_ux_screen_type'
+                        id: 'd648a540b67444c1966dc34f963ece15'
+                    }
+                    ws_konnectfest_vendor_sys_ux_screen_type_list: {
+                        table: 'sys_ux_screen_type'
+                        id: '98846c0b62104de19e939e67356bc489'
+                    }
+                    ws_konnectfest_vendor_sys_ux_screen_type_record: {
+                        table: 'sys_ux_screen_type'
+                        id: '77a8d3bc43594713b90ab5629b29ee05'
+                    }
+                    'ws_konnectfest_vendor_sys_ux_screen_type_simple-list': {
+                        table: 'sys_ux_screen_type'
+                        id: '2710ea701fbd48ad97d5a27e5994c09e'
                     }
                 }
                 composite: [
@@ -1417,6 +1653,28 @@ declare global {
                             name: 'x_495021_konnect_payment'
                             element: 'participant'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '037e71dd0d504c4d99de3f10a7ec10f6'
+                        key: {
+                            sys_ui_section: {
+                                id: '8e39ec21e040484fb3150cfea3f2088c'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_ledger'
+                                    caption: 'Vendor Sales Credit & Settlement Status'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'settlement_batch'
+                            position: '8'
                         }
                     },
                     {
@@ -1656,6 +1914,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_action_role'
+                        id: '0796a873ffb6460e904984f26d1db055'
+                        key: {
+                            sys_ui_action: '4dd43193bc584529b279378c4675dde0'
+                            sys_user_role: {
+                                id: 'fd005092a2ad4397945afc0fa039ae69'
+                                key: {
+                                    name: 'x_2327324_konnect.vendor'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_ui_section'
                         id: '079e14ef10cb48a58c81af920a1f50f0'
                         key: {
@@ -1762,6 +2033,28 @@ declare global {
                                     name: 'x_2327324_konnect.vendor'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '095d02eca406483182fa370db415972c'
+                        key: {
+                            sys_ui_section: {
+                                id: '8e39ec21e040484fb3150cfea3f2088c'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_ledger'
+                                    caption: 'Vendor Sales Credit & Settlement Status'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '5'
                         }
                     },
                     {
@@ -1931,6 +2224,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '0b6c3b6f1a5749fa8eb2f3dd02e20746'
+                        key: {
+                            sys_ui_section: {
+                                id: '27b86b5ec25048a992a7cc5fa77edf45'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 60s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'event'
+                            position: '3'
+                        }
+                    },
+                    {
                         table: 'sys_ui_action_role'
                         id: '0b7d4ebb354e4ddb8c37adb29f71dcb1'
                         key: {
@@ -2010,6 +2325,28 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_wallet'
                             element: 'status'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '0d0afced474b4d1f88ba508f16745f73'
+                        key: {
+                            sys_ui_section: {
+                                id: '27b86b5ec25048a992a7cc5fa77edf45'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 60s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'rejection_reason'
+                            position: '13'
                         }
                     },
                     {
@@ -2258,6 +2595,28 @@ declare global {
                             name: 'x_495021_konnect_event'
                             element: 'redemption_deadline'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '10db05b9e5174e028c165735f0a1fc5b'
+                        key: {
+                            sys_ui_section: {
+                                id: '27b86b5ec25048a992a7cc5fa77edf45'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 60s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '14'
                         }
                     },
                     {
@@ -2514,6 +2873,28 @@ declare global {
                             name: 'x_495021_konnect_vendor'
                             element: 'status'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '15dee18ad9a64c59b65bae2c5b84d722'
+                        key: {
+                            sys_ui_section: {
+                                id: '27b86b5ec25048a992a7cc5fa77edf45'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 60s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'vendor'
+                            position: '4'
                         }
                     },
                     {
@@ -2863,6 +3244,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_action_role'
+                        id: '1e0c8d7e1156428aad47e725b788cecc'
+                        key: {
+                            sys_ui_action: '4dd43193bc584529b279378c4675dde0'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '1e14dae6b2f74c1aadd6ffa8dbe3c762'
                         deleted: true
@@ -3073,6 +3467,20 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_form'
+                        id: '22d5a35ec3174aa690908c6708e40a01'
+                        key: {
+                            name: 'x_2327324_konnect_purchase_tx'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '23000095f8934fcd9ca55a81b4c2c365'
                         key: {
@@ -3162,6 +3570,28 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_vendor'
                             element: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '24c57eb65c274ac1a82372aedbaad726'
+                        key: {
+                            sys_ui_section: {
+                                id: '27b86b5ec25048a992a7cc5fa77edf45'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 60s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'number'
+                            position: '1'
                         }
                     },
                     {
@@ -3297,6 +3727,21 @@ declare global {
                             name: 'x_495021_konnect_vendor_stall'
                             element: 'vendor'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: '27b86b5ec25048a992a7cc5fa77edf45'
+                        key: {
+                            name: 'x_2327324_konnect_purchase_tx'
+                            caption: 'POS Purchase & 60s QR Details'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
                         }
                     },
                     {
@@ -3691,6 +4136,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '3281dd734e7943c48971ad6a0c6ee829'
+                        key: {
+                            sys_ui_section: {
+                                id: '353ebd8e77904e9b8cdda994ef6fd7e8'
+                                key: {
+                                    name: 'x_2327324_konnect_digital_coupon'
+                                    caption: 'Digital Purchase Coupon / Redemption Receipt'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'item_name'
+                            position: '7'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '32c5d86fbf0a4f499803f02a72d3d0d9'
                         deleted: true
@@ -3871,6 +4338,43 @@ declare global {
                         key: {
                             category: 'x_495021_konnect_payment'
                             prefix: 'PAY'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: '353ebd8e77904e9b8cdda994ef6fd7e8'
+                        key: {
+                            name: 'x_2327324_konnect_digital_coupon'
+                            caption: 'Digital Purchase Coupon / Redemption Receipt'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '3579dc39985a414db7d638db47180211'
+                        key: {
+                            sys_ui_section: {
+                                id: '8e39ec21e040484fb3150cfea3f2088c'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_ledger'
+                                    caption: 'Vendor Sales Credit & Settlement Status'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'purchase_transaction'
+                            position: '4'
                         }
                     },
                     {
@@ -4152,6 +4656,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '3afe46069b3e41ddbeb0ec3b29b42701'
+                        key: {
+                            sys_ui_section: {
+                                id: '8e39ec21e040484fb3150cfea3f2088c'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_ledger'
+                                    caption: 'Vendor Sales Credit & Settlement Status'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '9'
+                        }
+                    },
+                    {
                         table: 'sys_ui_action_role'
                         id: '3b3804e9a2364d268e48831508260727'
                         key: {
@@ -4236,6 +4762,14 @@ declare global {
                             value: 'payment_proof_received'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'par_dashboard_canvas'
+                        id: '3b714256546a4291b452eb47accb6c9a'
+                        key: {
+                            dashboard: '96cf49dd5fe740f2afdac69503d05f64'
+                            dashboard_tab: 'c2bd99ee117e4b39b8b00de455d4e9b5'
                         }
                     },
                     {
@@ -4422,6 +4956,28 @@ declare global {
                             value: 'settled'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '3e24231e9bc142cfbac31e5f2f921726'
+                        key: {
+                            sys_ui_section: {
+                                id: '353ebd8e77904e9b8cdda994ef6fd7e8'
+                                key: {
+                                    name: 'x_2327324_konnect_digital_coupon'
+                                    caption: 'Digital Purchase Coupon / Redemption Receipt'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'coupon_code'
+                            position: '2'
                         }
                     },
                     {
@@ -4733,6 +5289,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '42892722453f487c9eec5ae67e013bbb'
+                        key: {
+                            sys_ui_section: {
+                                id: '27b86b5ec25048a992a7cc5fa77edf45'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 60s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '42944ec39da649fda89d112e0686ff11'
                         key: {
@@ -4826,6 +5404,19 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_settlement'
                             element: 'batch_id'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: '453c694ec2b5473da8ce59ba5b4a5fad'
+                        key: {
+                            sys_ui_action: '04d8dc46c8314cdd97259c3c6c4310b8'
+                            sys_user_role: {
+                                id: 'fd005092a2ad4397945afc0fa039ae69'
+                                key: {
+                                    name: 'x_2327324_konnect.vendor'
+                                }
+                            }
                         }
                     },
                     {
@@ -5085,6 +5676,28 @@ declare global {
                             value: 'approved'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '4939fc2f7d984e7fa434ad84fcf30b18'
+                        key: {
+                            sys_ui_section: {
+                                id: '27b86b5ec25048a992a7cc5fa77edf45'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 60s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'qr_token'
+                            position: '9'
                         }
                     },
                     {
@@ -5611,6 +6224,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '52a3d6b1dfff41fa9f559a76af7ff92a'
+                        key: {
+                            sys_ui_section: {
+                                id: '353ebd8e77904e9b8cdda994ef6fd7e8'
+                                key: {
+                                    name: 'x_2327324_konnect_digital_coupon'
+                                    caption: 'Digital Purchase Coupon / Redemption Receipt'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'status'
+                            position: '9'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '5356e6ecc5194e5bab05668e88c3134d'
                         deleted: true
@@ -5771,6 +6406,28 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_vendor'
                             element: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '55f0d56076544533ba00d173b689a71b'
+                        key: {
+                            sys_ui_section: {
+                                id: '27b86b5ec25048a992a7cc5fa77edf45'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 60s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'amount'
+                            position: '6'
                         }
                     },
                     {
@@ -6664,6 +7321,20 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_form'
+                        id: '646d4ef9658149f2a2061698181f1e7b'
+                        key: {
+                            name: 'x_2327324_konnect_digital_coupon'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '648a910b90eb436685adeee9604fa4c1'
                         key: {
@@ -7405,6 +8076,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '6fb3b77e52e644f49eeda47630479fb8'
+                        key: {
+                            sys_ui_section: {
+                                id: '353ebd8e77904e9b8cdda994ef6fd7e8'
+                                key: {
+                                    name: 'x_2327324_konnect_digital_coupon'
+                                    caption: 'Digital Purchase Coupon / Redemption Receipt'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'value'
+                            position: '8'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '70065ba2ad6d4ed38d7343133344e06e'
                         key: {
@@ -7711,6 +8404,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '73eed2c9a702478598091d0fe07d7f57'
+                        key: {
+                            sys_ui_section: {
+                                id: '353ebd8e77904e9b8cdda994ef6fd7e8'
+                                key: {
+                                    name: 'x_2327324_konnect_digital_coupon'
+                                    caption: 'Digital Purchase Coupon / Redemption Receipt'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'number'
+                            position: '1'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '742aec67ef934c62bd584d2860214b9a'
                         deleted: true
@@ -8010,6 +8725,28 @@ declare global {
                     },
                     {
                         table: 'sys_ui_element'
+                        id: '797f4b813108424487ade01af8479710'
+                        key: {
+                            sys_ui_section: {
+                                id: '353ebd8e77904e9b8cdda994ef6fd7e8'
+                                key: {
+                                    name: 'x_2327324_konnect_digital_coupon'
+                                    caption: 'Digital Purchase Coupon / Redemption Receipt'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'issued_at'
+                            position: '10'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
                         id: '79af05818a0e4fbdad2a6837f068d85b'
                         key: {
                             sys_ui_section: {
@@ -8063,6 +8800,28 @@ declare global {
                                     name: 'x_2327324_konnect.organizer_admin'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '7a46e2081c134e37b1601ca51cbaafda'
+                        key: {
+                            sys_ui_section: {
+                                id: '27b86b5ec25048a992a7cc5fa77edf45'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 60s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'status'
+                            position: '8'
                         }
                     },
                     {
@@ -8362,6 +9121,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '804d4fd977474623ae6563fb228784df'
+                        key: {
+                            sys_ui_section: {
+                                id: '353ebd8e77904e9b8cdda994ef6fd7e8'
+                                key: {
+                                    name: 'x_2327324_konnect_digital_coupon'
+                                    caption: 'Digital Purchase Coupon / Redemption Receipt'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'purchase_transaction'
+                            position: '3'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '8059907b49db4eb483eeb8e50e85e66c'
                         deleted: true
@@ -8490,6 +9271,39 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_form_section'
+                        id: '83a99b7c151d4112afffa7ae6ed681a3'
+                        key: {
+                            sys_ui_form: {
+                                id: '646d4ef9658149f2a2061698181f1e7b'
+                                key: {
+                                    name: 'x_2327324_konnect_digital_coupon'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: '353ebd8e77904e9b8cdda994ef6fd7e8'
+                                key: {
+                                    name: 'x_2327324_konnect_digital_coupon'
+                                    caption: 'Digital Purchase Coupon / Redemption Receipt'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '83d49a14a97646eb8a08824f686069e4'
                         deleted: true
@@ -8527,6 +9341,28 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_purchase_tx'
                             element: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '8478360a790f43a795e132072fe5cada'
+                        key: {
+                            sys_ui_section: {
+                                id: '8e39ec21e040484fb3150cfea3f2088c'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_ledger'
+                                    caption: 'Vendor Sales Credit & Settlement Status'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'event'
+                            position: '3'
                         }
                     },
                     {
@@ -8816,6 +9652,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '897c962713c54eb99cdba59eadce7fb5'
+                        key: {
+                            sys_ui_section: {
+                                id: '27b86b5ec25048a992a7cc5fa77edf45'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 60s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'qr_expires_at'
+                            position: '10'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '898ebe8fe9924e508170846162813d78'
                         deleted: true
@@ -8896,6 +9754,28 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_wallet_ledger'
                             element: 'status'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '8b71c5264add41cea29f96ee964ed75b'
+                        key: {
+                            sys_ui_section: {
+                                id: '27b86b5ec25048a992a7cc5fa77edf45'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 60s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'confirmed_at'
+                            position: '12'
                         }
                     },
                     {
@@ -9054,6 +9934,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '8cfc102c1a194518ae0d6707aebc124c'
+                        key: {
+                            sys_ui_section: {
+                                id: '353ebd8e77904e9b8cdda994ef6fd7e8'
+                                key: {
+                                    name: 'x_2327324_konnect_digital_coupon'
+                                    caption: 'Digital Purchase Coupon / Redemption Receipt'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '11'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '8d05aa1f663a450083214cb23be0e623'
                         deleted: true
@@ -9109,6 +10011,21 @@ declare global {
                             }
                             element: 'assigned_user'
                             position: '8'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: '8e39ec21e040484fb3150cfea3f2088c'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_ledger'
+                            caption: 'Vendor Sales Credit & Settlement Status'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
                         }
                     },
                     {
@@ -9207,6 +10124,19 @@ declare global {
                             name: 'x_2327324_konnect_settlement'
                             element: 'total_credit_amount'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: '900f8d6475744fe1bd578f5425484820'
+                        key: {
+                            sys_ui_action: 'c947a9ce860542cf88b63bda6514a6db'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -9335,6 +10265,20 @@ declare global {
                         deleted: true
                         key: {
                             name: 'x_495021_konnect_settlement'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form'
+                        id: '91d41cb4a4814bbca7a9c8e35cc936e9'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_ledger'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
                         }
                     },
                     {
@@ -9614,6 +10558,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_action_role'
+                        id: '95b490bdc0de458fa6eb336156327708'
+                        key: {
+                            sys_ui_action: 'c947a9ce860542cf88b63bda6514a6db'
+                            sys_user_role: {
+                                id: 'fd005092a2ad4397945afc0fa039ae69'
+                                key: {
+                                    name: 'x_2327324_konnect.vendor'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: '962ead5f89f84bfa9ffbb472131cb9ed'
                         key: {
@@ -9633,6 +10590,28 @@ declare global {
                             }
                             element: 'net_payable_amount'
                             position: '9'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '96393fafa5a74827988315cf9b7de846'
+                        key: {
+                            sys_ui_section: {
+                                id: '8e39ec21e040484fb3150cfea3f2088c'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_ledger'
+                                    caption: 'Vendor Sales Credit & Settlement Status'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
                         }
                     },
                     {
@@ -9699,6 +10678,19 @@ declare global {
                                 }
                             }
                             element: 'stall_number'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: '97d962137669480fb2c1831af79a399a'
+                        key: {
+                            sys_ui_action: '04d8dc46c8314cdd97259c3c6c4310b8'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -9789,6 +10781,28 @@ declare global {
                         key: {
                             category: 'x_495021_konnect_wallet_ledger'
                             prefix: 'LED'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '9a2316c05cc143578867483f590ee15d'
+                        key: {
+                            sys_ui_section: {
+                                id: '353ebd8e77904e9b8cdda994ef6fd7e8'
+                                key: {
+                                    name: 'x_2327324_konnect_digital_coupon'
+                                    caption: 'Digital Purchase Coupon / Redemption Receipt'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
                         }
                     },
                     {
@@ -10313,6 +11327,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '9fd21f5d562c4d6388917a31ad76753c'
+                        key: {
+                            sys_ui_section: {
+                                id: '353ebd8e77904e9b8cdda994ef6fd7e8'
+                                key: {
+                                    name: 'x_2327324_konnect_digital_coupon'
+                                    caption: 'Digital Purchase Coupon / Redemption Receipt'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'vendor'
+                            position: '4'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '9feb5b9122b64adf825baa8e91c4e6e5'
                         deleted: true
@@ -10637,6 +11673,28 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_digital_coupon'
                             element: 'event'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'a5a8ae0203e645b6b487f5b0ab45bc6c'
+                        key: {
+                            sys_ui_section: {
+                                id: '27b86b5ec25048a992a7cc5fa77edf45'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 60s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'item_description'
+                            position: '5'
                         }
                     },
                     {
@@ -11280,6 +12338,39 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_form_section'
+                        id: 'b09bdb5e093842bea8638e407b6e2839'
+                        key: {
+                            sys_ui_form: {
+                                id: '91d41cb4a4814bbca7a9c8e35cc936e9'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_ledger'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: '8e39ec21e040484fb3150cfea3f2088c'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_ledger'
+                                    caption: 'Vendor Sales Credit & Settlement Status'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: 'b0addedc63d44547a8cf7fa992c90ef5'
                         key: {
@@ -11557,6 +12648,28 @@ declare global {
                             name: 'x_2327324_konnect_vendor'
                             element: 'menu_catalog_json'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'b54452b52b9647d9acb6f32f75f10a03'
+                        key: {
+                            sys_ui_section: {
+                                id: '353ebd8e77904e9b8cdda994ef6fd7e8'
+                                key: {
+                                    name: 'x_2327324_konnect_digital_coupon'
+                                    caption: 'Digital Purchase Coupon / Redemption Receipt'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'participant'
+                            position: '6'
                         }
                     },
                     {
@@ -12103,6 +13216,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: 'be9a4688c540462dacba7b0132a88759'
+                        key: {
+                            sys_security_acl: '3bb1e435cef64fb39b8db3cdeec9fae5'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'bebbd9e2419243ac81eb6b294bb73539'
                         key: {
@@ -12425,6 +13551,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'c2887904891d438090aa75e05cea6484'
+                        key: {
+                            sys_ui_section: {
+                                id: '8e39ec21e040484fb3150cfea3f2088c'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_ledger'
+                                    caption: 'Vendor Sales Credit & Settlement Status'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'status'
+                            position: '7'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'c2e006cb04f44c2db3a453c7a4caf218'
                         key: {
@@ -12606,6 +13754,28 @@ declare global {
                             name: 'x_2327324_konnect_vendor'
                             element: 'NULL'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'c7b1bb4a873e4f90888741b7aac1e7fe'
+                        key: {
+                            sys_ui_section: {
+                                id: '27b86b5ec25048a992a7cc5fa77edf45'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 60s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '7'
                         }
                     },
                     {
@@ -12799,6 +13969,28 @@ declare global {
                             }
                             element: 'verification_date'
                             position: '10'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'ca531ef7c27f4255837c618505cfc768'
+                        key: {
+                            sys_ui_section: {
+                                id: '8e39ec21e040484fb3150cfea3f2088c'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_ledger'
+                                    caption: 'Vendor Sales Credit & Settlement Status'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'number'
+                            position: '1'
                         }
                     },
                     {
@@ -13148,6 +14340,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: 'd13a21cbc57b463ca8c808d4cb60f6c2'
+                        key: {
+                            sys_security_acl: '3bb1e435cef64fb39b8db3cdeec9fae5'
+                            sys_user_role: {
+                                id: 'fd005092a2ad4397945afc0fa039ae69'
+                                key: {
+                                    name: 'x_2327324_konnect.vendor'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'd14a5cd64b5947f2b0da4dcfde00230c'
                         key: {
@@ -13176,6 +14381,28 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_vendor'
                             element: 'status'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'd1b545f312234e0fbecff3ec2e7b1b44'
+                        key: {
+                            sys_ui_section: {
+                                id: '8e39ec21e040484fb3150cfea3f2088c'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_ledger'
+                                    caption: 'Vendor Sales Credit & Settlement Status'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'credit_amount'
+                            position: '6'
                         }
                     },
                     {
@@ -14253,6 +15480,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'e2dc9b4ebf934d33abf3f80bb12bb04a'
+                        key: {
+                            sys_ui_section: {
+                                id: '353ebd8e77904e9b8cdda994ef6fd7e8'
+                                key: {
+                                    name: 'x_2327324_konnect_digital_coupon'
+                                    caption: 'Digital Purchase Coupon / Redemption Receipt'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '5'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'e30bd3449e4d4f339f526278ba3e3731'
                         deleted: true
@@ -14595,6 +15844,28 @@ declare global {
                             name: 'x_2327324_konnect_payment'
                             element: 'number'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'ea0389d9b0504767b035ad4527aa342a'
+                        key: {
+                            sys_ui_section: {
+                                id: '8e39ec21e040484fb3150cfea3f2088c'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_ledger'
+                                    caption: 'Vendor Sales Credit & Settlement Status'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'vendor'
+                            position: '2'
                         }
                     },
                     {
@@ -15109,6 +16380,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'f325b7733c044ed59f725a0a9a5a8842'
+                        key: {
+                            sys_ui_section: {
+                                id: '27b86b5ec25048a992a7cc5fa77edf45'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 60s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'participant'
+                            position: '11'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'f378fb38b5ae49c0ab3956f75452f2ff'
                         key: {
@@ -15519,6 +16812,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'fb01a49d47964bc8b0141c7968d0c328'
+                        key: {
+                            sys_ui_section: {
+                                id: '27b86b5ec25048a992a7cc5fa77edf45'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 60s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'transaction_id'
+                            position: '2'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'fbc33216fdd44a64ad9b139e33e44530'
                         deleted: true
@@ -15551,6 +16866,39 @@ declare global {
                                 id: '754a6cdbfd7e4ce9b4882601c4b20bd8'
                                 key: {
                                     name: 'x_2327324_konnect.financer'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: 'fbef861ad31a434eb1ea7927c14b0356'
+                        key: {
+                            sys_ui_form: {
+                                id: '22d5a35ec3174aa690908c6708e40a01'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: '27b86b5ec25048a992a7cc5fa77edf45'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 60s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
                                 }
                             }
                         }
@@ -15647,6 +16995,14 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_payment'
                             element: 'proof_attachment_sys_id'
+                        }
+                    },
+                    {
+                        table: 'par_dashboard_visibility'
+                        id: 'fec21d76fe6a4b86a969f439ba8a71c1'
+                        key: {
+                            dashboard: '96cf49dd5fe740f2afdac69503d05f64'
+                            experience: '665d91fa2edf40db96019cacb8bf07b3'
                         }
                     },
                     {
