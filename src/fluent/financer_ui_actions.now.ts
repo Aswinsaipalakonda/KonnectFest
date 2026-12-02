@@ -475,3 +475,66 @@ export const uaFinancerPaySettlement = UiAction({
         action.setRedirectURL(current);
     `,
 })
+
+export const uaFinancerGenerateSettlementBatch = UiAction({
+    $id: Now.ID['ua_fin_gen_settlement_batch'],
+    table: 'x_2327324_konnect_vendor',
+    actionName: 'generate_settlement_batch',
+    name: 'Generate Settlement Batch',
+    active: true,
+    showUpdate: true,
+    order: 300,
+    roles: [roleFinancer, roleOrganizerAdmin],
+    hint: 'Aggregate all unsettled vendor ledger credits for this vendor into a new Settlement Batch',
+    condition: "current.status == 'active' || current.status == 'approved'",
+    form: { showButton: true, style: 'primary' },
+    workspace: { isConfigurableWorkspace: true, showFormButtonV2: true },
+    script: `
+        var vendorId = current.getUniqueValue();
+        var eventId = current.getValue('event');
+        var vlGr = new GlideRecord('x_2327324_konnect_vendor_ledger');
+        vlGr.addQuery('vendor', vendorId);
+        vlGr.addQuery('event', eventId);
+        vlGr.addQuery('status', 'unsettled');
+        vlGr.query();
+
+        var totalCredits = 0;
+        var ledgerIds = [];
+        while (vlGr.next()) {
+            totalCredits += parseFloat(vlGr.getValue('credit_amount') || '0');
+            ledgerIds.push(vlGr.getUniqueValue());
+        }
+
+        if (ledgerIds.length === 0 || totalCredits <= 0) {
+            gs.addErrorMessage('No unsettled vendor ledger credits found for ' + current.getValue('name') + '.');
+            action.setRedirectURL(current);
+            return;
+        }
+
+        var batchId = 'SET-' + new GlideDateTime().getNumericValue();
+        var setGr = new GlideRecord('x_2327324_konnect_settlement');
+        setGr.initialize();
+        setGr.setValue('batch_id', batchId);
+        setGr.setValue('event', eventId);
+        setGr.setValue('vendor', vendorId);
+        setGr.setValue('total_credit_amount', totalCredits);
+        setGr.setValue('adjustments_amount', 0);
+        setGr.setValue('net_payable_amount', totalCredits);
+        setGr.setValue('status', 'reviewed');
+        setGr.setValue('reviewed_by', gs.getUserID());
+        setGr.setValue('notes', 'Generated from vendor ' + current.getValue('name') + ' (' + ledgerIds.length + ' transactions).');
+        var setSysId = setGr.insert();
+
+        for (var i = 0; i < ledgerIds.length; i++) {
+            var updVl = new GlideRecord('x_2327324_konnect_vendor_ledger');
+            if (updVl.get(ledgerIds[i])) {
+                updVl.setValue('status', 'in_settlement_batch');
+                updVl.setValue('settlement_batch', setSysId);
+                updVl.update();
+            }
+        }
+
+        gs.addInfoMessage('Created Settlement Batch ' + batchId + ' for ₹' + totalCredits.toFixed(2) + '.');
+        action.setRedirectURL(setGr);
+    `,
+})

@@ -455,6 +455,26 @@ declare global {
                         table: 'sys_app_module'
                         id: '3cf684988e9b49db98268db8a50db494'
                     }
+                    notif_fin_payment_rejected: {
+                        table: 'sysevent_email_action'
+                        id: 'ad8fd031b3cf49bea0711a61dbbf3c9d'
+                    }
+                    notif_fin_payment_verified: {
+                        table: 'sysevent_email_action'
+                        id: '11f9ae2f2b5c48f8b7b7192479389b45'
+                    }
+                    notif_fin_refund_decision: {
+                        table: 'sysevent_email_action'
+                        id: '915bd82c6f4140f0ac04c2042882ab83'
+                    }
+                    notif_fin_refund_submitted: {
+                        table: 'sysevent_email_action'
+                        id: '43c140902b0b4e65bc99427bd9edf3b4'
+                    }
+                    notif_fin_settlement_paid: {
+                        table: 'sysevent_email_action'
+                        id: '25ecde3ebed44f01a4603a8b079bf05e'
+                    }
                     notif_reg_approved: {
                         table: 'sysevent_email_action'
                         id: 'e9239f1a9ed7468a9f752a7c20c4fc8a'
@@ -471,9 +491,41 @@ declare global {
                         table: 'sys_module'
                         id: '4ca725d311984435a7273f6265a2417e'
                     }
+                    par_dash_financer_overview: {
+                        table: 'par_dashboard'
+                        id: '155225d700a146af81444ee081623374'
+                    }
+                    par_dash_tab_financer_1: {
+                        table: 'par_dashboard_tab'
+                        id: 'c30de766679a45d88b24ae6807fe451b'
+                    }
                     rep_event_summary_bar: {
                         table: 'sys_report'
                         id: '316e29b0fe13474a8e84a6c126383abf'
+                    }
+                    rep_fin_payment_status: {
+                        table: 'sys_report'
+                        id: '4cefb59c0fa14cad865792f4c9bab04c'
+                    }
+                    rep_fin_refunds: {
+                        table: 'sys_report'
+                        id: '650aa6d474664e1c992478816a3819c2'
+                    }
+                    rep_fin_settlements: {
+                        table: 'sys_report'
+                        id: 'e9ef0bf6a4a24eab8571c6cf91d54cf0'
+                    }
+                    rep_fin_transactions: {
+                        table: 'sys_report'
+                        id: 'f7aaf85803b64da6b88f9a3d12520b14'
+                    }
+                    rep_fin_wallet_credits: {
+                        table: 'sys_report'
+                        id: '924f9bc1689e47b5994bc5180dfa3717'
+                    }
+                    rep_fin_wallet_liability: {
+                        table: 'sys_report'
+                        id: 'e23c7b7225af45aea4675e5c8d16be40'
                     }
                     rep_settlement_status: {
                         table: 'sys_report'
@@ -686,6 +738,10 @@ declare global {
                     ua_fin_credit_wallet: {
                         table: 'sys_ui_action'
                         id: '8393ae40df084a89be62df324bf057ff'
+                    }
+                    ua_fin_gen_settlement_batch: {
+                        table: 'sys_ui_action'
+                        id: 'f825f11c463a4507b616ecf9d80e8612'
                     }
                     ua_fin_pay_settlement: {
                         table: 'sys_ui_action'
@@ -8299,6 +8355,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_action_role'
+                        id: '96dde036de9a4b0a80d4565e36b18853'
+                        key: {
+                            sys_ui_action: 'f825f11c463a4507b616ecf9d80e8612'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '96f29935c33a49fa93cea880e2d7cd09'
                         key: {
@@ -10021,6 +10090,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'par_dashboard_canvas'
+                        id: 'b2b1dfeacd4641798f0e30588ce6ae8c'
+                        key: {
+                            dashboard: '155225d700a146af81444ee081623374'
+                            dashboard_tab: 'c30de766679a45d88b24ae6807fe451b'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'b2e00cf41a394b4b9970facf96bbd8a0'
                         key: {
@@ -10417,6 +10494,14 @@ declare global {
                             }
                             element: 'batch_id'
                             position: '2'
+                        }
+                    },
+                    {
+                        table: 'par_dashboard_visibility'
+                        id: 'bb003f6a7ffe48b696828424c8935ee8'
+                        key: {
+                            dashboard: '155225d700a146af81444ee081623374'
+                            experience: '8ca9e6bf9e10438d8c33ecb74171be84'
                         }
                     },
                     {
@@ -13711,6 +13796,19 @@ declare global {
                                 id: 'f57a6dd143ed4f8295da2a989c43f9f7'
                                 key: {
                                     name: 'x_495021_konnect.financer'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: 'fbe989d0784d4fe89374ad184a9e7b2a'
+                        key: {
+                            sys_ui_action: 'f825f11c463a4507b616ecf9d80e8612'
+                            sys_user_role: {
+                                id: '754a6cdbfd7e4ce9b4882601c4b20bd8'
+                                key: {
+                                    name: 'x_2327324_konnect.financer'
                                 }
                             }
                         }
