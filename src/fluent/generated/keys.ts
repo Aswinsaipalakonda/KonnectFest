@@ -141,6 +141,10 @@ declare global {
                         table: 'sys_security_acl'
                         id: 'd58d4c031e72447cb09e3f656eaa32a7'
                     }
+                    acl_ux_route_organizer_ws: {
+                        table: 'sys_security_acl'
+                        id: '756f575c9e36496492d5eb9a5e9ce9bb'
+                    }
                     acl_vendor_ledger_read: {
                         table: 'sys_security_acl'
                         id: 'bf4fd395e3614b4590acafe2a90b512d'
@@ -216,6 +220,74 @@ declare global {
                     app_list_fin_wled: {
                         table: 'sys_ux_applicability_m2m_list'
                         id: 'c657b39deccb47cdb9aba0ba6c5d50fe'
+                    }
+                    app_list_org_actev: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: 'bc3a68f2358b442c8f9a4c05ab709f08'
+                    }
+                    app_list_org_allev: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: '1fb80fca93bc4097b7d1969a22a4fc00'
+                    }
+                    app_list_org_allp: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: '0b9060d5c15b4da79fb60ba04c5a764a'
+                    }
+                    app_list_org_allv: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: 'f5e8e712936e4a04b5773cc680cf382b'
+                    }
+                    app_list_org_aud: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: 'e8f470d7dd814692bb1752f4f7e65932'
+                    }
+                    app_list_org_cmpev: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: 'de3b43c92a9348bcbc33e3211c7c4189'
+                    }
+                    app_list_org_coup: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: '2b636e479c98443f86da6a0a3365b496'
+                    }
+                    app_list_org_pendp: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: 'af9f7da143264f09aee1f45994cbca5e'
+                    }
+                    app_list_org_pendv: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: '326526c427a048bc954dd2a1fc913716'
+                    }
+                    app_list_org_ref: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: 'b363bf4cb29a46098483e1b16cc0a238'
+                    }
+                    app_list_org_set: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: '86e7f05979ca4f87af739c6a75dc6f27'
+                    }
+                    app_list_org_stalls: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: '2d8ff7ef874d43c48ae562e685a8de31'
+                    }
+                    app_list_org_tx: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: '265ba6edbd6942eaa05fc3bf8a22e0cc'
+                    }
+                    app_list_org_wal: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: 'ff4943c9eb49483fa276e510ab090104'
+                    }
+                    app_list_org_walq: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: 'ab066b6a69b2416b90c3365b17813687'
+                    }
+                    app_list_org_wled: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: '07d39b5ec0704068ab045bfd17d49f02'
+                    }
+                    app_organizer_workspace: {
+                        table: 'sys_ux_applicability'
+                        id: '5eaf20d47963489e855ebdefc470dcf1'
                     }
                     atf_suite_konnectfest: {
                         table: 'sys_atf_test_suite'
@@ -314,6 +386,30 @@ declare global {
                         table: 'sys_ux_list_category'
                         id: '603788dc870849aca22b39ffd15e4de5'
                     }
+                    cat_org_audit: {
+                        table: 'sys_ux_list_category'
+                        id: '1c4f11723d7145788014a5b8a284de87'
+                    }
+                    cat_org_commerce: {
+                        table: 'sys_ux_list_category'
+                        id: '1d573fcd9e484006a9f7ab60cd91ed51'
+                    }
+                    cat_org_events: {
+                        table: 'sys_ux_list_category'
+                        id: 'c1173960631146d58a702a6f0b975fb7'
+                    }
+                    cat_org_participants: {
+                        table: 'sys_ux_list_category'
+                        id: '9cb99bc22afe4aa68cd152fe0f2052fc'
+                    }
+                    cat_org_vendors: {
+                        table: 'sys_ux_list_category'
+                        id: 'b3288a9764c74dd4b914c73028cab179'
+                    }
+                    cat_org_wallets: {
+                        table: 'sys_ux_list_category'
+                        id: 'abdce24141d24ee8a16dfd085bbacfe7'
+                    }
                     cat_vendor_onboarding: {
                         table: 'sc_cat_item_producer'
                         id: 'a8d278888d3d4b42927fb96ace6ca187'
@@ -326,6 +422,10 @@ declare global {
                     list_cfg_financer_workspace: {
                         table: 'sys_ux_list_menu_config'
                         id: '96e5d3e9059146a18e756d1fa2e7e926'
+                    }
+                    list_cfg_organizer_workspace: {
+                        table: 'sys_ux_list_menu_config'
+                        id: '38122ac85ebf4b36994d9a34fdfbafe4'
                     }
                     list_fin_all_payments: {
                         table: 'sys_ux_list'
@@ -378,6 +478,70 @@ declare global {
                     list_fin_wallets: {
                         table: 'sys_ux_list'
                         id: '7c9abd55b08e483e8e7f910f7a125565'
+                    }
+                    list_org_active_events: {
+                        table: 'sys_ux_list'
+                        id: '88f903acd3a24222bd81b8b9acff65fc'
+                    }
+                    list_org_all_events: {
+                        table: 'sys_ux_list'
+                        id: 'ecaed83b22364eaabf3fb16fa0ae1741'
+                    }
+                    list_org_all_part: {
+                        table: 'sys_ux_list'
+                        id: '3983601d98b047feaf4701deddc84f1e'
+                    }
+                    list_org_all_vendors: {
+                        table: 'sys_ux_list'
+                        id: '0cefd3cc76e4431fbc7cbcdc63698ac1'
+                    }
+                    list_org_audit_log: {
+                        table: 'sys_ux_list'
+                        id: 'f98b905dd15a4bcba7570e6d1061f8fe'
+                    }
+                    list_org_completed_events: {
+                        table: 'sys_ux_list'
+                        id: '5f40c8b6e1904a11bfccc3186dbf4e99'
+                    }
+                    list_org_coupons: {
+                        table: 'sys_ux_list'
+                        id: 'c9187100ed3e483a899b3f60f0e644df'
+                    }
+                    list_org_pending_part: {
+                        table: 'sys_ux_list'
+                        id: '4e2919b5345f400eb81ccc2c100ae21c'
+                    }
+                    list_org_pending_vendors: {
+                        table: 'sys_ux_list'
+                        id: 'b02243544243454e99381d98af9f644b'
+                    }
+                    list_org_refunds: {
+                        table: 'sys_ux_list'
+                        id: '3b5b6d475f254fab8f7f22d2ef5857fa'
+                    }
+                    list_org_settlements: {
+                        table: 'sys_ux_list'
+                        id: '18df46ffed67490991a67294a267b294'
+                    }
+                    list_org_stalls: {
+                        table: 'sys_ux_list'
+                        id: '5747a98a007943918c8caa15e46b7aa0'
+                    }
+                    list_org_transactions: {
+                        table: 'sys_ux_list'
+                        id: 'a712c0590cc7459bb3980cdee43d2581'
+                    }
+                    list_org_wallet_ledger: {
+                        table: 'sys_ux_list'
+                        id: '65e3cb918923448e8bf28ae8ac4c7e5e'
+                    }
+                    list_org_wallet_queue: {
+                        table: 'sys_ux_list'
+                        id: 'd71b624319c7443d809f750dce0801a8'
+                    }
+                    list_org_wallets: {
+                        table: 'sys_ux_list'
+                        id: '151d7324051d4914b990d4e88d2f8ea5'
                     }
                     menu_konnectfest: {
                         table: 'sys_app_application'
@@ -499,6 +663,14 @@ declare global {
                         table: 'sysevent_email_action'
                         id: '25ecde3ebed44f01a4603a8b079bf05e'
                     }
+                    notif_org_event_completed: {
+                        table: 'sysevent_email_action'
+                        id: 'b37ac47c47c14da79d012798ddf29c7d'
+                    }
+                    notif_org_vendor_active: {
+                        table: 'sysevent_email_action'
+                        id: 'e8ac16ef90e64c2c9a83fa99b93ea714'
+                    }
                     notif_reg_approved: {
                         table: 'sysevent_email_action'
                         id: 'e9239f1a9ed7468a9f752a7c20c4fc8a'
@@ -519,9 +691,17 @@ declare global {
                         table: 'par_dashboard'
                         id: '155225d700a146af81444ee081623374'
                     }
+                    par_dash_organizer_overview: {
+                        table: 'par_dashboard'
+                        id: '4fec17b4dedd4d8ca5f022ac657f52fb'
+                    }
                     par_dash_tab_financer_1: {
                         table: 'par_dashboard_tab'
                         id: 'c30de766679a45d88b24ae6807fe451b'
+                    }
+                    par_dash_tab_organizer_1: {
+                        table: 'par_dashboard_tab'
+                        id: '42aa192ba1c54358b1745373e2627779'
                     }
                     rep_event_summary_bar: {
                         table: 'sys_report'
@@ -550,6 +730,18 @@ declare global {
                     rep_fin_wallet_liability: {
                         table: 'sys_report'
                         id: 'e23c7b7225af45aea4675e5c8d16be40'
+                    }
+                    rep_org_participants: {
+                        table: 'sys_report'
+                        id: '9517b13acc974ed9a8e252e227242e40'
+                    }
+                    rep_org_vendor_sales: {
+                        table: 'sys_report'
+                        id: '9d880d3795b64e07a5232cd978843e8a'
+                    }
+                    rep_org_wallets: {
+                        table: 'sys_report'
+                        id: '223ff7912d7647869513260711a4d02c'
                     }
                     rep_settlement_status: {
                         table: 'sys_report'
@@ -795,6 +987,22 @@ declare global {
                         table: 'sys_ui_action'
                         id: '194bdbbf5d8f412987671e7f5204c15a'
                     }
+                    ua_org_approve_vendor: {
+                        table: 'sys_ui_action'
+                        id: '4340f70d8ff541689293f1704963691f'
+                    }
+                    ua_org_close_event: {
+                        table: 'sys_ui_action'
+                        id: 'f5aa0fc6a4644419a12a11a610517894'
+                    }
+                    ua_org_init_wallet: {
+                        table: 'sys_ui_action'
+                        id: '51428e9111c64a39947a838ea49cc507'
+                    }
+                    ua_org_suspend_vendor: {
+                        table: 'sys_ui_action'
+                        id: '6300666b5bca48fdb01cc2b473a6934e'
+                    }
                     ws_konnectfest_financer: {
                         table: 'sys_ux_page_registry'
                         id: '8ca9e6bf9e10438d8c33ecb74171be84'
@@ -886,6 +1094,98 @@ declare global {
                     'ws_konnectfest_financer_sys_ux_screen_type_simple-list': {
                         table: 'sys_ux_screen_type'
                         id: 'c288c0cd8b5a46d6b886d7b6d9496229'
+                    }
+                    ws_konnectfest_organizer: {
+                        table: 'sys_ux_page_registry'
+                        id: 'dbf92c150d3b44b7b71bded08489ff68'
+                    }
+                    ws_konnectfest_organizer_sys_ux_app_config_workspace: {
+                        table: 'sys_ux_app_config'
+                        id: '37257d949cb341d09d94f8775c5cd30b'
+                    }
+                    ws_konnectfest_organizer_sys_ux_app_route_home: {
+                        table: 'sys_ux_app_route'
+                        id: '25b606da6aef4daeb64d40be5cd5110e'
+                    }
+                    ws_konnectfest_organizer_sys_ux_app_route_list: {
+                        table: 'sys_ux_app_route'
+                        id: '5357d286ea1e448d94b86e39b0e2bddf'
+                    }
+                    ws_konnectfest_organizer_sys_ux_app_route_record: {
+                        table: 'sys_ux_app_route'
+                        id: '9d39a90e4edc415a8969c2cd17f2554c'
+                    }
+                    'ws_konnectfest_organizer_sys_ux_app_route_simple-list': {
+                        table: 'sys_ux_app_route'
+                        id: 'de72bc500c584565934c465e22bc2a48'
+                    }
+                    ws_konnectfest_organizer_sys_ux_macroponent_record: {
+                        table: 'sys_ux_macroponent'
+                        id: 'e328df86985847c384a9f699d295fe4f'
+                    }
+                    ws_konnectfest_organizer_sys_ux_page_property_chrome_footer: {
+                        table: 'sys_ux_page_property'
+                        id: 'f9dad02e0e8e4515a577008eebc78649'
+                    }
+                    ws_konnectfest_organizer_sys_ux_page_property_chrome_header: {
+                        table: 'sys_ux_page_property'
+                        id: '969b4a9f353f4f909737c74d889292d5'
+                    }
+                    ws_konnectfest_organizer_sys_ux_page_property_chrome_tab: {
+                        table: 'sys_ux_page_property'
+                        id: '222e34b7b9c8404d82ab95bb677f3442'
+                    }
+                    ws_konnectfest_organizer_sys_ux_page_property_chrome_toolbar: {
+                        table: 'sys_ux_page_property'
+                        id: '7e02fa0556dc4e148274c4c64312828b'
+                    }
+                    ws_konnectfest_organizer_sys_ux_page_property_listConfigId: {
+                        table: 'sys_ux_page_property'
+                        id: '36311c39dd5645b497509e4d6e29bf69'
+                    }
+                    ws_konnectfest_organizer_sys_ux_page_property_view: {
+                        table: 'sys_ux_page_property'
+                        id: 'd127591cfbfd4ea09a9eb8f885fba636'
+                    }
+                    ws_konnectfest_organizer_sys_ux_page_property_wbApplicabilityConfigId: {
+                        table: 'sys_ux_page_property'
+                        id: 'c622e25cd0ce4d159057d0b82aefc785'
+                    }
+                    ws_konnectfest_organizer_sys_ux_registry_m2m_category_unifiedNav: {
+                        table: 'sys_ux_registry_m2m_category'
+                        id: 'a05381aafb39404bb072a5ed878c8899'
+                    }
+                    ws_konnectfest_organizer_sys_ux_screen_home: {
+                        table: 'sys_ux_screen'
+                        id: '49129c5ceb354296a7a51c738df7ec7f'
+                    }
+                    ws_konnectfest_organizer_sys_ux_screen_list: {
+                        table: 'sys_ux_screen'
+                        id: '60a31c9dad87495ca1b21d4a4f182ea2'
+                    }
+                    ws_konnectfest_organizer_sys_ux_screen_record: {
+                        table: 'sys_ux_screen'
+                        id: 'ea4b948c65144ec7ad72d6d0a6c44507'
+                    }
+                    'ws_konnectfest_organizer_sys_ux_screen_simple-list': {
+                        table: 'sys_ux_screen'
+                        id: 'a3f30f57d56845bb852bf45d2ccb5b7e'
+                    }
+                    ws_konnectfest_organizer_sys_ux_screen_type_home: {
+                        table: 'sys_ux_screen_type'
+                        id: 'f923eb4f32fa49edb210cf044361ad12'
+                    }
+                    ws_konnectfest_organizer_sys_ux_screen_type_list: {
+                        table: 'sys_ux_screen_type'
+                        id: '25f39eaa6a544e798aadc0497e8dee1c'
+                    }
+                    ws_konnectfest_organizer_sys_ux_screen_type_record: {
+                        table: 'sys_ux_screen_type'
+                        id: 'e41bf98048ca45ea95764c9766947f21'
+                    }
+                    'ws_konnectfest_organizer_sys_ux_screen_type_simple-list': {
+                        table: 'sys_ux_screen_type'
+                        id: '03159ee2d9a34df7b9626fa4c2a663e8'
                     }
                 }
                 composite: [
@@ -1242,6 +1542,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '05cf1cd7b0c14d5c9cc22aed0018b9b6'
+                        key: {
+                            sys_ui_section: {
+                                id: '079e14ef10cb48a58c81af920a1f50f0'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor'
+                                    caption: 'Vendor & Stall Authorization'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'event'
+                            position: '4'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '05d02d18e85d41cc81bed6ae745d898c'
                         deleted: true
@@ -1334,6 +1656,35 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_section'
+                        id: '079e14ef10cb48a58c81af920a1f50f0'
+                        key: {
+                            name: 'x_2327324_konnect_vendor'
+                            caption: 'Vendor & Stall Authorization'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form'
+                        id: '07c6389af8884a60af7177acd4ab21ae'
+                        key: {
+                            name: 'x_2327324_konnect_participant'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '07f9a467821542969a63e14c2534db05'
                         deleted: true
@@ -1414,6 +1765,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '09d58c894b11484b8dd55bf9f8b38539'
+                        key: {
+                            sys_ui_section: {
+                                id: '079e14ef10cb48a58c81af920a1f50f0'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor'
+                                    caption: 'Vendor & Stall Authorization'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'name'
+                            position: '2'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '0a0630d5379741f4a62ec40688df4213'
                         deleted: true
@@ -1430,6 +1803,28 @@ declare global {
                             name: 'x_495021_konnect_wallet_ledger'
                             element: 'NULL'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '0a73b2611e1e4cd98f30b09d761a4de0'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd4fdd6578c5f44b8a698b3af13237794'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_stall'
+                                    caption: 'Vendor Stall Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'vendor'
+                            position: '3'
                         }
                     },
                     {
@@ -1549,6 +1944,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '0bdce084a8df4482a1eb66e6233eb657'
+                        key: {
+                            sys_ui_section: {
+                                id: '5e34a1204b43485789fce7664c5bcd66'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    caption: 'Participant Profile & Verification'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'status'
+                            position: '8'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '0be938d63b1f4f828131cf98cda8a96d'
                         deleted: true
@@ -1645,6 +2062,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '0db0a3d0f25a4bffb3a4499179f19e9a'
+                        key: {
+                            sys_ui_section: {
+                                id: '5e34a1204b43485789fce7664c5bcd66'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    caption: 'Participant Profile & Verification'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'email'
+                            position: '3'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '0e2b392d8c6840dd934c3d30f7ab7128'
                         key: {
@@ -1723,6 +2162,28 @@ declare global {
                             name: 'x_495021_konnect_wallet_ledger'
                             element: 'notes'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '10596523c9184aa2895add1d25a7adae'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd5acd65109584ca1aa57f7e3d7214666'
+                                key: {
+                                    name: 'x_2327324_konnect_wallet'
+                                    caption: 'Participant Event Wallet'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'participant'
+                            position: '2'
                         }
                     },
                     {
@@ -2033,6 +2494,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '1570db378d7144eda10440ab334d61e6'
+                        key: {
+                            sys_security_acl: '756f575c9e36496492d5eb9a5e9ce9bb'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '15967f4b3ff047aebb742b2994318413'
                         deleted: true
@@ -2184,6 +2658,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '1a9e32fd79064e21bc53e4d6c89b9f56'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd5acd65109584ca1aa57f7e3d7214666'
+                                key: {
+                                    name: 'x_2327324_konnect_wallet'
+                                    caption: 'Participant Event Wallet'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'status'
+                            position: '4'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '1ab01815cc6a4b4d95dd30be455e7361'
                         key: {
@@ -2248,6 +2744,19 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_payment'
                             element: 'wallet_credit_status'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: '1bcc4f6afa6d4937b8dc7048a49246a3'
+                        key: {
+                            sys_ui_action: '6300666b5bca48fdb01cc2b473a6934e'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -2471,6 +2980,20 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_form'
+                        id: '2107945bf3054586ad3fdb9e99ee3978'
+                        key: {
+                            name: 'x_2327324_konnect_vendor'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '213936978f3d4f4fb154702cc9be939c'
                         deleted: true
@@ -2516,6 +3039,28 @@ declare global {
                                     name: 'x_2327324_konnect.vendor'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '2200edf3b20c4396b6b6d19c109f9a70'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd5acd65109584ca1aa57f7e3d7214666'
+                                key: {
+                                    name: 'x_2327324_konnect_wallet'
+                                    caption: 'Participant Event Wallet'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'available_balance'
+                            position: '7'
                         }
                     },
                     {
@@ -2827,6 +3372,28 @@ declare global {
                             value: 'rejected'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '2a71470741534462bb87dc23e6a1d420'
+                        key: {
+                            sys_ui_section: {
+                                id: '079e14ef10cb48a58c81af920a1f50f0'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor'
+                                    caption: 'Vendor & Stall Authorization'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'stall_number'
+                            position: '5'
                         }
                     },
                     {
@@ -3197,6 +3764,28 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_purchase_tx'
                             element: 'idempotency_key'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '339a60bb8ac8402ab8e05b6c742aed2d'
+                        key: {
+                            sys_ui_section: {
+                                id: '5e34a1204b43485789fce7664c5bcd66'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    caption: 'Participant Profile & Verification'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'college_organization'
+                            position: '5'
                         }
                     },
                     {
@@ -3724,6 +4313,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '3c98287559c244da9c30b97f6d46ccc9'
+                        key: {
+                            sys_ui_section: {
+                                id: '5e34a1204b43485789fce7664c5bcd66'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    caption: 'Participant Profile & Verification'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'event'
+                            position: '7'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '3cd3c73e976f40b2af365310588b27a5'
                         deleted: true
@@ -3748,6 +4359,19 @@ declare global {
                         key: {
                             category: 'x_2327324_konnect_purchase_tx'
                             prefix: 'TXN'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: '3d5b53ae68004b32aca1209f86b053a6'
+                        key: {
+                            sys_ui_action: 'f5aa0fc6a4644419a12a11a610517894'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -3835,6 +4459,39 @@ declare global {
                                 id: 'b5097ac68b514c8da99cd643ea17f6bb'
                                 key: {
                                     name: 'x_495021_konnect.organizer_admin'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: '3ee1bc2a6e354f809e0932b1af297f8d'
+                        key: {
+                            sys_ui_form: {
+                                id: '07c6389af8884a60af7177acd4ab21ae'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: '5e34a1204b43485789fce7664c5bcd66'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    caption: 'Participant Profile & Verification'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
                                 }
                             }
                         }
@@ -4086,6 +4743,28 @@ declare global {
                                     name: 'x_2327324_konnect.participant'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '42a4c87b109044eebd6cdf4b50dd950d'
+                        key: {
+                            sys_ui_section: {
+                                id: '079e14ef10cb48a58c81af920a1f50f0'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor'
+                                    caption: 'Vendor & Stall Authorization'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'category'
+                            position: '3'
                         }
                     },
                     {
@@ -4707,6 +5386,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '4fe279fa7072442598902453a5c47a88'
+                        key: {
+                            sys_ui_section: {
+                                id: '079e14ef10cb48a58c81af920a1f50f0'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor'
+                                    caption: 'Vendor & Stall Authorization'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '4ff7f2fca4d0453b84895eb3b9b8d05c'
                         deleted: true
@@ -4730,6 +5431,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '504af4ab550d40b6bf9f41c242a9bb29'
+                        key: {
+                            sys_ui_section: {
+                                id: '5e34a1204b43485789fce7664c5bcd66'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    caption: 'Participant Profile & Verification'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '506f6acd64af4970a7453752fec42918'
                         key: {
@@ -4748,6 +5471,28 @@ declare global {
                                     name: 'x_2327324_konnect.financer'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '5093f65cc12a4eaea60b848b1f4e7ebe'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd4fdd6578c5f44b8a698b3af13237794'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_stall'
+                                    caption: 'Vendor Stall Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '4'
                         }
                     },
                     {
@@ -5065,6 +5810,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '56c4a89fb19a457baf56897fbc994869'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd5acd65109584ca1aa57f7e3d7214666'
+                                key: {
+                                    name: 'x_2327324_konnect_wallet'
+                                    caption: 'Participant Event Wallet'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'event'
+                            position: '3'
+                        }
+                    },
+                    {
                         table: 'sys_number'
                         id: '56f4f4fd5d7c4de590c456598620ccfe'
                         key: {
@@ -5156,6 +5923,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '59e76cd30cb74b0982b6bd4e2286b19d'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd5acd65109584ca1aa57f7e3d7214666'
+                                key: {
+                                    name: 'x_2327324_konnect_wallet'
+                                    caption: 'Participant Event Wallet'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'number'
+                            position: '1'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '5ad0fdc1aee14be3a702e7f8dc3cf0f8'
                         key: {
@@ -5224,6 +6013,28 @@ declare global {
                                     name: 'x_2327324_konnect.participant'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '5c3f03af5fc64de4a98a3a9dd7ac0ee8'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd5acd65109584ca1aa57f7e3d7214666'
+                                key: {
+                                    name: 'x_2327324_konnect_wallet'
+                                    caption: 'Participant Event Wallet'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'initial_amount'
+                            position: '6'
                         }
                     },
                     {
@@ -5352,6 +6163,21 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_section'
+                        id: '5e34a1204b43485789fce7664c5bcd66'
+                        key: {
+                            name: 'x_2327324_konnect_participant'
+                            caption: 'Participant Profile & Verification'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '5e3cc5c1fc4540609f0fb4d14215116e'
                         key: {
@@ -5387,6 +6213,28 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_participant'
                             element: 'email'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '5eceb0143c614425b22190ea8f426345'
+                        key: {
+                            sys_ui_section: {
+                                id: '5e34a1204b43485789fce7664c5bcd66'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    caption: 'Participant Profile & Verification'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'number'
+                            position: '1'
                         }
                     },
                     {
@@ -5589,6 +6437,28 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_payment'
                             element: 'wallet_credit_timestamp'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '6147ad2c5f72411caa69ab2675f827e8'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd4fdd6578c5f44b8a698b3af13237794'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_stall'
+                                    caption: 'Vendor Stall Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'active'
+                            position: '6'
                         }
                     },
                     {
@@ -5821,6 +6691,19 @@ declare global {
                             }
                             element: '.end_split'
                             position: '10'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: '65142d53cf534720a054da678660e59b'
+                        key: {
+                            sys_ui_action: '51428e9111c64a39947a838ea49cc507'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -6139,6 +7022,50 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '6a6895989ef24512a3bfc43cb9b03774'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd5acd65109584ca1aa57f7e3d7214666'
+                                key: {
+                                    name: 'x_2327324_konnect_wallet'
+                                    caption: 'Participant Event Wallet'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '6ac631f6135e44d0935b62c5b009e458'
+                        key: {
+                            sys_ui_section: {
+                                id: '5e34a1204b43485789fce7664c5bcd66'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    caption: 'Participant Profile & Verification'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'phone'
+                            position: '4'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '6ae2220cc8b84303b2597ed2940fc210'
                         key: {
@@ -6177,6 +7104,28 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_payment'
                             element: 'status'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '6b387257ca1d4d1491d166da30929233'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd5acd65109584ca1aa57f7e3d7214666'
+                                key: {
+                                    name: 'x_2327324_konnect_wallet'
+                                    caption: 'Participant Event Wallet'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '5'
                         }
                     },
                     {
@@ -6426,6 +7375,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '6f70af0f03984dfba803c871244d1caa'
+                        key: {
+                            sys_ui_section: {
+                                id: '079e14ef10cb48a58c81af920a1f50f0'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor'
+                                    caption: 'Vendor & Stall Authorization'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '6'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '6f929a63591d4086b2669d4c1afbcea2'
                         key: {
@@ -6497,6 +7468,28 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_event'
                             element: 'state'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '7135e3c1d38f48c191a1e7264075199b'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd5acd65109584ca1aa57f7e3d7214666'
+                                key: {
+                                    name: 'x_2327324_konnect_wallet'
+                                    caption: 'Participant Event Wallet'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'reserved_balance'
+                            position: '8'
                         }
                     },
                     {
@@ -6727,6 +7720,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '745567698b79417ab9546fbeff0b3cb0'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd4fdd6578c5f44b8a698b3af13237794'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_stall'
+                                    caption: 'Vendor Stall Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '7465fc450ac94525be44277ea331af7d'
                         key: {
@@ -6882,6 +7897,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_action_role'
+                        id: '770b3e47bd264351a115a5aa77eef4a3'
+                        key: {
+                            sys_ui_action: '4340f70d8ff541689293f1704963691f'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '770ca496f0744121a49968acc9886603'
                         key: {
@@ -6939,6 +7967,28 @@ declare global {
                             value: 'suspended'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '7831add05e0743fb9838dc57c32bb55f'
+                        key: {
+                            sys_ui_section: {
+                                id: '5e34a1204b43485789fce7664c5bcd66'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    caption: 'Participant Profile & Verification'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'sys_user'
+                            position: '9'
                         }
                     },
                     {
@@ -7238,6 +8288,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'par_dashboard_canvas'
+                        id: '7f33a22495944c4d8de3f4f6c3a927d7'
+                        key: {
+                            dashboard: '4fec17b4dedd4d8ca5f022ac657f52fb'
+                            dashboard_tab: '42aa192ba1c54358b1745373e2627779'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: '7f4cc4d652d046c4a2bdc04ce2efe44e'
                         key: {
@@ -7469,6 +8527,28 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_purchase_tx'
                             element: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '8486c305306a41f78dddf816497ed5c7'
+                        key: {
+                            sys_ui_section: {
+                                id: '079e14ef10cb48a58c81af920a1f50f0'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor'
+                                    caption: 'Vendor & Stall Authorization'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '11'
                         }
                     },
                     {
@@ -7916,6 +8996,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '8c8b0ac287424f27bdd746fa26b966ee'
+                        key: {
+                            sys_ui_section: {
+                                id: '079e14ef10cb48a58c81af920a1f50f0'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor'
+                                    caption: 'Vendor & Stall Authorization'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'status'
+                            position: '7'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '8c8f7ae68bd14eb19b4e45bf924be665'
                         deleted: true
@@ -7927,6 +9029,28 @@ declare global {
                                     name: 'x_495021_konnect.organizer_admin'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '8ca6085af22848229d349a94a9c40ecd'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd5acd65109584ca1aa57f7e3d7214666'
+                                key: {
+                                    name: 'x_2327324_konnect_wallet'
+                                    caption: 'Participant Event Wallet'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '11'
                         }
                     },
                     {
@@ -7963,6 +9087,28 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_audit_log'
                             element: 'previous_status'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '8e336030bb794380b9eddb95ad9019f5'
+                        key: {
+                            sys_ui_section: {
+                                id: '079e14ef10cb48a58c81af920a1f50f0'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor'
+                                    caption: 'Vendor & Stall Authorization'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'assigned_user'
+                            position: '8'
                         }
                     },
                     {
@@ -8301,6 +9447,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'par_dashboard_visibility'
+                        id: '94188eb2c7a54ed6a31c0c91ad61b313'
+                        key: {
+                            dashboard: '4fec17b4dedd4d8ca5f022ac657f52fb'
+                            experience: 'dbf92c150d3b44b7b71bded08489ff68'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '9424c58554914cdbb59da663ef557d85'
                         deleted: true
@@ -8349,6 +9503,39 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_form_section'
+                        id: '94e5887d728046bbb20c76041e42a3c3'
+                        key: {
+                            sys_ui_form: {
+                                id: 'd16c73a3cc22408db065a00e6ab2d9a0'
+                                key: {
+                                    name: 'x_2327324_konnect_wallet'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: 'd5acd65109584ca1aa57f7e3d7214666'
+                                key: {
+                                    name: 'x_2327324_konnect_wallet'
+                                    caption: 'Participant Event Wallet'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '94f49acc765b4c3684700ce12dd1b676'
                         deleted: true
@@ -8386,6 +9573,28 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_participant'
                             element: 'name'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '9596ce92c57846318596bfab1d65ecad'
+                        key: {
+                            sys_ui_section: {
+                                id: '5e34a1204b43485789fce7664c5bcd66'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    caption: 'Participant Profile & Verification'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '6'
                         }
                     },
                     {
@@ -8954,6 +10163,28 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_purchase_tx'
                             element: 'participant'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '9d9b29cf8f0649e6899e7555df90fe7f'
+                        key: {
+                            sys_ui_section: {
+                                id: '5e34a1204b43485789fce7664c5bcd66'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    caption: 'Participant Profile & Verification'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '11'
                         }
                     },
                     {
@@ -10542,6 +11773,50 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'b900de8fdcaa406fbf4fb9ee80ed5576'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd4fdd6578c5f44b8a698b3af13237794'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_stall'
+                                    caption: 'Vendor Stall Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'name'
+                            position: '2'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'b927bb98e526471c93d22ff781b7212c'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd5acd65109584ca1aa57f7e3d7214666'
+                                key: {
+                                    name: 'x_2327324_konnect_wallet'
+                                    caption: 'Participant Event Wallet'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'total_refunded'
+                            position: '10'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'b98d7f934e294c2481410cf7b031338b'
                         deleted: true
@@ -10599,6 +11874,28 @@ declare global {
                                 }
                             }
                             element: 'batch_id'
+                            position: '2'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'bacd0300c8974c9ab6616c9c4efc2ed1'
+                        key: {
+                            sys_ui_section: {
+                                id: '5e34a1204b43485789fce7664c5bcd66'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    caption: 'Participant Profile & Verification'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'name'
                             position: '2'
                         }
                     },
@@ -10851,6 +12148,28 @@ declare global {
                         key: {
                             category: 'x_495021_konnect_vendor_ledger'
                             prefix: 'VLD'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'bf61d57ae7b44e7798b72b6ab12c7c0b'
+                        key: {
+                            sys_ui_section: {
+                                id: '079e14ef10cb48a58c81af920a1f50f0'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor'
+                                    caption: 'Vendor & Stall Authorization'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'number'
+                            position: '1'
                         }
                     },
                     {
@@ -11159,6 +12478,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'c4b7e7907e5b442783c1e07e1d2cb374'
+                        key: {
+                            sys_ui_section: {
+                                id: '079e14ef10cb48a58c81af920a1f50f0'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor'
+                                    caption: 'Vendor & Stall Authorization'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'email'
+                            position: '9'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'c4f2e683fc664518932be3057890f982'
                         deleted: true
@@ -11439,6 +12780,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'ca191d960c2945af8204b2619110a7fd'
+                        key: {
+                            sys_ui_section: {
+                                id: '5e34a1204b43485789fce7664c5bcd66'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    caption: 'Participant Profile & Verification'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'verification_date'
+                            position: '10'
+                        }
+                    },
+                    {
                         table: 'sys_number'
                         id: 'cada1759dd004d2b83c891b979058899'
                         deleted: true
@@ -11598,6 +12961,28 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_settlement'
                             element: 'event'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'cd6460846e854fd8ab5f455b11d1dc65'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd4fdd6578c5f44b8a698b3af13237794'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_stall'
+                                    caption: 'Vendor Stall Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '7'
                         }
                     },
                     {
@@ -11769,6 +13154,20 @@ declare global {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'event'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form'
+                        id: 'd16c73a3cc22408db065a00e6ab2d9a0'
+                        key: {
+                            name: 'x_2327324_konnect_wallet'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
                         }
                     },
                     {
@@ -11949,6 +13348,43 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'd4b544646e3e47cd8dec731312f314b2'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd4fdd6578c5f44b8a698b3af13237794'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_stall'
+                                    caption: 'Vendor Stall Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'event'
+                            position: '5'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: 'd4fdd6578c5f44b8a698b3af13237794'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_stall'
+                            caption: 'Vendor Stall Details'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
                         table: 'sys_number'
                         id: 'd5057b7dda9f49ea8f992cfb6a2289a3'
                         deleted: true
@@ -11995,6 +13431,21 @@ declare global {
                             name: 'x_495021_konnect_audit_log'
                             element: 'event'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: 'd5acd65109584ca1aa57f7e3d7214666'
+                        key: {
+                            name: 'x_2327324_konnect_wallet'
+                            caption: 'Participant Event Wallet'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
                         }
                     },
                     {
@@ -12626,6 +14077,28 @@ declare global {
                     },
                     {
                         table: 'sys_ui_element'
+                        id: 'e139c7d374944ce99d5b00d412f40bf8'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd5acd65109584ca1aa57f7e3d7214666'
+                                key: {
+                                    name: 'x_2327324_konnect_wallet'
+                                    caption: 'Participant Event Wallet'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'total_spent'
+                            position: '9'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
                         id: 'e1542d52ad6246f4a447b6437f1ff296'
                         key: {
                             sys_ui_section: {
@@ -12724,12 +14197,59 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_form'
+                        id: 'e24e181ab7d5409596e832c3771478af'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_stall'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'e28b7cc7433e438db0053384527620de'
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'participant'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: 'e2d16685a4ec41c289e3782b23337513'
+                        key: {
+                            sys_ui_form: {
+                                id: '2107945bf3054586ad3fdb9e99ee3978'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: '079e14ef10cb48a58c81af920a1f50f0'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor'
+                                    caption: 'Vendor & Stall Authorization'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
                         }
                     },
                     {
@@ -13003,6 +14523,39 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_form_section'
+                        id: 'e92bede12a5e48ffb3cfa5613439ac08'
+                        key: {
+                            sys_ui_form: {
+                                id: 'e24e181ab7d5409596e832c3771478af'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_stall'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: 'd4fdd6578c5f44b8a698b3af13237794'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_stall'
+                                    caption: 'Vendor Stall Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: 'e97126ede9f24b8785dbdd50a4648ffc'
                         deleted: true
@@ -13102,6 +14655,28 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_vendor'
                             element: 'upi_id'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'eb04a651804f4a5eb6d7689d45a0d23c'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd4fdd6578c5f44b8a698b3af13237794'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_stall'
+                                    caption: 'Vendor Stall Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'number'
+                            position: '1'
                         }
                     },
                     {
@@ -13415,6 +14990,28 @@ declare global {
                             value: 'rejected'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'f1af0cb994f447b483449b7b53c69d2f'
+                        key: {
+                            sys_ui_section: {
+                                id: '079e14ef10cb48a58c81af920a1f50f0'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor'
+                                    caption: 'Vendor & Stall Authorization'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'phone'
+                            position: '10'
                         }
                     },
                     {

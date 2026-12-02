@@ -1,0 +1,92 @@
+[
+  {
+    "sys_id": "o1000000000000000000000000000001",
+    "x": 0,
+    "y": 0,
+    "w": 9,
+    "h": 12,
+    "component_id": "d24d53f60350de7a652caf3188a46ed2",
+    "component_props": "{\"applyDateRange\":false,\"bareBorder\":false,\"colorConfig\":{\"type\":\"default\"},\"configVersion\":\"23.0.0-ci-SNAPSHOT\",\"dataSources\":[{\"allowRealTime\":true,\"dataCategories\":[\"trend\",\"group\",\"simple\"],\"filterQuery\":\"\",\"id\":\"ds_Total_Participants\",\"isDatabaseView\":false,\"preferredVisualizations\":[\"d24d53f60350de7a652caf3188a46ed2\"],\"sourceType\":\"table\",\"tableOrViewName\":\"x_2327324_konnect_participant\"}],\"enableDrilldown\":true,\"followFilters\":true,\"headerTitle\":\"Total Participants\",\"metrics\":[{\"aggregateFunction\":\"COUNT\",\"axisId\":\"primary\",\"dataSource\":\"ds_Total_Participants\",\"id\":\"m_Total_Participants\",\"numberFormat\":{\"customFormat\":false}}],\"showBorder\":true,\"showHeader\":true,\"showHeaderSeparator\":true,\"showZero\":true}",
+    "can_edit": true
+  },
+  {
+    "sys_id": "o1000000000000000000000000000002",
+    "x": 9,
+    "y": 0,
+    "w": 9,
+    "h": 12,
+    "component_id": "d24d53f60350de7a652caf3188a46ed2",
+    "component_props": "{\"applyDateRange\":false,\"bareBorder\":false,\"colorConfig\":{\"type\":\"default\"},\"configVersion\":\"23.0.0-ci-SNAPSHOT\",\"dataSources\":[{\"allowRealTime\":true,\"dataCategories\":[\"trend\",\"group\",\"simple\"],\"filterQuery\":\"statusINactive,approved^EQ\",\"id\":\"ds_Active_Vendors\",\"isDatabaseView\":false,\"preferredVisualizations\":[\"d24d53f60350de7a652caf3188a46ed2\"],\"sourceType\":\"table\",\"tableOrViewName\":\"x_2327324_konnect_vendor\"}],\"enableDrilldown\":true,\"followFilters\":true,\"headerTitle\":\"Active Vendors\",\"metrics\":[{\"aggregateFunction\":\"COUNT\",\"axisId\":\"primary\",\"dataSource\":\"ds_Active_Vendors\",\"id\":\"m_Active_Vendors\",\"numberFormat\":{\"customFormat\":false}}],\"showBorder\":true,\"showHeader\":true,\"showHeaderSeparator\":true,\"showZero\":true}",
+    "can_edit": true
+  },
+  {
+    "sys_id": "o1000000000000000000000000000003",
+    "x": 18,
+    "y": 0,
+    "w": 10,
+    "h": 12,
+    "component_id": "d24d53f60350de7a652caf3188a46ed2",
+    "component_props": "{\"applyDateRange\":false,\"bareBorder\":false,\"colorConfig\":{\"type\":\"default\"},\"configVersion\":\"23.0.0-ci-SNAPSHOT\",\"dataSources\":[{\"allowRealTime\":true,\"dataCategories\":[\"trend\",\"group\",\"simple\"],\"filterQuery\":\"status=verified^EQ\",\"id\":\"ds_Verified_Payments__INR_\",\"isDatabaseView\":false,\"preferredVisualizations\":[\"d24d53f60350de7a652caf3188a46ed2\"],\"sourceType\":\"table\",\"tableOrViewName\":\"x_2327324_konnect_payment\"}],\"enableDrilldown\":true,\"followFilters\":true,\"headerTitle\":\"Verified Payments (INR)\",\"metrics\":[{\"aggregateFunction\":\"SUM\",\"aggregateField\":\"verified_amount\",\"axisId\":\"primary\",\"dataSource\":\"ds_Verified_Payments__INR_\",\"id\":\"m_Verified_Payments__INR_\",\"numberFormat\":{\"customFormat\":false}}],\"showBorder\":true,\"showHeader\":true,\"showHeaderSeparator\":true,\"showZero\":true}",
+    "can_edit": true
+  },
+  {
+    "sys_id": "o1000000000000000000000000000004",
+    "x": 28,
+    "y": 0,
+    "w": 10,
+    "h": 12,
+    "component_id": "d24d53f60350de7a652caf3188a46ed2",
+    "component_props": "{\"applyDateRange\":false,\"bareBorder\":false,\"colorConfig\":{\"type\":\"default\"},\"configVersion\":\"23.0.0-ci-SNAPSHOT\",\"dataSources\":[{\"allowRealTime\":true,\"dataCategories\":[\"trend\",\"group\",\"simple\"],\"filterQuery\":\"entry_type=top_up^status=posted^EQ\",\"id\":\"ds_Total_Wallet_Issued__INR_\",\"isDatabaseView\":false,\"preferredVisualizations\":[\"d24d53f60350de7a652caf3188a46ed2\"],\"sourceType\":\"table\",\"tableOrViewName\":\"x_2327324_konnect_wallet_ledger\"}],\"enableDrilldown\":true,\"followFilters\":true,\"headerTitle\":\"Total Wallet Issued (INR)\",\"metrics\":[{\"aggregateFunction\":\"SUM\",\"aggregateField\":\"amount\",\"axisId\":\"primary\",\"dataSource\":\"ds_Total_Wallet_Issued__INR_\",\"id\":\"m_Total_Wallet_Issued__INR_\",\"numberFormat\":{\"customFormat\":false}}],\"showBorder\":true,\"showHeader\":true,\"showHeaderSeparator\":true,\"showZero\":true}",
+    "can_edit": true
+  },
+  {
+    "sys_id": "o1000000000000000000000000000005",
+    "x": 38,
+    "y": 0,
+    "w": 10,
+    "h": 12,
+    "component_id": "d24d53f60350de7a652caf3188a46ed2",
+    "component_props": "{\"applyDateRange\":false,\"bareBorder\":false,\"colorConfig\":{\"type\":\"default\"},\"configVersion\":\"23.0.0-ci-SNAPSHOT\",\"dataSources\":[{\"allowRealTime\":true,\"dataCategories\":[\"trend\",\"group\",\"simple\"],\"filterQuery\":\"status=completed^EQ\",\"id\":\"ds_Total_Purchases__INR_\",\"isDatabaseView\":false,\"preferredVisualizations\":[\"d24d53f60350de7a652caf3188a46ed2\"],\"sourceType\":\"table\",\"tableOrViewName\":\"x_2327324_konnect_purchase_tx\"}],\"enableDrilldown\":true,\"followFilters\":true,\"headerTitle\":\"Total Purchases (INR)\",\"metrics\":[{\"aggregateFunction\":\"SUM\",\"aggregateField\":\"amount\",\"axisId\":\"primary\",\"dataSource\":\"ds_Total_Purchases__INR_\",\"id\":\"m_Total_Purchases__INR_\",\"numberFormat\":{\"customFormat\":false}}],\"showBorder\":true,\"showHeader\":true,\"showHeaderSeparator\":true,\"showZero\":true}",
+    "can_edit": true
+  },
+  {
+    "sys_id": "o1000000000000000000000000000006",
+    "x": 0,
+    "y": 12,
+    "w": 24,
+    "h": 24,
+    "component_id": "a2b0596cec6b9d49dd1ff9bf76b5084b",
+    "component_props": "{\"applyDateRange\":false,\"bareBorder\":false,\"colorConfig\":{\"type\":\"default\"},\"configVersion\":\"23.0.0-ci-SNAPSHOT\",\"dataLabelsType\":\"value\",\"dataSources\":[{\"allowRealTime\":true,\"dataCategories\":[\"group\",\"simple\",\"trend\"],\"filterQuery\":\"\",\"id\":\"ds_Event_Summary_by_Participant_Status\",\"isDatabaseView\":false,\"preferredVisualizations\":[\"a2b0596cec6b9d49dd1ff9bf76b5084b\"],\"sourceType\":\"table\",\"tableOrViewName\":\"x_2327324_konnect_participant\"}],\"enableDrilldown\":true,\"followFilters\":true,\"groupBy\":[{\"groupBy\":[{\"dataSource\":\"ds_Event_Summary_by_Participant_Status\",\"groupByField\":\"status\",\"isChoice\":true,\"isPaBucket\":false,\"isRange\":false}],\"maxNumberOfGroups\":12,\"numberOfGroupsBasedOn\":\"NO_OF_GROUP_BASED_ON_PER_METRIC\",\"showOthers\":true}],\"headerTitle\":\"Event Summary by Participant Status\",\"metrics\":[{\"aggregateFunction\":\"COUNT\",\"axisId\":\"primary\",\"dataSource\":\"ds_Event_Summary_by_Participant_Status\",\"id\":\"m_Event_Summary_by_Participant_Status\",\"numberFormat\":{\"customFormat\":false}}],\"showBorder\":true,\"showDataLabels\":true,\"showHeader\":true,\"showHeaderSeparator\":true,\"showRegister\":true,\"showRegisterValue\":true,\"sortBy\":\"value\",\"sortByOrder\":\"desc\"}",
+    "can_edit": true
+  },
+  {
+    "sys_id": "o1000000000000000000000000000007",
+    "x": 24,
+    "y": 12,
+    "w": 24,
+    "h": 24,
+    "component_id": "2b1c080881e05dc63b917044290b233f",
+    "component_props": "{\"table\":\"x_2327324_konnect_event\",\"listTitle\":\"My Events\",\"columns\":\"number,name,start_date,end_date,state,registration_fee\",\"fixedQuery\":\"\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
+    "can_edit": true
+  },
+  {
+    "sys_id": "o1000000000000000000000000000008",
+    "x": 0,
+    "y": 36,
+    "w": 24,
+    "h": 24,
+    "component_id": "2b1c080881e05dc63b917044290b233f",
+    "component_props": "{\"table\":\"x_2327324_konnect_participant\",\"listTitle\":\"Wallet Allocation Queue\",\"columns\":\"number,name,email,event,status\",\"fixedQuery\":\"status=verified\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
+    "can_edit": true
+  },
+  {
+    "sys_id": "o1000000000000000000000000000009",
+    "x": 24,
+    "y": 36,
+    "w": 24,
+    "h": 24,
+    "component_id": "2b1c080881e05dc63b917044290b233f",
+    "component_props": "{\"table\":\"x_2327324_konnect_purchase_tx\",\"listTitle\":\"Recent Transactions\",\"columns\":\"transaction_id,participant,vendor,item_description,amount,status\",\"fixedQuery\":\"\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
+    "can_edit": true
+  }
+]
