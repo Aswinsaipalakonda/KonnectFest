@@ -5,198 +5,453 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KonnectFest - Vendor Point-of-Sale (POS) Terminal</title>
+    <title>KonnectFest - SaaS Vendor POS</title>
     <style>
         :root {
-            --sn-bg: #f8fafc;
-            --sn-card-bg: #ffffff;
-            --sn-header: #0f2e46;
+            --sn-bg: #f1f5f9;
+            --sn-card: #ffffff;
+            --sn-sidebar: #0f2e46;
+            --sn-sidebar-hover: rgba(255,255,255,0.1);
+            --sn-sidebar-active: #0072b2;
             --sn-text: #0f172a;
             --sn-muted: #64748b;
             --sn-border: #e2e8f0;
             --sn-primary: #0072b2;
             --sn-primary-hover: #005a8e;
             --sn-success: #15803d;
+            --sn-success-bg: #dcfce7;
+            --sn-warning: #b45309;
+            --sn-warning-bg: #fef3c7;
+            --sn-danger: #b91c1c;
+            --sn-danger-bg: #fee2e2;
             --sn-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: var(--sn-font);
-            background-color: var(--sn-bg);
+            background: var(--sn-bg);
             color: var(--sn-text);
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
         }
-        .vendor-nav {
-            background-color: var(--sn-header);
-            color: #fff;
-            padding: 12px 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .nav-brand { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-        .pos-container {
-            max-width: 1200px;
-            margin: 24px auto;
-            width: 100%;
-            padding: 0 16px;
-            display: grid;
-            grid-template-columns: 1.8fr 1.2fr;
-            gap: 20px;
-        }
-        .card {
-            background: #fff;
-            border: 1px solid var(--sn-border);
-            border-radius: 8px;
-            padding: 20px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
-            margin-bottom: 20px;
-        }
-        .section-title {
-            font-size: 15px;
-            font-weight: 700;
-            margin-bottom: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        
-        /* Menu Items Grid */
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-        .menu-item-card {
-            background: #f8fafc;
-            border: 1px solid var(--sn-border);
-            border-radius: 6px;
-            padding: 14px;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .menu-item-card:hover {
-            border-color: var(--sn-primary);
-            background: #f0f9ff;
-            transform: translateY(-2px);
-        }
-        .item-name { font-weight: 700; font-size: 13px; color: var(--sn-text); margin-bottom: 4px; }
-        .item-price { font-weight: 800; font-size: 15px; color: #15803d; }
-        .qty-controls {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 10px;
-        }
-        .qty-btn {
-            background: #fff;
-            border: 1px solid var(--sn-border);
-            width: 26px;
-            height: 26px;
-            border-radius: 4px;
+
+        /* Login Gate */
+        .login-wrap {
+            min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 14px;
+            padding: 20px;
+            background: linear-gradient(135deg, #0f2e46 0%, #164e63 100%);
         }
-        .qty-btn:hover { background: #e2e8f0; }
+        .login-card {
+            background: #fff;
+            border-radius: 12px;
+            width: 440px;
+            max-width: 100%;
+            padding: 32px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+        .login-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 800;
+            color: #0f2e46;
+            margin-bottom: 6px;
+        }
 
-        /* Cart Summary */
-        .cart-box {
-            background: #f8fafc;
-            border: 1px solid var(--sn-border);
-            border-radius: 8px;
-            padding: 18px;
+        /* SaaS POS Shell */
+        .pos-shell {
+            display: none;
+            min-height: 100vh;
         }
-        .cart-line {
+        .pos-sidebar {
+            width: 240px;
+            background: var(--sn-sidebar);
+            color: #fff;
             display: flex;
-            justify-content: space-between;
-            font-size: 13px;
-            padding: 6px 0;
-            border-bottom: 1px solid #e2e8f0;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 100;
         }
-        .cart-total-row {
-            display: flex;
-            justify-content: space-between;
+        .sidebar-brand {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .sidebar-brand-title {
             font-size: 16px;
             font-weight: 800;
-            padding-top: 12px;
-            margin-top: 6px;
-            color: #15803d;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
-        .sn-btn {
-            padding: 10px 16px;
+        .sidebar-stall-pill {
+            margin-top: 8px;
+            font-size: 11px;
+            background: rgba(255,255,255,0.12);
+            padding: 5px 10px;
             border-radius: 6px;
+            color: #e2e8f0;
+        }
+        .sidebar-nav {
+            padding: 14px 12px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 14px;
+            border-radius: 8px;
+            color: #cbd5e1;
             font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            text-align: left;
+            width: 100%;
+            transition: all 0.15s ease;
+        }
+        .nav-item:hover { background: var(--sn-sidebar-hover); color: #fff; }
+        .nav-item.active { background: var(--sn-sidebar-active); color: #fff; }
+        .sidebar-footer {
+            padding: 14px 16px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .pos-main {
+            margin-left: 240px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .topbar {
+            background: #fff;
+            border-bottom: 1px solid var(--sn-border);
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .topbar-title { font-size: 18px; font-weight: 800; color: var(--sn-text); }
+        .topbar-meta { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--sn-muted); }
+        .live-dot {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--sn-success-bg);
+            color: var(--sn-success);
+            padding: 4px 10px;
+            border-radius: 12px;
             font-weight: 700;
+            font-size: 11px;
+        }
+
+        .page-content {
+            padding: 24px;
+            max-width: 1360px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        .pos-page { display: none; }
+        .pos-page.active { display: block; }
+
+        /* Cards & Grids */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .kpi-card {
+            background: var(--sn-card);
+            border: 1px solid var(--sn-border);
+            border-radius: 10px;
+            padding: 18px;
+        }
+        .kpi-label { font-size: 12px; color: var(--sn-muted); font-weight: 600; margin-bottom: 6px; }
+        .kpi-value { font-size: 24px; font-weight: 800; color: var(--sn-text); }
+        .kpi-sub { font-size: 11px; color: var(--sn-muted); margin-top: 4px; }
+
+        .card {
+            background: var(--sn-card);
+            border: 1px solid var(--sn-border);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .card-title { font-size: 15px; font-weight: 700; color: var(--sn-text); }
+
+        /* Buttons & Inputs */
+        .btn {
+            padding: 9px 16px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
             cursor: pointer;
             border: none;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
-            width: 100%;
+            transition: background 0.15s ease;
         }
-        .sn-btn-primary { background: var(--sn-primary); color: #fff; }
-        .sn-btn-primary:hover { background: var(--sn-primary-hover); }
-        .sn-btn-danger { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+        .btn-primary { background: var(--sn-primary); color: #fff; }
+        .btn-primary:hover { background: var(--sn-primary-hover); }
+        .btn-success { background: var(--sn-success); color: #fff; }
+        .btn-outline { background: #fff; border: 1px solid var(--sn-border); color: var(--sn-text); }
+        .btn-outline:hover { background: #f8fafc; }
+        .btn-danger { background: var(--sn-danger-bg); color: var(--sn-danger); border: 1px solid #fca5a5; }
+        .btn-sm { padding: 5px 10px; font-size: 12px; }
 
-        /* 120s Dynamic QR Countdown Area */
-        .qr-display-box {
-            background: #ffffff;
-            border: 2px dashed #0072b2;
+        .form-group { margin-bottom: 14px; }
+        .form-label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; color: var(--sn-text); }
+        .form-input {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid var(--sn-border);
+            border-radius: 7px;
+            font-size: 13px;
+            color: var(--sn-text);
+            background: #fff;
+            outline: none;
+        }
+        .form-input:focus { border-color: var(--sn-primary); }
+
+        /* POS Terminal Layout */
+        .pos-terminal-grid {
+            display: grid;
+            grid-template-columns: 1.7fr 1.3fr;
+            gap: 20px;
+            align-items: start;
+        }
+        .cat-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .cat-pill {
+            padding: 5px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid var(--sn-border);
+            background: #fff;
+            color: var(--sn-muted);
+            cursor: pointer;
+        }
+        .cat-pill.active {
+            background: var(--sn-primary);
+            color: #fff;
+            border-color: var(--sn-primary);
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+        .menu-item-card {
+            background: #f8fafc;
+            border: 1px solid var(--sn-border);
             border-radius: 8px;
-            padding: 20px;
+            padding: 14px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.15s ease;
+        }
+        .menu-item-card:hover {
+            border-color: var(--sn-primary);
+            background: #f0f9ff;
+        }
+        .menu-item-card.in-cart {
+            border-color: var(--sn-primary);
+            background: #eff6ff;
+            box-shadow: 0 0 0 1px var(--sn-primary);
+        }
+        .item-name { font-weight: 700; font-size: 13px; margin-bottom: 2px; }
+        .item-cat { font-size: 11px; color: var(--sn-muted); }
+        .item-price { font-weight: 800; font-size: 14px; color: var(--sn-success); }
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        .qty-stepper { display: flex; align-items: center; gap: 6px; }
+        .qty-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 5px;
+            border: 1px solid var(--sn-border);
+            background: #fff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .qty-btn:hover { background: #e2e8f0; }
+
+        /* Cart & QR */
+        .cart-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--sn-border);
+            font-size: 13px;
+            gap: 8px;
+        }
+        .cart-summary {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 2px solid var(--sn-border);
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 6px;
+            color: var(--sn-muted);
+        }
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--sn-success);
+            margin-top: 8px;
+        }
+        .qr-display-box {
+            background: #f8fafc;
+            border: 2px dashed var(--sn-primary);
+            border-radius: 10px;
+            padding: 18px;
             text-align: center;
             display: none;
             margin-top: 16px;
-            animation: fadeIn 0.25s ease;
         }
         .timer-badge {
             display: inline-block;
-            background: #fee2e2;
-            color: #b91c1c;
+            background: var(--sn-danger-bg);
+            color: var(--sn-danger);
             font-weight: 800;
-            font-size: 13px;
+            font-size: 12px;
             padding: 4px 12px;
             border-radius: 14px;
             margin-bottom: 12px;
         }
+        .token-copy-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+            background: #fff;
+            border: 1px solid var(--sn-border);
+            border-radius: 6px;
+            padding: 6px 10px;
+            font-family: monospace;
+            font-size: 12px;
+        }
 
-        /* AI Insights Card */
+        /* Tables & Badges */
+        .sn-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .sn-table th {
+            text-align: left;
+            padding: 10px 12px;
+            background: #f8fafc;
+            color: var(--sn-muted);
+            font-size: 11px;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--sn-border);
+        }
+        .sn-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--sn-border);
+            vertical-align: middle;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .badge-success { background: var(--sn-success-bg); color: var(--sn-success); }
+        .badge-warning { background: var(--sn-warning-bg); color: var(--sn-warning); }
+        .badge-danger { background: var(--sn-danger-bg); color: var(--sn-danger); }
+        .badge-info { background: #e0f2fe; color: #0369a1; }
+
+        /* Modals */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.6);
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            padding: 16px;
+        }
+        .modal-box {
+            background: #fff;
+            border-radius: 10px;
+            width: 480px;
+            max-width: 100%;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+        .modal-header {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--sn-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 15px;
+        }
+        .modal-body { padding: 20px; }
+        .modal-footer {
+            padding: 12px 20px;
+            border-top: 1px solid var(--sn-border);
+            background: #f8fafc;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
         .ai-card {
             background: linear-gradient(135deg, #f0fdf4, #e0f2fe);
             border: 1px solid #bbf7d0;
             border-radius: 8px;
             padding: 16px;
-            font-size: 12px;
-            line-height: 1.5;
-        }
-
-        /* Table */
-        .sn-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 12px;
-        }
-        .sn-table th {
-            text-align: left;
-            padding: 8px 10px;
-            background: #f1f5f9;
-            color: var(--sn-muted);
-            border-bottom: 1px solid var(--sn-border);
-        }
-        .sn-table td {
-            padding: 8px 10px;
-            border-bottom: 1px solid var(--sn-border);
+            font-size: 13px;
+            line-height: 1.6;
         }
 
         .toast {
@@ -204,147 +459,370 @@
             bottom: 24px;
             right: 24px;
             padding: 12px 20px;
-            border-radius: 6px;
+            border-radius: 8px;
             font-size: 13px;
             font-weight: 600;
             color: #fff;
             display: none;
-            z-index: 9999;
+            z-index: 10001;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
         }
-        .toast-success { background: #15803d; }
-        .toast-error { background: #b91c1c; }
+        .toast-success { background: var(--sn-success); }
+        .toast-error { background: var(--sn-danger); }
+
+        @media (max-width: 1024px) {
+            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+            .pos-terminal-grid { grid-template-columns: 1fr; }
+            .menu-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .pos-sidebar {
+                position: static;
+                width: 100%;
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+            .pos-main { margin-left: 0; }
+            .sidebar-nav { flex-direction: row; flex-wrap: wrap; }
+            .menu-grid { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
     <input type="hidden" id="g_ck_token" value="${jvar_ck}" />
 
-    <header class="vendor-nav">
-        <div class="nav-brand">
-            <span style="color:#22c55e;">✦</span> KonnectFest Vendor POS Terminal
+    <!-- VENDOR LOGIN / STALL SESSION GATE -->
+    <div id="vendorLoginView" class="login-wrap">
+        <div class="login-card">
+            <div class="login-brand">
+                <span style="color:#22c55e;">✦</span> KonnectFest Vendor POS
+            </div>
+            <p style="font-size:13px; color:var(--sn-muted); margin-bottom:20px;">
+                Sign in to your assigned stall workspace to manage products, generate 120s checkout QR codes, and track coupon orders.
+            </p>
+            <div class="form-group">
+                <label class="form-label">Select Assigned Vendor Stall</label>
+                <select id="loginVendorSelect" class="form-input">
+                    <option value="">Loading active stalls...</option>
+                </select>
+            </div>
+            <button type="button" class="btn btn-primary" style="width:100%;" onclick="loginVendorSession()">
+                Open Vendor POS Workspace →
+            </button>
         </div>
-        <div style="font-size:12px; color:#cbd5e1;">
-            <span id="dispStallCode" style="font-weight:700; color:#fff;">Stall #01</span> • 
-            <span id="dispVendorBrand">Hot Bites &amp; Beverages</span> • 
-            <span class="badge" style="background:#22c55e; color:#fff; padding:2px 8px; border-radius:10px; font-weight:700;">LIVE POS</span>
-        </div>
-    </header>
+    </div>
 
-    <div class="pos-container">
-        <!-- LEFT: MENU CATALOG and ORDER BUILDER -->
-        <div>
-            <div class="card">
-                <div class="section-title">
-                    <span>Vendor Catalog &amp; Menu</span>
-                    <button type="button" class="sn-btn sn-btn-primary" style="width:auto; padding:5px 12px; font-size:12px;" onclick="openAddItemModal()">
-                        + Add Custom Item
-                    </button>
+    <!-- MULTI-PAGE SAAS POS SHELL -->
+    <div id="vendorAppShell" class="pos-shell">
+        <aside class="pos-sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-brand-title">
+                    <span style="color:#22c55e;">✦</span> KonnectFest POS
                 </div>
-
-                <!-- Menu Item Cards -->
-                <div class="menu-grid" id="menuGridContainer">
-                    <!-- Loaded dynamically from catalog -->
+                <div class="sidebar-stall-pill">
+                    <div id="dispStallCode" style="font-weight:700; color:#fff;">Stall #01</div>
+                    <div id="dispVendorBrand" style="font-size:11px; color:#94a3b8;">Vendor Stall</div>
                 </div>
             </div>
-
-            <!-- SALES HISTORY TABLE -->
-            <div class="card">
-                <div class="section-title">
-                    <span>Recent Coupon Sales Transactions</span>
-                    <span id="dispTotalSalesTally" style="color:#15803d; font-weight:800;">Total: 0 Coupons</span>
-                </div>
-                <table class="sn-table">
-                    <thead>
-                        <tr>
-                            <th>Time</th>
-                            <th>Order Details</th>
-                            <th style="text-align:right;">Coupons (₹)</th>
-                            <th style="text-align:center;">Status</th>
-                        </tr>
-                    </thead>
-                    <tbody id="vendorSalesBody">
-                        <tr><td colspan="4" style="text-align:center; padding:18px; color:var(--sn-muted);">No orders confirmed yet.</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- RIGHT: CART SUMMARY, 120s DYNAMIC QR and AI TRENDS -->
-        <div>
-            <!-- Order Cart Box -->
-            <div class="card">
-                <div class="section-title">
-                    <span>Current Customer Order</span>
-                    <button class="sn-btn sn-btn-danger" style="width:auto; padding:3px 8px; font-size:11px;" onclick="clearCart()">Clear</button>
-                </div>
-
-                <div id="cartItemsList">
-                    <div style="text-align:center; padding:20px; color:var(--sn-muted); font-size:13px;">
-                        Cart is empty. Tap items on the left to add.
-                    </div>
-                </div>
-
-                <div class="cart-total-row" id="cartTotalRow" style="display:none;">
-                    <span>Total Coupons:</span>
-                    <span id="cartTotalVal">0 Coupons</span>
-                </div>
-
-                <button class="sn-btn sn-btn-primary" id="btnGenQr" style="margin-top:16px;" onclick="generateDynamicPosQR()">
-                    ⚡ Generate 120s Scannable QR →
+            <nav class="sidebar-nav">
+                <button type="button" class="nav-item active" data-page="page-overview" onclick="switchVendorPage('page-overview', this)">
+                    <span>📊</span> Dashboard
                 </button>
+                <button type="button" class="nav-item" data-page="page-pos" onclick="switchVendorPage('page-pos', this)">
+                    <span>🧾</span> POS Terminal
+                </button>
+                <button type="button" class="nav-item" data-page="page-products" onclick="switchVendorPage('page-products', this)">
+                    <span>🍔</span> Products &amp; Menu
+                </button>
+                <button type="button" class="nav-item" data-page="page-transactions" onclick="switchVendorPage('page-transactions', this)">
+                    <span>📦</span> Transactions
+                </button>
+                <button type="button" class="nav-item" data-page="page-settlements" onclick="switchVendorPage('page-settlements', this)">
+                    <span>🏦</span> Settlements
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <button type="button" class="btn btn-outline btn-sm" style="width:100%; background:rgba(255,255,255,0.08); color:#fff; border-color:rgba(255,255,255,0.2);" onclick="logoutVendorSession()">
+                    Switch Stall / Sign Out
+                </button>
+            </div>
+        </aside>
 
-                <!-- 120s DYNAMIC QR DISPLAY -->
-                <div class="qr-display-box" id="qrDisplayBox">
-                    <div class="timer-badge" id="qrTimerBadge">⏱️ QR Active: 120s remaining</div>
-                    <div id="posQrCanvas" style="display:inline-block; padding:10px; background:#fff; border-radius:6px;"></div>
-                    <div style="font-size:13px; font-weight:700; color:var(--sn-text); margin-top:10px;" id="qrOrderTitle">
-                        Order #KF-POS
+        <div class="pos-main">
+            <header class="topbar">
+                <div class="topbar-title" id="topbarPageTitle">Dashboard Overview</div>
+                <div class="topbar-meta">
+                    <span id="dispEventName">Event</span>
+                    <span class="live-dot">● LIVE POS</span>
+                </div>
+            </header>
+
+            <main class="page-content">
+                <!-- PAGE 1: DASHBOARD OVERVIEW -->
+                <section id="page-overview" class="pos-page active">
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-label">Gross Coupon Sales</div>
+                            <div class="kpi-value" id="kpiGrossSales">0 C</div>
+                            <div class="kpi-sub">1 Coupon = ₹1.00 INR</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-label">Completed Orders</div>
+                            <div class="kpi-value" id="kpiOrderCount">0</div>
+                            <div class="kpi-sub">Verified participant transfers</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-label">Unsettled Balance</div>
+                            <div class="kpi-value" id="kpiUnsettled">0 C</div>
+                            <div class="kpi-sub">Ready for Finance batch</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-label">Settled Payouts</div>
+                            <div class="kpi-value" id="kpiSettled">0 C</div>
+                            <div class="kpi-sub">Disbursed to bank/UPI</div>
+                        </div>
                     </div>
-                    <div style="font-size:11px; color:var(--sn-muted); margin-top:4px;">
-                        Customer scans with Participant Portal to transfer coupons
+
+                    <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:20px;">
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Recent Orders</span>
+                                <button type="button" class="btn btn-primary btn-sm" onclick="switchVendorPage('page-pos')">+ New POS Order</button>
+                            </div>
+                            <table class="sn-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Items</th>
+                                        <th>Coupons</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="overviewRecentBody">
+                                    <tr><td colspan="4" style="text-align:center; color:var(--sn-muted);">No orders yet.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">✨ AI Stall Intelligence</span>
+                                <span class="badge badge-info">Analytics</span>
+                            </div>
+                            <div class="ai-card">
+                                <div style="margin-bottom:8px;"><strong>Top Selling Item:</strong> <span id="vAiTopItem">Loading...</span></div>
+                                <div id="vAiInsightText" style="color:#0369a1;">Sales insights update automatically as orders arrive.</div>
+                            </div>
+                            <div style="margin-top:14px; display:flex; gap:8px;">
+                                <button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="switchVendorPage('page-products')">Manage Products</button>
+                                <button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="switchVendorPage('page-transactions')">All Transactions</button>
+                            </div>
+                        </div>
                     </div>
-                    <div id="qrStatusAlert" style="margin-top:10px; font-size:12px; font-weight:700; color:#0072b2;">
-                        ⏳ Awaiting participant coupon scan...
+                </section>
+
+                <!-- PAGE 2: POS TERMINAL -->
+                <section id="page-pos" class="pos-page">
+                    <div class="pos-terminal-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Select Selling Items</span>
+                                <div style="display:flex; gap:8px; align-items:center;">
+                                    <input type="text" id="posSearchInput" class="form-input" style="width:180px; padding:6px 10px;" placeholder="Search items..." oninput="renderMenuGrid()" />
+                                    <button type="button" class="btn btn-outline btn-sm" onclick="openAddItemModal()">+ Quick Add</button>
+                                </div>
+                            </div>
+                            <div class="cat-pills" id="posCategoryPills">
+                                <button type="button" class="cat-pill active" onclick="setPosCategory('All', this)">All</button>
+                                <button type="button" class="cat-pill" onclick="setPosCategory('Food', this)">Food</button>
+                                <button type="button" class="cat-pill" onclick="setPosCategory('Beverages', this)">Beverages</button>
+                                <button type="button" class="cat-pill" onclick="setPosCategory('Sides', this)">Sides</button>
+                                <button type="button" class="cat-pill" onclick="setPosCategory('Merchandise', this)">Merchandise</button>
+                                <button type="button" class="cat-pill" onclick="setPosCategory('Custom', this)">Custom</button>
+                            </div>
+                            <div class="menu-grid" id="menuGridContainer"></div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Order Summary &amp; Checkout</span>
+                                <button type="button" class="btn btn-danger btn-sm" onclick="clearCart()">Clear</button>
+                            </div>
+                            <div id="cartItemsList">
+                                <div style="text-align:center; padding:24px; color:var(--sn-muted); font-size:13px;">
+                                    Select items on the left to build an order.
+                                </div>
+                            </div>
+                            <div class="cart-summary" id="cartTotalRow" style="display:none;">
+                                <div class="summary-row">
+                                    <span>Total Items</span>
+                                    <span id="cartItemCount">0</span>
+                                </div>
+                                <div class="summary-total">
+                                    <span>Total Payable</span>
+                                    <span id="cartTotalVal">0 Coupons</span>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" id="btnGenQr" style="width:100%; margin-top:16px;" onclick="generateDynamicPosQR()">
+                                ⚡ Generate 120s Scannable QR →
+                            </button>
+
+                            <div class="qr-display-box" id="qrDisplayBox">
+                                <div class="timer-badge" id="qrTimerBadge">⏱️ QR Active: 120s remaining</div>
+                                <div>
+                                    <div id="posQrCanvas" style="display:inline-block; padding:10px; background:#fff; border-radius:8px; border:1px solid var(--sn-border);"></div>
+                                </div>
+                                <div style="font-size:13px; font-weight:700; margin-top:10px;" id="qrOrderTitle">Order</div>
+                                <div class="token-copy-box">
+                                    <span id="qrTokenText">-</span>
+                                    <button type="button" class="btn btn-outline btn-sm" onclick="copyQrToken()">Copy</button>
+                                </div>
+                                <div style="font-size:11px; color:var(--sn-muted); margin-top:6px;">
+                                    Participant scans QR or enters token to transfer coupons
+                                </div>
+                                <div id="qrStatusAlert" style="margin-top:10px; font-size:12px; font-weight:700; color:var(--sn-primary);">
+                                    ⏳ Awaiting participant coupon transfer...
+                                </div>
+                            </div>
+                        </div>
                     </div>
+                </section>
+
+                <!-- PAGE 3: PRODUCTS / CATALOG -->
+                <section id="page-products" class="pos-page">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Products &amp; Selling Items</div>
+                                <div style="font-size:12px; color:var(--sn-muted);">Add, edit, or remove items available in your POS Terminal</div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="openAddItemModal()">+ Add Selling Item</button>
+                        </div>
+                        <table class="sn-table">
+                            <thead>
+                                <tr>
+                                    <th>Item Name</th>
+                                    <th>Category</th>
+                                    <th>Price (Coupons / ₹)</th>
+                                    <th style="text-align:right;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTableBody">
+                                <tr><td colspan="4" style="text-align:center; color:var(--sn-muted);">Loading products...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- PAGE 4: TRANSACTIONS (E-COMMERCE ORDER DETAILS) -->
+                <section id="page-transactions" class="pos-page">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Vendor Transactions &amp; Order Receipts</div>
+                                <div style="font-size:12px; color:var(--sn-muted);">Real-time coupon transfers with itemized purchase breakdown</div>
+                            </div>
+                            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                <select id="txStatusFilter" class="form-input" style="width:150px; padding:6px 10px;" onchange="renderTransactionsTable()">
+                                    <option value="all">All Statuses</option>
+                                    <option value="success">Success</option>
+                                    <option value="pending">Pending QR</option>
+                                    <option value="expired">Expired</option>
+                                </select>
+                                <input type="text" id="txSearchInput" class="form-input" style="width:200px; padding:6px 10px;" placeholder="Search TXN ID or item..." oninput="renderTransactionsTable()" />
+                            </div>
+                        </div>
+                        <table class="sn-table">
+                            <thead>
+                                <tr>
+                                    <th>Transaction ID</th>
+                                    <th>Date &amp; Time</th>
+                                    <th>Participant</th>
+                                    <th>Items Ordered</th>
+                                    <th style="text-align:right;">Total (Coupons)</th>
+                                    <th>Status</th>
+                                    <th style="text-align:right;">Details</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vendorSalesBody">
+                                <tr><td colspan="7" style="text-align:center; padding:20px; color:var(--sn-muted);">No transactions yet.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- PAGE 5: SETTLEMENTS -->
+                <section id="page-settlements" class="pos-page">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Settlement Batches &amp; Bank Payouts</span>
+                        </div>
+                        <table class="sn-table">
+                            <thead>
+                                <tr>
+                                    <th>Batch ID</th>
+                                    <th>Net Payable (INR)</th>
+                                    <th>Status</th>
+                                    <th>Payout Reference</th>
+                                    <th>Payout Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="settlementsTableBody">
+                                <tr><td colspan="5" style="text-align:center; padding:20px; color:var(--sn-muted);">No settlement batches yet.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD / EDIT PRODUCT ITEM -->
+    <div id="modalAddItem" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span id="modalItemTitle">Add Selling Item</span>
+                <button type="button" class="btn btn-outline btn-sm" onclick="closeAddItemModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="mItemEditId" value="" />
+                <div class="form-group">
+                    <label class="form-label">Item Name</label>
+                    <input type="text" id="mItemName" class="form-input" placeholder="e.g. Masala Dosa" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <select id="mItemCategory" class="form-input">
+                        <option value="Food">Food</option>
+                        <option value="Beverages">Beverages</option>
+                        <option value="Sides">Sides</option>
+                        <option value="Merchandise">Merchandise</option>
+                        <option value="Custom">Custom</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Price in Coupons (₹)</label>
+                    <input type="number" id="mItemPrice" class="form-input" placeholder="e.g. 80" min="1" />
                 </div>
             </div>
-
-            <!-- VENDOR NOW ASSIST AI SALES ANALYTICS -->
-            <div class="card">
-                <div class="section-title">
-                    <span>✨ AI Sales &amp; Inventory Trends</span>
-                    <span style="font-size:10px; background:#e0e7ff; color:#4338ca; padding:2px 8px; border-radius:10px; font-weight:700;">Now Assist</span>
-                </div>
-                <div class="ai-card">
-                    <div style="font-weight:700; color:#15803d; margin-bottom:4px;">📊 AI Stall Intelligence</div>
-                    <div id="aiInsightText1" style="margin-bottom:8px;">
-                        • <strong>Top Selling Item:</strong> <span id="vAiTopItem">Waiting for live stall orders...</span>
-                    </div>
-                    <div id="aiInsightText2" style="margin-bottom:8px;">
-                        • <strong>Peak Demand Rush:</strong> <span id="vAiPeakRush">Live peak window will compute as orders arrive.</span>
-                    </div>
-                    <div id="aiInsightText3" style="color:#0369a1;">
-                        • <strong>Smart Recommendation:</strong> <span id="vAiTip">Add menu items above and generate a 120s QR to start accepting coupons.</span>
-                    </div>
-                </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closeAddItemModal()">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="saveCustomItem()">Save Item</button>
             </div>
         </div>
     </div>
 
-    <!-- MODAL: ADD MENU ITEM -->
-    <div id="modalAddItem" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(15,23,42,0.6); align-items:center; justify-content:center; z-index:10000;">
-        <div style="background:#fff; border-radius:8px; width:400px; max-width:90vw; padding:20px;">
-            <h3 style="font-size:15px; font-weight:700; margin-bottom:14px;">Add New Menu Item</h3>
-            <div style="margin-bottom:12px;">
-                <label style="font-size:12px; font-weight:600; display:block; margin-bottom:4px;">Item Name</label>
-                <input type="text" id="mItemName" style="width:100%; padding:8px; border:1px solid var(--sn-border); border-radius:4px;" placeholder="e.g. Masala Dosa" />
+    <!-- MODAL: E-COMMERCE TRANSACTION RECEIPT DETAILS -->
+    <div id="modalTxDetail" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span>Order Receipt Details</span>
+                <button type="button" class="btn btn-outline btn-sm" onclick="closeTxDetailModal()">×</button>
             </div>
-            <div style="margin-bottom:16px;">
-                <label style="font-size:12px; font-weight:600; display:block; margin-bottom:4px;">Price in Coupons (₹)</label>
-                <input type="number" id="mItemPrice" style="width:100%; padding:8px; border:1px solid var(--sn-border); border-radius:4px;" placeholder="e.g. 80" min="10" />
-            </div>
-            <div style="display:flex; justify-content:flex-end; gap:8px;">
-                <button class="sn-btn sn-btn-danger" style="width:auto;" onclick="document.getElementById('modalAddItem').style.display='none'">Cancel</button>
-                <button class="sn-btn sn-btn-primary" style="width:auto;" onclick="saveCustomItem()">Save Item</button>
+            <div class="modal-body" id="txDetailBody"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="closeTxDetailModal()">Close</button>
             </div>
         </div>
     </div>

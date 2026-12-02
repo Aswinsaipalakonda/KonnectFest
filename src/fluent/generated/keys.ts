@@ -195,13 +195,25 @@ declare global {
                         table: 'sys_app_application'
                         id: '20e21853e8f040dbbe61872653a586b2'
                     }
+                    mod_allocation_history: {
+                        table: 'sys_app_module'
+                        id: '11e53140438f4ffc82e4a84adc94c53a'
+                    }
                     mod_audit_log: {
                         table: 'sys_app_module'
                         id: 'a8e58113d2a2470c96d6061ba60b5104'
                     }
+                    mod_bulk_wallet_alloc: {
+                        table: 'sys_app_module'
+                        id: 'a7a29864d2264cc6aa0259673b250329'
+                    }
                     mod_digital_coupons: {
                         table: 'sys_app_module'
                         id: '484299aa219442dca38936341834b1d3'
+                    }
+                    mod_event_dashboard_report: {
+                        table: 'sys_app_module'
+                        id: '0e330bb17a1d46e6b9ff92880bfa9f7f'
                     }
                     mod_events: {
                         table: 'sys_app_module'
@@ -239,6 +251,10 @@ declare global {
                         table: 'sys_app_module'
                         id: '2e3044c9e649477181ddcb65736fdf76'
                     }
+                    mod_reports_transactions: {
+                        table: 'sys_app_module'
+                        id: '208b3d3e5ba34dc5b41ac0cbdb6c5ddf'
+                    }
                     mod_sep_finance: {
                         table: 'sys_app_module'
                         id: 'f62cbc84552d4b39a695dae9127d6a46'
@@ -246,6 +262,10 @@ declare global {
                     mod_sep_records: {
                         table: 'sys_app_module'
                         id: '92d5bfff6aac4558b141c06b07aeba4a'
+                    }
+                    mod_sep_reports: {
+                        table: 'sys_app_module'
+                        id: '8929f3b6ea414da783fca4837cc4ea02'
                     }
                     mod_settlements: {
                         table: 'sys_app_module'
@@ -286,6 +306,10 @@ declare global {
                     package_json: {
                         table: 'sys_module'
                         id: '4ca725d311984435a7273f6265a2417e'
+                    }
+                    rep_event_summary_bar: {
+                        table: 'sys_report'
+                        id: '316e29b0fe13474a8e84a6c126383abf'
                     }
                     rep_settlement_status: {
                         table: 'sys_report'
@@ -347,6 +371,10 @@ declare global {
                         table: 'sys_ws_operation'
                         id: 'eb6878fa39084cb4a791b284ea334260'
                     }
+                    route_payment_proof: {
+                        table: 'sys_ws_operation'
+                        id: '64a37b9bdc3b40b0a7a7e5d4ed8fccd9'
+                    }
                     route_public_events: {
                         table: 'sys_ws_operation'
                         id: '0b1d3a1225eb4fbf898cf6e952ed2534'
@@ -383,6 +411,10 @@ declare global {
                         table: 'sys_ws_operation'
                         id: '67a79da604f34a0584c39fda7f928736'
                     }
+                    route_vendor_analytics: {
+                        table: 'sys_ws_operation'
+                        id: 'f9027d4b8b7948048b16307f93030e54'
+                    }
                     route_vendor_create_qr: {
                         table: 'sys_ws_operation'
                         id: '1236dda6f5964a22b4796493309caf57'
@@ -390,6 +422,18 @@ declare global {
                     route_vendor_dashboard: {
                         table: 'sys_ws_operation'
                         id: '7a1cb88b04ea48d68bffeff3f87e630b'
+                    }
+                    route_vendor_menu_get: {
+                        table: 'sys_ws_operation'
+                        id: 'a5942ce8425846fb86d9e6b4d9d43cb6'
+                    }
+                    route_vendor_menu_post: {
+                        table: 'sys_ws_operation'
+                        id: '24bb4e6063e2440c8d8b28c92b61d755'
+                    }
+                    route_vendor_pos_qr: {
+                        table: 'sys_ws_operation'
+                        id: 'd5c7807a379c46788da636c235099a26'
                     }
                     route_verify_payment: {
                         table: 'sys_ws_operation'
@@ -450,6 +494,18 @@ declare global {
                     sys_public_vendor_workspace: {
                         table: 'sys_public'
                         id: 'd4d06d2e64594f88a1f82e2a79044d5a'
+                    }
+                    ua_activate_event: {
+                        table: 'sys_ui_action'
+                        id: 'cb0476b68a2341739b0155b2abbe67bc'
+                    }
+                    ua_complete_event: {
+                        table: 'sys_ui_action'
+                        id: 'c8f46e8eca8842faac4c75180e4a76d3'
+                    }
+                    ua_open_event_reg: {
+                        table: 'sys_ui_action'
+                        id: '194bdbbf5d8f412987671e7f5204c15a'
                     }
                 }
                 composite: [
@@ -822,6 +878,29 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: '069ac448634841c09f64883d2ef6c81c'
+                        key: {
+                            list_id: {
+                                id: '38507d85512c41c99b130fffb88610df'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'participant'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '077a38c0128f4537ae9e1680679d146c'
                         key: {
@@ -1168,6 +1247,29 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: '113bf46dc3324b398fbbe32176289c66'
+                        key: {
+                            list_id: {
+                                id: 'bdfc756de60a4197949ab645c22fb894'
+                                key: {
+                                    name: 'x_2327324_konnect_wallet'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'status'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '1147e0dcafad40dd8ec165dc353d2b89'
                         deleted: true
@@ -1390,6 +1492,29 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: '19979d62826f408b886d7d7ca3cf4067'
+                        key: {
+                            list_id: {
+                                id: '405abb2aaa684d25841d75e700258a9c'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'end_date'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '1a29d5a064c94edcb1ddf9bd1e18da4e'
                         key: {
@@ -1553,6 +1678,29 @@ declare global {
                             name: 'x_495021_konnect_vendor'
                             element: 'name'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '1da3687b418f4a77baedee8cb7995fa3'
+                        key: {
+                            list_id: {
+                                id: 'c2fab537e02c42b4937c15814e828695'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'number'
                         }
                     },
                     {
@@ -2193,6 +2341,51 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '2f21b67487bb4745ac8f01c862a75e3a'
+                        key: {
+                            sys_ui_section: {
+                                id: '7c0932c2516b4ba49bea7ff63b990027'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    caption: 'Event Details & UPI Configuration'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'name'
+                            position: '2'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '2f74d23bdfb7444b81ecc2c8d2ecaa8c'
+                        key: {
+                            list_id: {
+                                id: 'bdfc756de60a4197949ab645c22fb894'
+                                key: {
+                                    name: 'x_2327324_konnect_wallet'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'available_balance'
+                        }
+                    },
+                    {
                         table: 'sys_db_object'
                         id: '2fce982feaac46d4b5bbf610276d398e'
                         deleted: true
@@ -2289,6 +2482,29 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: '3340dbdb6e1e45a3ba1f544d4b9116d7'
+                        key: {
+                            list_id: {
+                                id: '38507d85512c41c99b130fffb88610df'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'item_description'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '33493bd151844bc38ab87b373bcf4b0e'
                         deleted: true
@@ -2348,6 +2564,29 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_event'
                             element: 'end_date'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '34e8c8481605444ab04b35ba7dbd1154'
+                        key: {
+                            list_id: {
+                                id: 'bdfc756de60a4197949ab645c22fb894'
+                                key: {
+                                    name: 'x_2327324_konnect_wallet'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'event'
                         }
                     },
                     {
@@ -2500,6 +2739,23 @@ declare global {
                                     name: 'x_2327324_konnect.organizer_admin'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list'
+                        id: '38507d85512c41c99b130fffb88610df'
+                        key: {
+                            name: 'x_2327324_konnect_purchase_tx'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                            element: 'NULL'
+                            relationship: 'NULL'
+                            parent: 'NULL'
                         }
                     },
                     {
@@ -2675,6 +2931,29 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: '3c208566d6e147dbb337c0ea25f09f9a'
+                        key: {
+                            list_id: {
+                                id: '38507d85512c41c99b130fffb88610df'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'status'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '3c4b520dba034619be01ef5e1fd6c800'
                         deleted: true
@@ -2844,6 +3123,46 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: '40173a4b5d414fe1b25e5ee5f288cec2'
+                        key: {
+                            list_id: {
+                                id: 'c2fab537e02c42b4937c15814e828695'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'event'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list'
+                        id: '405abb2aaa684d25841d75e700258a9c'
+                        key: {
+                            name: 'x_2327324_konnect_event'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                            element: 'NULL'
+                            relationship: 'NULL'
+                            parent: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '40aa963c310d40d1a63b85ea3cfb4ab8'
                         deleted: true
@@ -2936,6 +3255,29 @@ declare global {
                             name: 'x_2327324_konnect_payment'
                             element: 'utr_reference'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '425ddb3a6877478b9d6ac8a1cacad106'
+                        key: {
+                            list_id: {
+                                id: '6b9f18aa247a48fd99e33b841d5a38b8'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'event'
                         }
                     },
                     {
@@ -3100,6 +3442,29 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: '46d235047c494020ac6e8748d474f32d'
+                        key: {
+                            list_id: {
+                                id: '405abb2aaa684d25841d75e700258a9c'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'name'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '470da179fb824b7294675ea7407cbd05'
                         deleted: true
@@ -3252,6 +3617,29 @@ declare global {
                             name: 'x_2327324_konnect_purchase_tx'
                             element: 'item_description'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '4b149bab01f0460eb59fa1b0468dce51'
+                        key: {
+                            list_id: {
+                                id: 'bdfc756de60a4197949ab645c22fb894'
+                                key: {
+                                    name: 'x_2327324_konnect_wallet'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'number'
                         }
                     },
                     {
@@ -3655,6 +4043,29 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_event'
                             element: 'upi_payee_name'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '54c70636653842d08f8b9cb9ad8c5263'
+                        key: {
+                            list_id: {
+                                id: '38507d85512c41c99b130fffb88610df'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'confirmed_at'
                         }
                     },
                     {
@@ -4189,6 +4600,29 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: '611dc2af50ab4e8abc5ee8d977931338'
+                        key: {
+                            list_id: {
+                                id: '6b9f18aa247a48fd99e33b841d5a38b8'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'number'
+                        }
+                    },
+                    {
                         table: 'sys_db_object'
                         id: '61217a4aebf44f9fb027e76b432c9cae'
                         key: {
@@ -4350,6 +4784,29 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: '63fc1293173b44dfa9ed34b4f92b447f'
+                        key: {
+                            list_id: {
+                                id: '38507d85512c41c99b130fffb88610df'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'transaction_id'
+                        }
+                    },
+                    {
                         table: 'ua_table_licensing_config'
                         id: '64054bbe85824d8889a63289c01dabb2'
                         deleted: true
@@ -4375,6 +4832,28 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_settlement'
                             element: 'status'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '64f2fe62a67c4d099c28568fd79957cb'
+                        key: {
+                            sys_ui_section: {
+                                id: '7c0932c2516b4ba49bea7ff63b990027'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    caption: 'Event Details & UPI Configuration'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '10'
                         }
                     },
                     {
@@ -4566,6 +5045,29 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: '681ce879d57a40b9992227dd5a6a9ed1'
+                        key: {
+                            list_id: {
+                                id: 'bdfc756de60a4197949ab645c22fb894'
+                                key: {
+                                    name: 'x_2327324_konnect_wallet'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'reserved_balance'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '684856211d0145cfa10b923ffde5a453'
                         key: {
@@ -4605,6 +5107,29 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_wallet_ledger'
                             element: 'status'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '693e068342304e7ab2425dab3435004c'
+                        key: {
+                            list_id: {
+                                id: '6b9f18aa247a48fd99e33b841d5a38b8'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'name'
                         }
                     },
                     {
@@ -4697,6 +5222,23 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list'
+                        id: '6b9f18aa247a48fd99e33b841d5a38b8'
+                        key: {
+                            name: 'x_2327324_konnect_vendor'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                            element: 'NULL'
+                            relationship: 'NULL'
+                            parent: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '6bb878685e2a46bd86091bced54f4f81'
                         deleted: true
@@ -4740,6 +5282,28 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_payment'
                             element: 'verified_by'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '6caabe77cb144058b73c302a3b2b8d39'
+                        key: {
+                            sys_ui_section: {
+                                id: '7c0932c2516b4ba49bea7ff63b990027'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    caption: 'Event Details & UPI Configuration'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'upi_id'
+                            position: '8'
                         }
                     },
                     {
@@ -4798,6 +5362,28 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_vendor'
                             element: 'event'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '6ec24f622c1f474bb23154f90bcec01d'
+                        key: {
+                            sys_ui_section: {
+                                id: '7c0932c2516b4ba49bea7ff63b990027'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    caption: 'Event Details & UPI Configuration'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'end_date'
+                            position: '7'
                         }
                     },
                     {
@@ -4920,6 +5506,28 @@ declare global {
                             value: 'food_beverage'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '71556575d2174c31ba356489757f03cd'
+                        key: {
+                            sys_ui_section: {
+                                id: '7c0932c2516b4ba49bea7ff63b990027'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    caption: 'Event Details & UPI Configuration'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '5'
                         }
                     },
                     {
@@ -5073,6 +5681,50 @@ declare global {
                             name: 'x_2327324_konnect_payment'
                             element: 'requested_amount'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '74b15d920bf84c038352ce4a9b5da1b4'
+                        key: {
+                            sys_ui_section: {
+                                id: '7c0932c2516b4ba49bea7ff63b990027'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    caption: 'Event Details & UPI Configuration'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'registration_fee'
+                            position: '4'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '74f06de67dc245b386fa548662fb6a26'
+                        key: {
+                            sys_ui_section: {
+                                id: '7c0932c2516b4ba49bea7ff63b990027'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    caption: 'Event Details & UPI Configuration'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'redemption_window_open'
+                            position: '11'
                         }
                     },
                     {
@@ -5385,6 +6037,21 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_section'
+                        id: '7c0932c2516b4ba49bea7ff63b990027'
+                        key: {
+                            name: 'x_2327324_konnect_event'
+                            caption: 'Event Details & UPI Configuration'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '7c98cdefaf1141c5ae287ff0ef9fe9c3'
                         deleted: true
@@ -5494,6 +6161,28 @@ declare global {
                             name: 'x_2327324_konnect_payment'
                             element: 'type'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '7f4cc4d652d046c4a2bdc04ce2efe44e'
+                        key: {
+                            sys_ui_section: {
+                                id: '7c0932c2516b4ba49bea7ff63b990027'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    caption: 'Event Details & UPI Configuration'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'description'
+                            position: '13'
                         }
                     },
                     {
@@ -5861,6 +6550,29 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: '884e2a2ff13a4888b7dcf430f5f5b33f'
+                        key: {
+                            list_id: {
+                                id: 'c2fab537e02c42b4937c15814e828695'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'email'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '88c40953141c4bf3bf063720fd77d955'
                         deleted: true
@@ -5908,6 +6620,29 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_payment'
                             element: 'event'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '8a731cc16f4448babfd62328a9c0b0f9'
+                        key: {
+                            list_id: {
+                                id: '405abb2aaa684d25841d75e700258a9c'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'start_date'
                         }
                     },
                     {
@@ -6117,6 +6852,20 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_form'
+                        id: '8fdc901b61f74aedb6b3feb9462aaeea'
+                        key: {
+                            name: 'x_2327324_konnect_event'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '8fe830a708984e35a1b6855065eb6ee7'
                         deleted: true
@@ -6234,6 +6983,29 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_payment'
                             element: 'verified_amount'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '92a7d9c376354926b44e04effdf4e007'
+                        key: {
+                            list_id: {
+                                id: '38507d85512c41c99b130fffb88610df'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'amount'
                         }
                     },
                     {
@@ -6383,6 +7155,29 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: '97c4a57cd80243939f562cad9fcb37f1'
+                        key: {
+                            list_id: {
+                                id: '6b9f18aa247a48fd99e33b841d5a38b8'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'stall_number'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '98843a03e93d4ef8836f0a4c3943fe6e'
                         key: {
@@ -6503,6 +7298,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '9a913203c5534ac1ab85103f757ade82'
+                        key: {
+                            sys_ui_section: {
+                                id: '7c0932c2516b4ba49bea7ff63b990027'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    caption: 'Event Details & UPI Configuration'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'number'
+                            position: '1'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '9ad1c828b3794073bc97724f92315417'
                         deleted: true
@@ -6519,6 +7336,28 @@ declare global {
                             name: 'x_2327324_konnect_wallet'
                             element: 'status'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '9b0b72dd33a44354a6cded84d9f32f38'
+                        key: {
+                            sys_ui_section: {
+                                id: '7c0932c2516b4ba49bea7ff63b990027'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    caption: 'Event Details & UPI Configuration'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'state'
+                            position: '3'
                         }
                     },
                     {
@@ -6671,6 +7510,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '9d666619a3674e22949a4dd2b10b2348'
+                        key: {
+                            sys_ui_section: {
+                                id: '7c0932c2516b4ba49bea7ff63b990027'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    caption: 'Event Details & UPI Configuration'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
+                        }
+                    },
+                    {
                         table: 'sys_number'
                         id: '9d7df4306f7749618e017f412e4b7844'
                         deleted: true
@@ -6775,6 +7636,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: '9f35bca7442041a0908ef3d032a59e52'
+                        key: {
+                            name: 'x_2327324_konnect_vendor'
+                            element: 'menu_catalog_json'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '9fabe62ece2545b9b17ee01a8276277e'
                         key: {
@@ -6827,6 +7696,29 @@ declare global {
                             name: 'x_495021_konnect_vendor_stall'
                             element: 'event'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'a0b03ee8e8664e43a6a9d4fd71fb1f54'
+                        key: {
+                            list_id: {
+                                id: '38507d85512c41c99b130fffb88610df'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'vendor'
                         }
                     },
                     {
@@ -7010,6 +7902,29 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: 'a4c2ebdf5d2744728b2ccb0f6b2a87a1'
+                        key: {
+                            list_id: {
+                                id: '6b9f18aa247a48fd99e33b841d5a38b8'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'status'
+                        }
+                    },
+                    {
                         table: 'sys_db_object'
                         id: 'a4f18c2327154a2ab1e8493823cdb2ac'
                         key: {
@@ -7128,6 +8043,29 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_digital_coupon'
                             element: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'a722752b38f541f59b0070a838019bef'
+                        key: {
+                            list_id: {
+                                id: '405abb2aaa684d25841d75e700258a9c'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'registration_fee'
                         }
                     },
                     {
@@ -7420,6 +8358,29 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: 'ac8e321c32c04f729dda87211927c40c'
+                        key: {
+                            list_id: {
+                                id: '6b9f18aa247a48fd99e33b841d5a38b8'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'category'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'aca7cd8a99b2470e9dc0a7d7adade599'
                         deleted: true
@@ -7586,6 +8547,51 @@ declare global {
                                     name: 'x_2327324_konnect.vendor'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'b117b1c1a2be4384bae41b9bb92ee5ed'
+                        key: {
+                            sys_ui_section: {
+                                id: '7c0932c2516b4ba49bea7ff63b990027'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    caption: 'Event Details & UPI Configuration'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'redemption_deadline'
+                            position: '12'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'b164e050b1f644bdbd6761b11e65c146'
+                        key: {
+                            list_id: {
+                                id: 'c2fab537e02c42b4937c15814e828695'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'status'
                         }
                     },
                     {
@@ -7763,6 +8769,15 @@ declare global {
                                     name: 'x_2327324_konnect.participant'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'b5436127275a4a3e811a1d2f56953399'
+                        key: {
+                            name: 'x_2327324_konnect_vendor'
+                            element: 'menu_catalog_json'
+                            language: 'en'
                         }
                     },
                     {
@@ -8077,6 +9092,23 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list'
+                        id: 'bdfc756de60a4197949ab645c22fb894'
+                        key: {
+                            name: 'x_2327324_konnect_wallet'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                            element: 'NULL'
+                            relationship: 'NULL'
+                            parent: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: 'be0107fcf0f5494c92f91513e4a5e569'
                         key: {
@@ -8097,6 +9129,29 @@ declare global {
                             name: 'x_495021_konnect_wallet'
                             element: 'reserved_balance'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'be3f326de3a34ae0b2bbbd24791abbfd'
+                        key: {
+                            list_id: {
+                                id: 'c2fab537e02c42b4937c15814e828695'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'verification_date'
                         }
                     },
                     {
@@ -8347,6 +9402,23 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list'
+                        id: 'c2fab537e02c42b4937c15814e828695'
+                        key: {
+                            name: 'x_2327324_konnect_participant'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                            element: 'NULL'
+                            relationship: 'NULL'
+                            parent: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: 'c3f1b30739cc477ba17e918944bf94de'
                         deleted: true
@@ -8421,6 +9493,29 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: 'c6d394047402448382921ebd6b569bc1'
+                        key: {
+                            list_id: {
+                                id: 'bdfc756de60a4197949ab645c22fb894'
+                                key: {
+                                    name: 'x_2327324_konnect_wallet'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'participant'
+                        }
+                    },
+                    {
                         table: 'sys_choice_set'
                         id: 'c7575d65a0f04a219fbfdfcf29a5e2a6'
                         deleted: true
@@ -8446,6 +9541,28 @@ declare global {
                             name: 'x_495021_konnect_vendor'
                             element: 'assigned_user'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'c82d77b1f2554dd79beb96d8f84c7747'
+                        key: {
+                            sys_ui_section: {
+                                id: '7c0932c2516b4ba49bea7ff63b990027'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    caption: 'Event Details & UPI Configuration'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'upi_payee_name'
+                            position: '9'
                         }
                     },
                     {
@@ -8499,6 +9616,39 @@ declare global {
                             name: 'x_495021_konnect_refund_request'
                             element: 'participant'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: 'c9b28263a2ae4744b894f43ad20fd51d'
+                        key: {
+                            sys_ui_form: {
+                                id: '8fdc901b61f74aedb6b3feb9462aaeea'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: '7c0932c2516b4ba49bea7ff63b990027'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    caption: 'Event Details & UPI Configuration'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
                         }
                     },
                     {
@@ -8706,6 +9856,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_action_role'
+                        id: 'ce1d9198023541709d3d1ba9cb77fc29'
+                        key: {
+                            sys_ui_action: 'cb0476b68a2341739b0155b2abbe67bc'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'ce3f266999ec4f6289c74d9e98b6ee8f'
                         deleted: true
@@ -8758,6 +9921,29 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_wallet'
                             element: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'd04cd01afc674bca9ed12c50a2750f90'
+                        key: {
+                            list_id: {
+                                id: '405abb2aaa684d25841d75e700258a9c'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'state'
                         }
                     },
                     {
@@ -9130,6 +10316,29 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: 'd94315a0c9754da2843012b131827e7a'
+                        key: {
+                            list_id: {
+                                id: 'c2fab537e02c42b4937c15814e828695'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'name'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'd946c86573794c828ea444949cf982db'
                         deleted: true
@@ -9233,6 +10442,19 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_participant'
                             element: 'event'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: 'dba9214cf3c64dd69a5bf0a7ed2ded72'
+                        key: {
+                            sys_ui_action: 'c8f46e8eca8842faac4c75180e4a76d3'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -9551,6 +10773,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_action_role'
+                        id: 'e372347a243d451e85fc3347e7302fba'
+                        key: {
+                            sys_ui_action: '194bdbbf5d8f412987671e7f5204c15a'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'e3a028c0c8ef4d2a8ede4709fb3804ad'
                         key: {
@@ -9732,6 +10967,29 @@ declare global {
                                     name: 'x_2327324_konnect.financer'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'e83657317b6346f7b7dbb0debdd5c20b'
+                        key: {
+                            list_id: {
+                                id: '405abb2aaa684d25841d75e700258a9c'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'number'
                         }
                     },
                     {
@@ -10504,6 +11762,28 @@ declare global {
                             value: 'deactivated'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'f9e4297a92ba489385787051a2dd4fb8'
+                        key: {
+                            sys_ui_section: {
+                                id: '7c0932c2516b4ba49bea7ff63b990027'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    caption: 'Event Details & UPI Configuration'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'start_date'
+                            position: '6'
                         }
                     },
                     {

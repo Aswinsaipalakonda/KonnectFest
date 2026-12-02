@@ -92,6 +92,7 @@ export class KonnectFestQRService {
             stallNumber: string
             eventName: string
             itemDescription: string
+            orderItems?: Array<{ name: string; price: number; qty: number; category?: string }>
             amount: number
             expiresAt: string
             isExpired: boolean
@@ -138,6 +139,15 @@ export class KonnectFestQRService {
             eventName = eventGr.getValue('name') || 'Event'
         }
 
+        let orderItems: Array<{ name: string; price: number; qty: number; category?: string }> = []
+        const rawItems = txGr.getValue('order_items_json')
+        if (rawItems) {
+            try {
+                const parsed = JSON.parse(rawItems)
+                if (Array.isArray(parsed)) orderItems = parsed
+            } catch (_e) {}
+        }
+
         return {
             valid: true,
             message: 'Transaction details retrieved successfully.',
@@ -148,6 +158,7 @@ export class KonnectFestQRService {
                 stallNumber,
                 eventName,
                 itemDescription: txGr.getValue('item_description') || '',
+                orderItems,
                 amount: parseFloat(txGr.getValue('amount') || '0'),
                 expiresAt: expiresAtStr || '',
                 isExpired,

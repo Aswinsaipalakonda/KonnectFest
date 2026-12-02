@@ -16,10 +16,10 @@ export const modOrganizerDashboard = Record({
     $id: Now.ID['mod_organizer_dashboard'],
     table: 'sys_app_module',
     data: {
-        title: 'Organizer Dashboard',
+        title: 'Organizer Workspace',
         application: konnectfestMenu,
         link_type: 'DIRECT',
-        query: 'x_2327324_konnect_organizer_dashboard.do',
+        query: 'now/konnectfest-organizer/home',
         active: true,
         order: 100,
         roles: ['x_2327324_konnect.organizer_admin'],
@@ -178,16 +178,46 @@ export const modVendors = Record({
     },
 })
 
-// 3. SEPARATOR: FINANCIAL LEDGERS
+// 3. SEPARATOR: WALLET OPERATIONS
 export const modSepFinance = Record({
     $id: Now.ID['mod_sep_finance'],
     table: 'sys_app_module',
     data: {
-        title: 'Wallets & Financial Ledgers',
+        title: 'Wallet Operations',
         application: konnectfestMenu,
         link_type: 'SEPARATOR',
         active: true,
         order: 900,
+    },
+})
+
+export const modBulkWalletAllocation = Record({
+    $id: Now.ID['mod_bulk_wallet_alloc'],
+    table: 'sys_app_module',
+    data: {
+        title: 'Bulk Wallet Allocation',
+        application: konnectfestMenu,
+        link_type: 'LIST',
+        name: 'x_2327324_konnect_participant',
+        filter: 'status=verified',
+        active: true,
+        order: 950,
+        roles: ['x_2327324_konnect.organizer_admin'],
+    },
+})
+
+export const modAllocationHistory = Record({
+    $id: Now.ID['mod_allocation_history'],
+    table: 'sys_app_module',
+    data: {
+        title: 'Allocation History',
+        application: konnectfestMenu,
+        link_type: 'LIST',
+        name: 'x_2327324_konnect_wallet_ledger',
+        filter: 'entry_type=initial_credit^ORentry_type=top_up',
+        active: true,
+        order: 975,
+        roles: ['x_2327324_konnect.organizer_admin', 'x_2327324_konnect.financer'],
     },
 })
 
@@ -305,5 +335,46 @@ export const modAuditLog = Record({
         name: 'x_2327324_konnect_audit_log',
         active: true,
         order: 1800,
+    },
+})
+
+// 4. SEPARATOR: REPORTS
+export const modSepReports = Record({
+    $id: Now.ID['mod_sep_reports'],
+    table: 'sys_app_module',
+    data: {
+        title: 'Reports',
+        application: konnectfestMenu,
+        link_type: 'SEPARATOR',
+        active: true,
+        order: 1900,
+    },
+})
+
+export const modEventDashboardReport = Record({
+    $id: Now.ID['mod_event_dashboard_report'],
+    table: 'sys_app_module',
+    data: {
+        title: 'Event Dashboard',
+        application: konnectfestMenu,
+        link_type: 'DIRECT',
+        query: '$pa_dashboard.do',
+        active: true,
+        order: 1950,
+        roles: ['x_2327324_konnect.organizer_admin'],
+    },
+})
+
+export const modReportsTransactions = Record({
+    $id: Now.ID['mod_reports_transactions'],
+    table: 'sys_app_module',
+    data: {
+        title: 'Transactions',
+        application: konnectfestMenu,
+        link_type: 'LIST',
+        name: 'x_2327324_konnect_purchase_tx',
+        active: true,
+        order: 2000,
+        roles: ['x_2327324_konnect.organizer_admin', 'x_2327324_konnect.financer'],
     },
 })

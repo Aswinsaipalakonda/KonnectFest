@@ -187,6 +187,7 @@ export const x_2327324_konnect_vendor = Table({
         upi_id: StringColumn({ label: 'Payout UPI ID', maxLength: 100 }),
         bank_account: StringColumn({ label: 'Bank Account Number', maxLength: 50 }),
         bank_ifsc: StringColumn({ label: 'Bank IFSC Code', maxLength: 20 }),
+        menu_catalog_json: StringColumn({ label: 'POS Menu Catalog (JSON)', maxLength: 8000 }),
     },
 })
 
@@ -429,7 +430,7 @@ export const x_2327324_konnect_purchase_tx = Table({
             referenceTable: 'x_2327324_konnect_participant',
         }),
         item_description: StringColumn({ label: 'Item / Service Description', maxLength: 200, mandatory: true }),
-        order_items_json: StringColumn({ label: 'Order Line Items (JSON)', maxLength: 1000 }),
+        order_items_json: StringColumn({ label: 'Order Line Items (JSON)', maxLength: 4000 }),
         amount: DecimalColumn({ label: 'Amount (INR)', scale: 2, mandatory: true }),
         qr_token: StringColumn({ label: 'Ephemeral QR Token', maxLength: 64, mandatory: true }),
         qr_expires_at: DateTimeColumn({ label: 'QR Expiry Timestamp' }),
