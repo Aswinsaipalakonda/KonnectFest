@@ -280,6 +280,7 @@ export const x_2327324_konnect_payment = Table({
                 pending: 'Pending',
                 credited: 'Credited',
                 failed: 'Failed',
+                not_applicable: 'Not Applicable',
             },
             default: 'pending',
         }),

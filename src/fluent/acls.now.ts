@@ -72,6 +72,15 @@ export const aclRegistrationCreate = Acl({
     description: 'Allow creating registrations',
 })
 
+export const aclRegistrationWrite = Acl({
+    $id: Now.ID['acl_reg_write'],
+    type: 'record',
+    table: 'x_2327324_konnect_registration',
+    operation: 'write',
+    roles: [roleFinancer, roleOrganizerAdmin],
+    description: 'Allow Financer and Organizer to update registration verification status',
+})
+
 // 4. VENDOR & STALL ACLS
 export const aclVendorRead = Acl({
     $id: Now.ID['acl_vendor_read'],
@@ -231,6 +240,34 @@ export const aclSettlementWrite = Acl({
     operation: 'write',
     roles: [roleFinancer, roleOrganizerAdmin],
     description: 'Allow Financers and Organizers to manage settlements',
+})
+
+export const aclSettlementCreate = Acl({
+    $id: Now.ID['acl_settlement_create'],
+    type: 'record',
+    table: 'x_2327324_konnect_settlement',
+    operation: 'create',
+    roles: [roleFinancer, roleOrganizerAdmin],
+    description: 'Allow Financers and Organizers to create settlement batches',
+})
+
+// 11b. AUDIT LOG ACLS
+export const aclAuditLogRead = Acl({
+    $id: Now.ID['acl_audit_log_read'],
+    type: 'record',
+    table: 'x_2327324_konnect_audit_log',
+    operation: 'read',
+    roles: [roleFinancer, roleOrganizerAdmin],
+    description: 'Allow Financers and Organizers to view audit logs',
+})
+
+export const aclAuditLogCreate = Acl({
+    $id: Now.ID['acl_audit_log_create'],
+    type: 'record',
+    table: 'x_2327324_konnect_audit_log',
+    operation: 'create',
+    roles: [roleFinancer, roleOrganizerAdmin],
+    description: 'Allow Financers and Organizers to record audit log entries',
 })
 
 // 12. UI PAGE ACLS
