@@ -675,6 +675,38 @@ declare global {
                         table: 'sys_ui_action'
                         id: 'c8f46e8eca8842faac4c75180e4a76d3'
                     }
+                    ua_fin_approve_refund: {
+                        table: 'sys_ui_action'
+                        id: '91ebd58865e4490d93ae8e1bb932685f'
+                    }
+                    ua_fin_approve_settlement: {
+                        table: 'sys_ui_action'
+                        id: 'a33c020675e947289d3896891ae9a693'
+                    }
+                    ua_fin_credit_wallet: {
+                        table: 'sys_ui_action'
+                        id: '8393ae40df084a89be62df324bf057ff'
+                    }
+                    ua_fin_pay_settlement: {
+                        table: 'sys_ui_action'
+                        id: 'e6f06480307b43fc9cb14869db3563df'
+                    }
+                    ua_fin_record_refund_payout: {
+                        table: 'sys_ui_action'
+                        id: '656a751ea37648809185d5b710f5acb9'
+                    }
+                    ua_fin_reject_payment: {
+                        table: 'sys_ui_action'
+                        id: 'cf21ce922b724d7f901aa6380d899460'
+                    }
+                    ua_fin_reject_refund: {
+                        table: 'sys_ui_action'
+                        id: '4327a9548b3c4e3db7cf00a4a4650706'
+                    }
+                    ua_fin_verify_payment: {
+                        table: 'sys_ui_action'
+                        id: '4696bcba1c994cbb857ef9d96576b10e'
+                    }
                     ua_open_event_reg: {
                         table: 'sys_ui_action'
                         id: '194bdbbf5d8f412987671e7f5204c15a'
@@ -915,6 +947,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '02906ee3925a413eb46ed202a6b3f889'
+                        key: {
+                            sys_ui_section: {
+                                id: '7189f54737254014a38a5f9fd7e78cd3'
+                                key: {
+                                    name: 'x_2327324_konnect_settlement'
+                                    caption: 'Vendor Settlement Batch'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'vendor'
+                            position: '4'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '02b6e5a0b5994ad98d2c1b1a668f8987'
                         deleted: true
@@ -1082,6 +1136,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '05bb4098ef4748af908ae423c46e3280'
+                        key: {
+                            sys_ui_section: {
+                                id: '7189f54737254014a38a5f9fd7e78cd3'
+                                key: {
+                                    name: 'x_2327324_konnect_settlement'
+                                    caption: 'Vendor Settlement Batch'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'total_credit_amount'
+                            position: '7'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '05d02d18e85d41cc81bed6ae745d898c'
                         deleted: true
@@ -1210,6 +1286,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_action_role'
+                        id: '08d2ecc130694b2aa3f59752920c5b00'
+                        key: {
+                            sys_ui_action: '4327a9548b3c4e3db7cf00a4a4650706'
+                            sys_user_role: {
+                                id: '754a6cdbfd7e4ce9b4882601c4b20bd8'
+                                key: {
+                                    name: 'x_2327324_konnect.financer'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '090d72727bf4498982df2585bec202ed'
                         key: {
@@ -1292,6 +1381,74 @@ declare global {
                             name: 'x_495021_konnect_payment'
                             element: 'rejection_reason'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: '0b5a260abbb64b5b85d4957d76f55ee9'
+                        key: {
+                            sys_ui_form: {
+                                id: '5b34faabd5b941748a570bb833155fff'
+                                key: {
+                                    name: 'x_2327324_konnect_payment'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: 'b5283724ad28468ba2db76ad5bbd260e'
+                                key: {
+                                    name: 'x_2327324_konnect_payment'
+                                    caption: 'Payment Information & Proof'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '0b5c34bda737483f85d29e2f74141b09'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b5283724ad28468ba2db76ad5bbd260e'
+                                key: {
+                                    name: 'x_2327324_konnect_payment'
+                                    caption: 'Payment Information & Proof'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '12'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: '0b7d4ebb354e4ddb8c37adb29f71dcb1'
+                        key: {
+                            sys_ui_action: '4696bcba1c994cbb857ef9d96576b10e'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -1430,6 +1587,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '0fc92f3762dc4695bfdaecb836e6dfd8'
+                        key: {
+                            sys_ui_section: {
+                                id: 'f9d6af61976e4f91875c6bff12086f77'
+                                key: {
+                                    name: 'x_2327324_konnect_refund_request'
+                                    caption: 'Post-Event Refund Request & Payout Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'bank_ifsc'
+                            position: '12'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '0fd0480d23724f50afa53311aab624cd'
                         deleted: true
@@ -1469,6 +1648,28 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_vendor_ledger'
                             element: 'status'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '108dd16da1494dbda094e855408ca35f'
+                        key: {
+                            sys_ui_section: {
+                                id: 'f9d6af61976e4f91875c6bff12086f77'
+                                key: {
+                                    name: 'x_2327324_konnect_refund_request'
+                                    caption: 'Post-Event Refund Request & Payout Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '13'
                         }
                     },
                     {
@@ -1585,6 +1786,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '128dbe8c24894391b18e0dd608089788'
+                        key: {
+                            sys_ui_section: {
+                                id: 'f9d6af61976e4f91875c6bff12086f77'
+                                key: {
+                                    name: 'x_2327324_konnect_refund_request'
+                                    caption: 'Post-Event Refund Request & Payout Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'upi_id'
+                            position: '9'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '1296e99c203a46259c08df5e5e0dfd96'
                         deleted: true
@@ -1620,6 +1843,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '130accfce62340baa3a36b203b3a9c5a'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b5283724ad28468ba2db76ad5bbd260e'
+                                key: {
+                                    name: 'x_2327324_konnect_payment'
+                                    caption: 'Payment Information & Proof'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'utr_reference'
+                            position: '8'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '136223d917a14f0695babc41f64c1e0c'
                         deleted: true
@@ -1629,6 +1874,28 @@ declare global {
                             value: 'frozen'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '13c49ef3c72643089fc5b929f1cba1ef'
+                        key: {
+                            sys_ui_section: {
+                                id: 'f9d6af61976e4f91875c6bff12086f77'
+                                key: {
+                                    name: 'x_2327324_konnect_refund_request'
+                                    caption: 'Post-Event Refund Request & Payout Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'reserved_amount'
+                            position: '6'
                         }
                     },
                     {
@@ -1965,6 +2232,28 @@ declare global {
                                 }
                             }
                             element: 'number'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '1deb683e71404d74be363102dfaddad1'
+                        key: {
+                            sys_ui_section: {
+                                id: 'f9d6af61976e4f91875c6bff12086f77'
+                                key: {
+                                    name: 'x_2327324_konnect_refund_request'
+                                    caption: 'Post-Event Refund Request & Payout Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
                         }
                     },
                     {
@@ -2386,6 +2675,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_action_role'
+                        id: '288d2007a0364cfaa1dc2d6b31603925'
+                        key: {
+                            sys_ui_action: '91ebd58865e4490d93ae8e1bb932685f'
+                            sys_user_role: {
+                                id: '754a6cdbfd7e4ce9b4882601c4b20bd8'
+                                key: {
+                                    name: 'x_2327324_konnect.financer'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '298a948d826f433990146d70a7fb8a21'
                         key: {
@@ -2544,6 +2846,20 @@ declare global {
                         deleted: true
                         key: {
                             name: 'x_495021_konnect_vendor'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form'
+                        id: '2d79da8432e04059b32c3319229ae1e4'
+                        key: {
+                            name: 'x_2327324_konnect_settlement'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
                         }
                     },
                     {
@@ -3137,12 +3453,47 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_action_role'
+                        id: '3b3804e9a2364d268e48831508260727'
+                        key: {
+                            sys_ui_action: 'e6f06480307b43fc9cb14869db3563df'
+                            sys_user_role: {
+                                id: '754a6cdbfd7e4ce9b4882601c4b20bd8'
+                                key: {
+                                    name: 'x_2327324_konnect.financer'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_number'
                         id: '3b4b8edb87624ae498c3b2b4f12063e7'
                         deleted: true
                         key: {
                             category: 'x_495021_konnect_audit_log'
                             prefix: 'AUD'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '3b50b01a8e8b4245bca5a73e05d090ad'
+                        key: {
+                            sys_ui_section: {
+                                id: 'f9d6af61976e4f91875c6bff12086f77'
+                                key: {
+                                    name: 'x_2327324_konnect_refund_request'
+                                    caption: 'Post-Event Refund Request & Payout Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'bank_account_number'
+                            position: '11'
                         }
                     },
                     {
@@ -3361,6 +3712,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '3f07745d04664d8a8c63249ad1c56b8f'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b5283724ad28468ba2db76ad5bbd260e'
+                                key: {
+                                    name: 'x_2327324_konnect_payment'
+                                    caption: 'Payment Information & Proof'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'type'
+                            position: '2'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '3f58d362a05b453d8add5c4b821eaea6'
                         key: {
@@ -3424,6 +3797,28 @@ declare global {
                             element: 'NULL'
                             relationship: 'NULL'
                             parent: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '407d7e20baa4459083279fe985c794e0'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b5283724ad28468ba2db76ad5bbd260e'
+                                key: {
+                                    name: 'x_2327324_konnect_payment'
+                                    caption: 'Payment Information & Proof'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '6'
                         }
                     },
                     {
@@ -3633,6 +4028,41 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_action_role'
+                        id: '455ab3c781314e10b7fd42c52f11b2fe'
+                        key: {
+                            sys_ui_action: '656a751ea37648809185d5b710f5acb9'
+                            sys_user_role: {
+                                id: '754a6cdbfd7e4ce9b4882601c4b20bd8'
+                                key: {
+                                    name: 'x_2327324_konnect.financer'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '45a4285a7b4b4b949ae8808f34bce7e2'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b5283724ad28468ba2db76ad5bbd260e'
+                                key: {
+                                    name: 'x_2327324_konnect_payment'
+                                    caption: 'Payment Information & Proof'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'wallet_credit_timestamp'
+                            position: '16'
+                        }
+                    },
+                    {
                         table: 'sys_db_object'
                         id: '45c19174a1044f7997003c60b57858ee'
                         key: {
@@ -3703,6 +4133,28 @@ declare global {
                             name: 'x_2327324_konnect_vendor_ledger'
                             element: 'number'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '46ce20d5c25d4a33b2ad744b511de687'
+                        key: {
+                            sys_ui_section: {
+                                id: 'f9d6af61976e4f91875c6bff12086f77'
+                                key: {
+                                    name: 'x_2327324_konnect_refund_request'
+                                    caption: 'Post-Event Refund Request & Payout Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'payout_reference'
+                            position: '14'
                         }
                     },
                     {
@@ -3955,6 +4407,28 @@ declare global {
                                     name: 'x_2327324_konnect.participant'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '4c74826d2dbb48029100fea2efb9e0ae'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b5283724ad28468ba2db76ad5bbd260e'
+                                key: {
+                                    name: 'x_2327324_konnect_payment'
+                                    caption: 'Payment Information & Proof'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'verified_at'
+                            position: '15'
                         }
                     },
                     {
@@ -4275,6 +4749,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '538467c508e843e3b91390343d353a56'
+                        key: {
+                            sys_ui_section: {
+                                id: 'f9d6af61976e4f91875c6bff12086f77'
+                                key: {
+                                    name: 'x_2327324_konnect_refund_request'
+                                    caption: 'Post-Event Refund Request & Payout Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'financer_decision_by'
+                            position: '16'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '53a2f02b32fa4349807f0c87086210ca'
                         key: {
@@ -4540,6 +5036,20 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_form'
+                        id: '5b34faabd5b941748a570bb833155fff'
+                        key: {
+                            name: 'x_2327324_konnect_payment'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '5b8270804189427498dbc122a08078be'
                         deleted: true
@@ -4636,6 +5146,28 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_payment'
                             element: 'proof_attachment_sys_id'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '5d389e490aa242a4b970a464d2058de3'
+                        key: {
+                            sys_ui_section: {
+                                id: 'f9d6af61976e4f91875c6bff12086f77'
+                                key: {
+                                    name: 'x_2327324_konnect_refund_request'
+                                    caption: 'Post-Event Refund Request & Payout Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'status'
+                            position: '8'
                         }
                     },
                     {
@@ -4949,6 +5481,28 @@ declare global {
                             name: 'x_495021_konnect_event'
                             element: 'state'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '616f470b00d343eea1da64e14954b14e'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b5283724ad28468ba2db76ad5bbd260e'
+                                key: {
+                                    name: 'x_2327324_konnect_payment'
+                                    caption: 'Payment Information & Proof'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'event'
+                            position: '4'
                         }
                     },
                     {
@@ -5345,6 +5899,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_action_role'
+                        id: '683d5f2114b3401eba2d625bd5d7db24'
+                        key: {
+                            sys_ui_action: '8393ae40df084a89be62df324bf057ff'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '684856211d0145cfa10b923ffde5a453'
                         key: {
@@ -5474,6 +6041,28 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_payment'
                             element: 'status'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '6b42287f8e8b49fc8043461106366b85'
+                        key: {
+                            sys_ui_section: {
+                                id: '7189f54737254014a38a5f9fd7e78cd3'
+                                key: {
+                                    name: 'x_2327324_konnect_settlement'
+                                    caption: 'Vendor Settlement Batch'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'status'
+                            position: '6'
                         }
                     },
                     {
@@ -5817,6 +6406,21 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_section'
+                        id: '7189f54737254014a38a5f9fd7e78cd3'
+                        key: {
+                            name: 'x_2327324_konnect_settlement'
+                            caption: 'Vendor Settlement Batch'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '718b4fda3d5841aa9516a4c99caabe6f'
                         key: {
@@ -5853,6 +6457,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '722594ce00d54a86969e0c21ac0f6742'
+                        key: {
+                            sys_ui_section: {
+                                id: '7189f54737254014a38a5f9fd7e78cd3'
+                                key: {
+                                    name: 'x_2327324_konnect_settlement'
+                                    caption: 'Vendor Settlement Batch'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'payout_reference'
+                            position: '11'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '7235db6d407d46648de09153e1445a90'
                         deleted: true
@@ -5881,6 +6507,19 @@ declare global {
                                 id: '754a6cdbfd7e4ce9b4882601c4b20bd8'
                                 key: {
                                     name: 'x_2327324_konnect.financer'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: '72951d07b89b46d3aef3f66854cf682c'
+                        key: {
+                            sys_ui_action: 'e6f06480307b43fc9cb14869db3563df'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
                                 }
                             }
                         }
@@ -6184,6 +6823,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '79af05818a0e4fbdad2a6837f068d85b'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b5283724ad28468ba2db76ad5bbd260e'
+                                key: {
+                                    name: 'x_2327324_konnect_payment'
+                                    caption: 'Payment Information & Proof'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'rejection_reason'
+                            position: '13'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '79e745ca164f4344a184383c507ead0f'
                         key: {
@@ -6460,6 +7121,28 @@ declare global {
                             }
                             element: 'description'
                             position: '13'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '7fc6bd424abc400e95014e5d6cab69a2'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b5283724ad28468ba2db76ad5bbd260e'
+                                key: {
+                                    name: 'x_2327324_konnect_payment'
+                                    caption: 'Payment Information & Proof'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'verified_by'
+                            position: '14'
                         }
                     },
                     {
@@ -6926,6 +7609,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '8a0d76bd061342c8b2d9252b4c12531e'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b5283724ad28468ba2db76ad5bbd260e'
+                                key: {
+                                    name: 'x_2327324_konnect_payment'
+                                    caption: 'Payment Information & Proof'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'status'
+                            position: '7'
+                        }
+                    },
+                    {
                         table: 'sys_ui_list_element'
                         id: '8a731cc16f4448babfd62328a9c0b0f9'
                         key: {
@@ -7023,12 +7728,47 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_action_role'
+                        id: '8bfbc32963604abfac93013ba01f0e29'
+                        key: {
+                            sys_ui_action: '8393ae40df084a89be62df324bf057ff'
+                            sys_user_role: {
+                                id: '754a6cdbfd7e4ce9b4882601c4b20bd8'
+                                key: {
+                                    name: 'x_2327324_konnect.financer'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '8c086de3f4c34cadb59e079355078131'
                         key: {
                             name: 'x_2327324_konnect_registration'
                             element: 'status'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '8c5da72ac9a54404970564867cb81ce4'
+                        key: {
+                            sys_ui_section: {
+                                id: 'f9d6af61976e4f91875c6bff12086f77'
+                                key: {
+                                    name: 'x_2327324_konnect_refund_request'
+                                    caption: 'Post-Event Refund Request & Payout Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '7'
                         }
                     },
                     {
@@ -7229,6 +7969,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '90a74f020f3a463aa40d91c53e4d7209'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b5283724ad28468ba2db76ad5bbd260e'
+                                key: {
+                                    name: 'x_2327324_konnect_payment'
+                                    caption: 'Payment Information & Proof'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'wallet_credit_status'
+                            position: '10'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '9104ba0dbaa643fead70fbe7bd6b3d86'
                         key: {
@@ -7359,6 +8121,50 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '93c598e8f6794fa084c899a4b970c68e'
+                        key: {
+                            sys_ui_section: {
+                                id: 'f9d6af61976e4f91875c6bff12086f77'
+                                key: {
+                                    name: 'x_2327324_konnect_refund_request'
+                                    caption: 'Post-Event Refund Request & Payout Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'participant'
+                            position: '2'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '93f4d986d1fb4c469a1474c7e1c7f8f5'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b5283724ad28468ba2db76ad5bbd260e'
+                                key: {
+                                    name: 'x_2327324_konnect_payment'
+                                    caption: 'Payment Information & Proof'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'verified_amount'
+                            position: '9'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '9424c58554914cdbb59da663ef557d85'
                         deleted: true
@@ -7382,6 +8188,28 @@ declare global {
                         key: {
                             category: 'x_495021_konnect_participant'
                             prefix: 'PAR'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '94e51073c8d041d98f22ef2e419fea1b'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b5283724ad28468ba2db76ad5bbd260e'
+                                key: {
+                                    name: 'x_2327324_konnect_payment'
+                                    caption: 'Payment Information & Proof'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
                         }
                     },
                     {
@@ -7438,6 +8266,28 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_purchase_tx'
                             element: 'qr_expires_at'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '962ead5f89f84bfa9ffbb472131cb9ed'
+                        key: {
+                            sys_ui_section: {
+                                id: '7189f54737254014a38a5f9fd7e78cd3'
+                                key: {
+                                    name: 'x_2327324_konnect_settlement'
+                                    caption: 'Vendor Settlement Batch'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'net_payable_amount'
+                            position: '9'
                         }
                     },
                     {
@@ -7655,6 +8505,41 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_action_role'
+                        id: '9ae8745218cc4852b34da980e937a160'
+                        key: {
+                            sys_ui_action: 'a33c020675e947289d3896891ae9a693'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '9aec5c96b6b4470abb8bc23b4c174b26'
+                        key: {
+                            sys_ui_section: {
+                                id: '7189f54737254014a38a5f9fd7e78cd3'
+                                key: {
+                                    name: 'x_2327324_konnect_settlement'
+                                    caption: 'Vendor Settlement Batch'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'adjustments_amount'
+                            position: '8'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: '9b0b72dd33a44354a6cded84d9f32f38'
                         key: {
@@ -7736,6 +8621,41 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_action_role'
+                        id: '9c1a05149382418bab69a29062490f17'
+                        key: {
+                            sys_ui_action: 'cf21ce922b724d7f901aa6380d899460'
+                            sys_user_role: {
+                                id: '754a6cdbfd7e4ce9b4882601c4b20bd8'
+                                key: {
+                                    name: 'x_2327324_konnect.financer'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '9c1ca3ecf52042f384db37fe97223e85'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b5283724ad28468ba2db76ad5bbd260e'
+                                key: {
+                                    name: 'x_2327324_konnect_payment'
+                                    caption: 'Payment Information & Proof'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'proof_attachment_sys_id'
+                            position: '11'
+                        }
+                    },
+                    {
                         table: 'sys_choice_set'
                         id: '9c2c72e41e7f42cca24e409c9ab08fcd'
                         deleted: true
@@ -7764,6 +8684,28 @@ declare global {
                                     name: 'public'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '9c6264e029024802844d1a675217b055'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b5283724ad28468ba2db76ad5bbd260e'
+                                key: {
+                                    name: 'x_2327324_konnect_payment'
+                                    caption: 'Payment Information & Proof'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'requested_amount'
+                            position: '5'
                         }
                     },
                     {
@@ -7918,6 +8860,28 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_wallet_ledger'
                             element: 'available_balance_before'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '9eeec95ea0be47fbb75ae7ae4a644a29'
+                        key: {
+                            sys_ui_section: {
+                                id: '7189f54737254014a38a5f9fd7e78cd3'
+                                key: {
+                                    name: 'x_2327324_konnect_settlement'
+                                    caption: 'Vendor Settlement Batch'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
                         }
                     },
                     {
@@ -8307,6 +9271,28 @@ declare global {
                                     name: 'x_495021_konnect.participant'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'a5f05adfea684807ae66a1cd8cb12a37'
+                        key: {
+                            sys_ui_section: {
+                                id: '7189f54737254014a38a5f9fd7e78cd3'
+                                key: {
+                                    name: 'x_2327324_konnect_settlement'
+                                    caption: 'Vendor Settlement Batch'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'reviewed_by'
+                            position: '13'
                         }
                     },
                     {
@@ -8756,6 +9742,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'ad03771367fa40559b23198a65d5c9fb'
+                        key: {
+                            sys_ui_section: {
+                                id: 'f9d6af61976e4f91875c6bff12086f77'
+                                key: {
+                                    name: 'x_2327324_konnect_refund_request'
+                                    caption: 'Post-Event Refund Request & Payout Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'notes'
+                            position: '17'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'ad0b008ee19d47039276495683c5ec70'
                         deleted: true
@@ -8821,6 +9829,19 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_wallet'
                             element: 'status'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: 'afab51a91a174661ab9ebeb9c6b1f94a'
+                        key: {
+                            sys_ui_action: '656a751ea37648809185d5b710f5acb9'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -9101,6 +10122,21 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_section'
+                        id: 'b5283724ad28468ba2db76ad5bbd260e'
+                        key: {
+                            name: 'x_2327324_konnect_payment'
+                            caption: 'Payment Information & Proof'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'b5436127275a4a3e811a1d2f56953399'
                         key: {
@@ -9124,6 +10160,19 @@ declare global {
                         key: {
                             category: 'x_2327324_konnect_vendor'
                             prefix: 'VEN'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: 'b5a01151172243d49ebabe0f7540c3cf'
+                        key: {
+                            sys_ui_action: 'a33c020675e947289d3896891ae9a693'
+                            sys_user_role: {
+                                id: '754a6cdbfd7e4ce9b4882601c4b20bd8'
+                                key: {
+                                    name: 'x_2327324_konnect.financer'
+                                }
+                            }
                         }
                     },
                     {
@@ -9180,6 +10229,28 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'bank_ifsc'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'b6ecdd971d5f42c1b9e9303ee5ad3410'
+                        key: {
+                            sys_ui_section: {
+                                id: '7189f54737254014a38a5f9fd7e78cd3'
+                                key: {
+                                    name: 'x_2327324_konnect_settlement'
+                                    caption: 'Vendor Settlement Batch'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'event'
+                            position: '3'
                         }
                     },
                     {
@@ -9327,6 +10398,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'bac57a81e5fe4c03bd65cf9ab0c3e4a8'
+                        key: {
+                            sys_ui_section: {
+                                id: '7189f54737254014a38a5f9fd7e78cd3'
+                                key: {
+                                    name: 'x_2327324_konnect_settlement'
+                                    caption: 'Vendor Settlement Batch'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'batch_id'
+                            position: '2'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'bb0ad6e36bae4b2bbb8f9e90c3d140a1'
                         key: {
@@ -9363,6 +10456,28 @@ declare global {
                                     name: 'x_495021_konnect.financer'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'bcb0d3d2717941adb78969d190bd6ce6'
+                        key: {
+                            sys_ui_section: {
+                                id: 'f9d6af61976e4f91875c6bff12086f77'
+                                key: {
+                                    name: 'x_2327324_konnect_refund_request'
+                                    caption: 'Post-Event Refund Request & Payout Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'bank_account_holder'
+                            position: '10'
                         }
                     },
                     {
@@ -9548,6 +10663,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'bf66b040ed944f1984baf904c43e523a'
+                        key: {
+                            sys_ui_section: {
+                                id: 'f9d6af61976e4f91875c6bff12086f77'
+                                key: {
+                                    name: 'x_2327324_konnect_refund_request'
+                                    caption: 'Post-Event Refund Request & Payout Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'wallet'
+                            position: '3'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'bf76cee96de447319527b1a53e92dbb2'
                         key: {
@@ -9595,6 +10732,39 @@ declare global {
                         id: 'c02538aaf27a4dcdb4b92411ab01e3f5'
                         key: {
                             name: 'x_2327324_konnect_audit_log'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: 'c0c4d9929799499f8953c20c1feeeb3c'
+                        key: {
+                            sys_ui_form: {
+                                id: '2d79da8432e04059b32c3319229ae1e4'
+                                key: {
+                                    name: 'x_2327324_konnect_settlement'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: '7189f54737254014a38a5f9fd7e78cd3'
+                                key: {
+                                    name: 'x_2327324_konnect_settlement'
+                                    caption: 'Vendor Settlement Batch'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
                         }
                     },
                     {
@@ -9723,6 +10893,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'c27888f5f70c48f8af2bb2b0acc6756a'
+                        key: {
+                            sys_ui_section: {
+                                id: '7189f54737254014a38a5f9fd7e78cd3'
+                                key: {
+                                    name: 'x_2327324_konnect_settlement'
+                                    caption: 'Vendor Settlement Batch'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'number'
+                            position: '1'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'c2e006cb04f44c2db3a453c7a4caf218'
                         key: {
@@ -9792,6 +10984,28 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_refund_request'
                             element: 'payout_reference'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'c59755e2bf3c455e8532398e8f24dc50'
+                        key: {
+                            sys_ui_section: {
+                                id: '7189f54737254014a38a5f9fd7e78cd3'
+                                key: {
+                                    name: 'x_2327324_konnect_settlement'
+                                    caption: 'Vendor Settlement Batch'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '5'
                         }
                     },
                     {
@@ -9918,6 +11132,50 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_settlement'
                             element: 'number'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'c8d6d0b4436348f09e02f78e48d6614b'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b5283724ad28468ba2db76ad5bbd260e'
+                                key: {
+                                    name: 'x_2327324_konnect_payment'
+                                    caption: 'Payment Information & Proof'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'participant'
+                            position: '3'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'c90ccb6912ba44d0b7cef11d5d7e9fe3'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b5283724ad28468ba2db76ad5bbd260e'
+                                key: {
+                                    name: 'x_2327324_konnect_payment'
+                                    caption: 'Payment Information & Proof'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'number'
+                            position: '1'
                         }
                     },
                     {
@@ -10078,6 +11336,19 @@ declare global {
                             name: 'x_495021_konnect_payment'
                             element: 'verified_at'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: 'cc1dcf12a96740e89aa8971a45902210'
+                        key: {
+                            sys_ui_action: 'cf21ce922b724d7f901aa6380d899460'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -10479,6 +11750,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_action_role'
+                        id: 'd5627422b4fb4c21877f0cf7316a685e'
+                        key: {
+                            sys_ui_action: '91ebd58865e4490d93ae8e1bb932685f'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'd57efbe9697a47af8137290db80238db'
                         key: {
@@ -10719,6 +12003,39 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_form_section'
+                        id: 'd9c780bb5a594f87a0a5d28df3b01be0'
+                        key: {
+                            sys_ui_form: {
+                                id: 'fa4d2b8cc0ed40a6b71cdf847c125d24'
+                                key: {
+                                    name: 'x_2327324_konnect_refund_request'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: 'f9d6af61976e4f91875c6bff12086f77'
+                                key: {
+                                    name: 'x_2327324_konnect_refund_request'
+                                    caption: 'Post-Event Refund Request & Payout Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: 'd9d2e278a4c24edab346a9948dabaefe'
                         deleted: true
@@ -10767,6 +12084,19 @@ declare global {
                             value: 'submitted'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: 'daf28ca65ad446acbbc1067fee60000c'
+                        key: {
+                            sys_ui_action: '4696bcba1c994cbb857ef9d96576b10e'
+                            sys_user_role: {
+                                id: '754a6cdbfd7e4ce9b4882601c4b20bd8'
+                                key: {
+                                    name: 'x_2327324_konnect.financer'
+                                }
+                            }
                         }
                     },
                     {
@@ -10863,6 +12193,19 @@ declare global {
                         deleted: true
                         key: {
                             endpoint: 'x_495021_konnect_vendor_workspace.do'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: 'dc96e72ccf034c08a6e3b6dd2fb88e5e'
+                        key: {
+                            sys_ui_action: '4327a9548b3c4e3db7cf00a4a4650706'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -11049,6 +12392,72 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_refund_request'
                             element: 'event'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'e1542d52ad6246f4a447b6437f1ff296'
+                        key: {
+                            sys_ui_section: {
+                                id: '7189f54737254014a38a5f9fd7e78cd3'
+                                key: {
+                                    name: 'x_2327324_konnect_settlement'
+                                    caption: 'Vendor Settlement Batch'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'payout_date'
+                            position: '12'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'e15567ffe42142d99e267ca050ede8ea'
+                        key: {
+                            sys_ui_section: {
+                                id: '7189f54737254014a38a5f9fd7e78cd3'
+                                key: {
+                                    name: 'x_2327324_konnect_settlement'
+                                    caption: 'Vendor Settlement Batch'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'notes'
+                            position: '14'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'e157f449ae83459e87ceea2570a4eb9d'
+                        key: {
+                            sys_ui_section: {
+                                id: 'f9d6af61976e4f91875c6bff12086f77'
+                                key: {
+                                    name: 'x_2327324_konnect_refund_request'
+                                    caption: 'Post-Event Refund Request & Payout Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'number'
+                            position: '1'
                         }
                     },
                     {
@@ -12053,6 +13462,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'f8415c7fcf1e4bcc82e94f3a7a01602d'
+                        key: {
+                            sys_ui_section: {
+                                id: '7189f54737254014a38a5f9fd7e78cd3'
+                                key: {
+                                    name: 'x_2327324_konnect_settlement'
+                                    caption: 'Vendor Settlement Batch'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '10'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'f8649c957a4949c49fe8a5c99524225d'
                         key: {
@@ -12069,6 +13500,28 @@ declare global {
                             value: 'confirmed_processing'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'f8bfb2503a254c7caeb9d25e3796a03d'
+                        key: {
+                            sys_ui_section: {
+                                id: 'f9d6af61976e4f91875c6bff12086f77'
+                                key: {
+                                    name: 'x_2327324_konnect_refund_request'
+                                    caption: 'Post-Event Refund Request & Payout Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'requested_amount'
+                            position: '5'
                         }
                     },
                     {
@@ -12144,6 +13597,21 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_section'
+                        id: 'f9d6af61976e4f91875c6bff12086f77'
+                        key: {
+                            name: 'x_2327324_konnect_refund_request'
+                            caption: 'Post-Event Refund Request & Payout Details'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: 'f9e4297a92ba489385787051a2dd4fb8'
                         key: {
@@ -12163,6 +13631,42 @@ declare global {
                             }
                             element: 'start_date'
                             position: '6'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'fa275415bae441cc898ed41894661921'
+                        key: {
+                            sys_ui_section: {
+                                id: 'f9d6af61976e4f91875c6bff12086f77'
+                                key: {
+                                    name: 'x_2327324_konnect_refund_request'
+                                    caption: 'Post-Event Refund Request & Payout Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'event'
+                            position: '4'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form'
+                        id: 'fa4d2b8cc0ed40a6b71cdf847c125d24'
+                        key: {
+                            name: 'x_2327324_konnect_refund_request'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
                         }
                     },
                     {
@@ -12330,6 +13834,28 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_settlement'
                             element: 'vendor'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'ff6fcabd14224a3986474608efee9c54'
+                        key: {
+                            sys_ui_section: {
+                                id: 'f9d6af61976e4f91875c6bff12086f77'
+                                key: {
+                                    name: 'x_2327324_konnect_refund_request'
+                                    caption: 'Post-Event Refund Request & Payout Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'payout_date'
+                            position: '15'
                         }
                     },
                     {
