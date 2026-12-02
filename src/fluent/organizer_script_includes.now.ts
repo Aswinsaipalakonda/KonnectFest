@@ -1,0 +1,286 @@
+import { Acl, ScriptInclude } from '@servicenow/sdk/core'
+import { roleOrganizerAdmin, roleFinancer, roleVendor } from './roles.now'
+
+// =========================================================================
+// 1. ORGANIZER RECORD ACLS (Vendor Create, Vendor Stall Read/Create/Write)
+// =========================================================================
+
+export const aclOrganizerVendorCreate = Acl({
+    $id: Now.ID['acl_org_vendor_create'],
+    type: 'record',
+    table: 'x_2327324_konnect_vendor',
+    operation: 'create',
+    roles: [roleOrganizerAdmin],
+    description: 'Allow Organizer/Admin to onboard new vendors',
+})
+
+export const aclOrganizerParticipantCreate = Acl({
+    $id: Now.ID['acl_org_participant_create'],
+    type: 'record',
+    table: 'x_2327324_konnect_participant',
+    operation: 'create',
+    roles: [roleOrganizerAdmin],
+    description: 'Allow Organizer/Admin to create participant records',
+})
+
+export const aclOrganizerVendorStallRead = Acl({
+    $id: Now.ID['acl_org_stall_read'],
+    type: 'record',
+    table: 'x_2327324_konnect_vendor_stall',
+    operation: 'read',
+    roles: [roleOrganizerAdmin, roleFinancer, roleVendor],
+    description: 'Allow Organizer, Financer, and Vendor to view vendor stalls',
+})
+
+export const aclOrganizerVendorStallCreate = Acl({
+    $id: Now.ID['acl_org_stall_create'],
+    type: 'record',
+    table: 'x_2327324_konnect_vendor_stall',
+    operation: 'create',
+    roles: [roleOrganizerAdmin],
+    description: 'Allow Organizer/Admin to create vendor stalls',
+})
+
+export const aclOrganizerVendorStallWrite = Acl({
+    $id: Now.ID['acl_org_stall_write'],
+    type: 'record',
+    table: 'x_2327324_konnect_vendor_stall',
+    operation: 'write',
+    roles: [roleOrganizerAdmin],
+    description: 'Allow Organizer/Admin to update vendor stalls',
+})
+
+// =========================================================================
+// 2. ORGANIZER SERVER API (KonnectFestOrganizerAPI)
+// =========================================================================
+
+export const siOrganizerAPI = ScriptInclude({
+    $id: Now.ID['si_organizer_api'],
+    name: 'KonnectFestOrganizerAPI',
+    apiName: 'x_2327324_konnect.KonnectFestOrganizerAPI',
+    active: true,
+    clientCallable: true,
+    description: 'Server-authoritative API for KonnectFest Organizer Workspace (metrics, vendor authorization, wallet initialization)',
+    script: `var KonnectFestOrganizerAPI = Class.create();
+KonnectFestOrganizerAPI.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
+
+    _hasOrganizerAccess: function() {
+        return gs.hasRole('x_2327324_konnect.organizer_admin') || gs.hasRole('admin');
+    },
+
+    _jsonError: function(msg) {
+        return JSON.stringify({ success: false, message: msg });
+    },
+
+    /**
+     * Returns live KPI metrics for the Organizer Overview Dashboard.
+     * Optional param: sysparm_event_id
+     */
+    getOrganizerMetrics: function() {
+        if (!this._hasOrganizerAccess()) {
+            return this._jsonError('Unauthorized: Organizer/Admin role required.');
+        }
+
+        var eventId = (this.getParameter('sysparm_event_id') || '').trim();
+
+        var totalParticipants = 0;
+        var pendingWalletAllocation = 0;
+        var partGr = new GlideRecord('x_2327324_konnect_participant');
+        if (eventId) partGr.addQuery('event', eventId);
+        partGr.query();
+        while (partGr.next()) {
+            totalParticipants++;
+            if (partGr.getValue('status') === 'verified') {
+                pendingWalletAllocation++;
+            }
+        }
+
+        var activeVendors = 0;
+        var pendingVendors = 0;
+        var venGr = new GlideRecord('x_2327324_konnect_vendor');
+        if (eventId) venGr.addQuery('event', eventId);
+        venGr.query();
+        while (venGr.next()) {
+            var vSt = venGr.getValue('status');
+            if (vSt === 'active' || vSt === 'approved') activeVendors++;
+            else if (vSt === 'pending' || vSt === 'pending_approval') pendingVendors++;
+        }
+
+        var verifiedPaymentsTotal = 0;
+        var payGr = new GlideRecord('x_2327324_konnect_payment');
+        if (eventId) payGr.addQuery('event', eventId);
+        payGr.addQuery('status', 'verified');
+        payGr.query();
+        while (payGr.next()) {
+            verifiedPaymentsTotal += parseFloat(payGr.getValue('verified_amount') || payGr.getValue('requested_amount') || '0');
+        }
+
+        var totalWalletIssued = 0;
+        var ledGr = new GlideRecord('x_2327324_konnect_wallet_ledger');
+        if (eventId) ledGr.addQuery('event', eventId);
+        ledGr.addQuery('entry_type', 'top_up');
+        ledGr.addQuery('status', 'posted');
+        ledGr.query();
+        while (ledGr.next()) {
+            totalWalletIssued += parseFloat(ledGr.getValue('amount') || '0');
+        }
+
+        var totalPurchases = 0;
+        var txCount = 0;
+        var txGr = new GlideRecord('x_2327324_konnect_purchase_tx');
+        if (eventId) txGr.addQuery('event', eventId);
+        txGr.addQuery('status', 'completed');
+        txGr.query();
+        while (txGr.next()) {
+            txCount++;
+            totalPurchases += parseFloat(txGr.getValue('amount') || '0');
+        }
+
+        return JSON.stringify({
+            success: true,
+            metrics: {
+                totalParticipants: totalParticipants,
+                pendingWalletAllocation: pendingWalletAllocation,
+                activeVendors: activeVendors,
+                pendingVendors: pendingVendors,
+                verifiedPaymentsTotal: Math.round(verifiedPaymentsTotal * 100) / 100,
+                totalWalletIssued: Math.round(totalWalletIssued * 100) / 100,
+                totalPurchases: Math.round(totalPurchases * 100) / 100,
+                successfulTxCount: txCount
+            }
+        });
+    },
+
+    /**
+     * Initializes an event wallet for a verified participant, provisions sys_user + participant role,
+     * and activates the participant record.
+     * Param: sysparm_participant_id
+     */
+    initializeParticipantWallet: function() {
+        if (!this._hasOrganizerAccess()) {
+            return this._jsonError('Unauthorized: Organizer/Admin role required.');
+        }
+
+        var partId = (this.getParameter('sysparm_participant_id') || '').trim();
+        var partGr = new GlideRecord('x_2327324_konnect_participant');
+        if (!partGr.get(partId)) {
+            return this._jsonError('Participant record not found.');
+        }
+
+        var st = partGr.getValue('status');
+        if (st !== 'verified' && st !== 'active') {
+            return this._jsonError('Participant must be verified by Finance before wallet initialization (current: ' + st + ').');
+        }
+
+        var eventId = partGr.getValue('event');
+        var email = (partGr.getValue('email') || '').trim();
+        var userSysId = partGr.getValue('sys_user');
+
+        if (!userSysId && email) {
+            var uGr = new GlideRecord('sys_user');
+            uGr.addQuery('email', email);
+            uGr.query();
+            if (uGr.next()) {
+                userSysId = uGr.getUniqueValue();
+            } else {
+                uGr.initialize();
+                uGr.setValue('user_name', email);
+                uGr.setValue('email', email);
+                uGr.setValue('first_name', partGr.getValue('name') || 'Participant');
+                uGr.setValue('active', true);
+                userSysId = uGr.insert();
+            }
+            if (userSysId) {
+                var roleGr = new GlideRecord('sys_user_role');
+                roleGr.addQuery('name', 'x_2327324_konnect.participant');
+                roleGr.query();
+                if (roleGr.next()) {
+                    var hrGr = new GlideRecord('sys_user_has_role');
+                    hrGr.addQuery('user', userSysId);
+                    hrGr.addQuery('role', roleGr.getUniqueValue());
+                    hrGr.query();
+                    if (!hrGr.next()) {
+                        hrGr.initialize();
+                        hrGr.setValue('user', userSysId);
+                        hrGr.setValue('role', roleGr.getUniqueValue());
+                        hrGr.insert();
+                    }
+                }
+                partGr.setValue('sys_user', userSysId);
+            }
+        }
+
+        var walGr = new GlideRecord('x_2327324_konnect_wallet');
+        walGr.addQuery('participant', partId);
+        walGr.addQuery('event', eventId);
+        walGr.query();
+
+        var walletId = '';
+        if (walGr.next()) {
+            walletId = walGr.getUniqueValue();
+        } else {
+            walGr.initialize();
+            walGr.setValue('participant', partId);
+            walGr.setValue('event', eventId);
+            walGr.setValue('initial_amount', 0);
+            walGr.setValue('available_balance', 0);
+            walGr.setValue('reserved_balance', 0);
+            walGr.setValue('total_spent', 0);
+            walGr.setValue('total_refunded', 0);
+            walGr.setValue('status', 'active');
+            walletId = walGr.insert();
+        }
+
+        partGr.setValue('status', 'active');
+        partGr.update();
+
+        return JSON.stringify({
+            success: true,
+            walletSysId: walletId,
+            userSysId: userSysId,
+            message: 'Wallet initialized and participant activated.'
+        });
+    },
+
+    /**
+     * Authorizes (active) or suspends (suspended) a vendor and its stalls.
+     * Params: sysparm_vendor_id, sysparm_decision ('approve'|'suspend')
+     */
+    authorizeVendor: function() {
+        if (!this._hasOrganizerAccess()) {
+            return this._jsonError('Unauthorized: Organizer/Admin role required.');
+        }
+
+        var vendorId = (this.getParameter('sysparm_vendor_id') || '').trim();
+        var decision = (this.getParameter('sysparm_decision') || '').trim().toLowerCase();
+        if (!vendorId || (decision !== 'approve' && decision !== 'suspend')) {
+            return this._jsonError('Invalid parameters: vendor_id and decision (approve/suspend) are required.');
+        }
+
+        var venGr = new GlideRecord('x_2327324_konnect_vendor');
+        if (!venGr.get(vendorId)) {
+            return this._jsonError('Vendor record not found.');
+        }
+
+        var nextStatus = decision === 'approve' ? 'active' : 'suspended';
+        venGr.setValue('status', nextStatus);
+        venGr.update();
+
+        var stallGr = new GlideRecord('x_2327324_konnect_vendor_stall');
+        stallGr.addQuery('vendor', vendorId);
+        stallGr.query();
+        while (stallGr.next()) {
+            stallGr.setValue('active', decision === 'approve');
+            stallGr.update();
+        }
+
+        return JSON.stringify({
+            success: true,
+            newStatus: nextStatus,
+            message: 'Vendor ' + venGr.getValue('name') + ' updated to ' + nextStatus + '.'
+        });
+    },
+
+    type: 'KonnectFestOrganizerAPI'
+});`,
+})

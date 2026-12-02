@@ -1,4 +1,4 @@
-import { Workspace, UxListMenuConfig, Applicability } from '@servicenow/sdk/core'
+import { Workspace, UxListMenuConfig, Applicability, Acl } from '@servicenow/sdk/core'
 import { roleFinancer, roleOrganizerAdmin } from './roles.now'
 
 /**
@@ -211,4 +211,16 @@ export const financerWorkspace = Workspace({
         'x_2327324_konnect_audit_log',
         'x_2327324_konnect_registration',
     ],
+})
+
+/**
+ * UX Route ACL: Allows Financer and Organizer/Admin roles to open /x/2327324/konnectfest-financer/*
+ */
+export const aclFinancerWorkspaceRoute = Acl({
+    $id: Now.ID['acl_ux_route_financer_ws'],
+    type: 'ux_route',
+    name: 'x.2327324.konnectfest-financer.*',
+    operation: 'read',
+    roles: [roleFinancer, roleOrganizerAdmin],
+    description: 'Allow Financer and Organizer roles to access KonnectFest Financer Workspace routes',
 })
