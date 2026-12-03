@@ -14,15 +14,6 @@ export const aclOrganizerVendorCreate = Acl({
     description: 'Allow Organizer/Admin to onboard new vendors',
 })
 
-export const aclOrganizerParticipantCreate = Acl({
-    $id: Now.ID['acl_org_participant_create'],
-    type: 'record',
-    table: 'x_2327324_konnect_participant',
-    operation: 'create',
-    roles: [roleOrganizerAdmin],
-    description: 'Allow Organizer/Admin to create participant records',
-})
-
 export const aclOrganizerVendorStallRead = Acl({
     $id: Now.ID['acl_org_stall_read'],
     type: 'record',

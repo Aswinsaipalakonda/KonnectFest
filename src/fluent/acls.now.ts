@@ -49,8 +49,8 @@ export const aclParticipantWrite = Acl({
     type: 'record',
     table: 'x_2327324_konnect_participant',
     operation: 'write',
-    roles: [roleOrganizerAdmin, roleFinancer],
-    description: 'Allow Organizer and Finance to update participant status',
+    roles: ['admin'],
+    description: 'Participant records are read-only for Organizer and Financer; only system/server logic updates status',
 })
 
 // 3. REGISTRATION ACLS

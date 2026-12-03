@@ -32,6 +32,7 @@ declare global {
                     acl_org_participant_create: {
                         table: 'sys_security_acl'
                         id: 'c82e47297a3f4a61bf459f389590a4e5'
+                        deleted: true
                     }
                     acl_org_stall_create: {
                         table: 'sys_security_acl'
@@ -2191,6 +2192,7 @@ declare global {
                     {
                         table: 'sys_security_acl_role'
                         id: '055f8c6b607a45ab8157d3a0390051ba'
+                        deleted: true
                         key: {
                             sys_security_acl: '2cdd3979b8e049c9b30176130de5f0b4'
                             sys_user_role: {
@@ -2292,6 +2294,19 @@ declare global {
                             value: 'rejected'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '06891c1a48374fc39f6ebad35f0d0ddf'
+                        key: {
+                            sys_security_acl: '2cdd3979b8e049c9b30176130de5f0b4'
+                            sys_user_role: {
+                                id: '3974dee086094b9681c56401fd43fa50'
+                                key: {
+                                    name: 'admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -4970,6 +4985,7 @@ declare global {
                     {
                         table: 'sys_security_acl_role'
                         id: '37881c8cf41941be96208cacb50c3414'
+                        deleted: true
                         key: {
                             sys_security_acl: 'c82e47297a3f4a61bf459f389590a4e5'
                             sys_user_role: {
@@ -11209,6 +11225,7 @@ declare global {
                     {
                         table: 'sys_security_acl_role'
                         id: '96f29935c33a49fa93cea880e2d7cd09'
+                        deleted: true
                         key: {
                             sys_security_acl: '2cdd3979b8e049c9b30176130de5f0b4'
                             sys_user_role: {
