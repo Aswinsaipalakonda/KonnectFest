@@ -174,7 +174,7 @@ export const x_2327324_konnect_vendor = Table({
             referenceTable: 'x_2327324_konnect_event',
             mandatory: true,
             useReferenceQualifier: 'simple',
-            referenceQual: 'state=active',
+            referenceQualCondition: 'state=active^EQ',
         }),
         assigned_user: ReferenceColumn({
             label: 'Assigned Staff User',
@@ -218,7 +218,7 @@ export const x_2327324_konnect_vendor_stall = Table({
             referenceTable: 'x_2327324_konnect_event',
             mandatory: true,
             useReferenceQualifier: 'simple',
-            referenceQual: 'state=active',
+            referenceQualCondition: 'state=active^EQ',
         }),
         location_notes: StringColumn({ label: 'Location Notes', maxLength: 255 }),
     },
