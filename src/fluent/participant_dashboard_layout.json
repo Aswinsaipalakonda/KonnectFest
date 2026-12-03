@@ -1,0 +1,82 @@
+[
+  {
+    "sys_id": "p1000000000000000000000000000001",
+    "x": 0,
+    "y": 0,
+    "w": 12,
+    "h": 12,
+    "component_id": "d24d53f60350de7a652caf3188a46ed2",
+    "component_props": "{\"applyDateRange\":false,\"bareBorder\":false,\"colorConfig\":{\"type\":\"default\"},\"configVersion\":\"23.0.0-ci-SNAPSHOT\",\"dataSources\":[{\"allowRealTime\":true,\"dataCategories\":[\"trend\",\"group\",\"simple\"],\"filterQuery\":\"\",\"id\":\"ds_Available_Balance__INR_\",\"isDatabaseView\":false,\"preferredVisualizations\":[\"d24d53f60350de7a652caf3188a46ed2\"],\"sourceType\":\"table\",\"tableOrViewName\":\"x_2327324_konnect_wallet\"}],\"enableDrilldown\":true,\"followFilters\":true,\"headerTitle\":\"Available Balance (INR)\",\"metrics\":[{\"aggregateFunction\":\"SUM\",\"aggregateField\":\"available_balance\",\"axisId\":\"primary\",\"dataSource\":\"ds_Available_Balance__INR_\",\"id\":\"m_Available_Balance__INR_\",\"numberFormat\":{\"customFormat\":false}}],\"showBorder\":true,\"showHeader\":true,\"showHeaderSeparator\":true,\"showZero\":true}",
+    "can_edit": true
+  },
+  {
+    "sys_id": "p1000000000000000000000000000002",
+    "x": 12,
+    "y": 0,
+    "w": 12,
+    "h": 12,
+    "component_id": "d24d53f60350de7a652caf3188a46ed2",
+    "component_props": "{\"applyDateRange\":false,\"bareBorder\":false,\"colorConfig\":{\"type\":\"default\"},\"configVersion\":\"23.0.0-ci-SNAPSHOT\",\"dataSources\":[{\"allowRealTime\":true,\"dataCategories\":[\"trend\",\"group\",\"simple\"],\"filterQuery\":\"\",\"id\":\"ds_Total_Spent__INR_\",\"isDatabaseView\":false,\"preferredVisualizations\":[\"d24d53f60350de7a652caf3188a46ed2\"],\"sourceType\":\"table\",\"tableOrViewName\":\"x_2327324_konnect_wallet\"}],\"enableDrilldown\":true,\"followFilters\":true,\"headerTitle\":\"Total Spent (INR)\",\"metrics\":[{\"aggregateFunction\":\"SUM\",\"aggregateField\":\"total_spent\",\"axisId\":\"primary\",\"dataSource\":\"ds_Total_Spent__INR_\",\"id\":\"m_Total_Spent__INR_\",\"numberFormat\":{\"customFormat\":false}}],\"showBorder\":true,\"showHeader\":true,\"showHeaderSeparator\":true,\"showZero\":true}",
+    "can_edit": true
+  },
+  {
+    "sys_id": "p1000000000000000000000000000003",
+    "x": 24,
+    "y": 0,
+    "w": 12,
+    "h": 12,
+    "component_id": "d24d53f60350de7a652caf3188a46ed2",
+    "component_props": "{\"applyDateRange\":false,\"bareBorder\":false,\"colorConfig\":{\"type\":\"default\"},\"configVersion\":\"23.0.0-ci-SNAPSHOT\",\"dataSources\":[{\"allowRealTime\":true,\"dataCategories\":[\"trend\",\"group\",\"simple\"],\"filterQuery\":\"\",\"id\":\"ds_Reserved_Balance__INR_\",\"isDatabaseView\":false,\"preferredVisualizations\":[\"d24d53f60350de7a652caf3188a46ed2\"],\"sourceType\":\"table\",\"tableOrViewName\":\"x_2327324_konnect_wallet\"}],\"enableDrilldown\":true,\"followFilters\":true,\"headerTitle\":\"Reserved Balance (INR)\",\"metrics\":[{\"aggregateFunction\":\"SUM\",\"aggregateField\":\"reserved_balance\",\"axisId\":\"primary\",\"dataSource\":\"ds_Reserved_Balance__INR_\",\"id\":\"m_Reserved_Balance__INR_\",\"numberFormat\":{\"customFormat\":false}}],\"showBorder\":true,\"showHeader\":true,\"showHeaderSeparator\":true,\"showZero\":true}",
+    "can_edit": true
+  },
+  {
+    "sys_id": "p1000000000000000000000000000004",
+    "x": 36,
+    "y": 0,
+    "w": 12,
+    "h": 12,
+    "component_id": "d24d53f60350de7a652caf3188a46ed2",
+    "component_props": "{\"applyDateRange\":false,\"bareBorder\":false,\"colorConfig\":{\"type\":\"default\"},\"configVersion\":\"23.0.0-ci-SNAPSHOT\",\"dataSources\":[{\"allowRealTime\":true,\"dataCategories\":[\"trend\",\"group\",\"simple\"],\"filterQuery\":\"status=success^EQ\",\"id\":\"ds_Successful_Purchases\",\"isDatabaseView\":false,\"preferredVisualizations\":[\"d24d53f60350de7a652caf3188a46ed2\"],\"sourceType\":\"table\",\"tableOrViewName\":\"x_2327324_konnect_purchase_tx\"}],\"enableDrilldown\":true,\"followFilters\":true,\"headerTitle\":\"Successful Purchases\",\"metrics\":[{\"aggregateFunction\":\"COUNT\",\"axisId\":\"primary\",\"dataSource\":\"ds_Successful_Purchases\",\"id\":\"m_Successful_Purchases\",\"numberFormat\":{\"customFormat\":false}}],\"showBorder\":true,\"showHeader\":true,\"showHeaderSeparator\":true,\"showZero\":true}",
+    "can_edit": true
+  },
+  {
+    "sys_id": "p1000000000000000000000000000005",
+    "x": 0,
+    "y": 12,
+    "w": 24,
+    "h": 24,
+    "component_id": "a2b0596cec6b9d49dd1ff9bf76b5084b",
+    "component_props": "{\"applyDateRange\":false,\"bareBorder\":false,\"colorConfig\":{\"type\":\"default\"},\"configVersion\":\"23.0.0-ci-SNAPSHOT\",\"dataLabelsType\":\"value\",\"dataSources\":[{\"allowRealTime\":true,\"dataCategories\":[\"group\",\"simple\",\"trend\"],\"filterQuery\":\"\",\"id\":\"ds_Wallet_Activity_by_Entry_Type\",\"isDatabaseView\":false,\"preferredVisualizations\":[\"a2b0596cec6b9d49dd1ff9bf76b5084b\"],\"sourceType\":\"table\",\"tableOrViewName\":\"x_2327324_konnect_wallet_ledger\"}],\"enableDrilldown\":true,\"followFilters\":true,\"groupBy\":[{\"groupBy\":[{\"dataSource\":\"ds_Wallet_Activity_by_Entry_Type\",\"groupByField\":\"entry_type\",\"isChoice\":true,\"isPaBucket\":false,\"isRange\":false}],\"maxNumberOfGroups\":12,\"numberOfGroupsBasedOn\":\"NO_OF_GROUP_BASED_ON_PER_METRIC\",\"showOthers\":true}],\"headerTitle\":\"Wallet Activity by Entry Type\",\"metrics\":[{\"aggregateFunction\":\"COUNT\",\"axisId\":\"primary\",\"dataSource\":\"ds_Wallet_Activity_by_Entry_Type\",\"id\":\"m_Wallet_Activity_by_Entry_Type\",\"numberFormat\":{\"customFormat\":false}}],\"showBorder\":true,\"showDataLabels\":true,\"showHeader\":true,\"showHeaderSeparator\":true,\"showRegister\":true,\"showRegisterValue\":true,\"sortBy\":\"value\",\"sortByOrder\":\"desc\"}",
+    "can_edit": true
+  },
+  {
+    "sys_id": "p1000000000000000000000000000006",
+    "x": 24,
+    "y": 12,
+    "w": 24,
+    "h": 24,
+    "component_id": "2b1c080881e05dc63b917044290b233f",
+    "component_props": "{\"table\":\"x_2327324_konnect_wallet\",\"listTitle\":\"My Event Wallet\",\"columns\":\"number,event,available_balance,reserved_balance,total_spent,status\",\"fixedQuery\":\"\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
+    "can_edit": true
+  },
+  {
+    "sys_id": "p1000000000000000000000000000007",
+    "x": 0,
+    "y": 36,
+    "w": 24,
+    "h": 24,
+    "component_id": "2b1c080881e05dc63b917044290b233f",
+    "component_props": "{\"table\":\"x_2327324_konnect_purchase_tx\",\"listTitle\":\"Recent Purchase Transactions\",\"columns\":\"transaction_id,vendor,item_description,amount,status,confirmed_at\",\"fixedQuery\":\"\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
+    "can_edit": true
+  },
+  {
+    "sys_id": "p1000000000000000000000000000008",
+    "x": 24,
+    "y": 36,
+    "w": 24,
+    "h": 24,
+    "component_id": "2b1c080881e05dc63b917044290b233f",
+    "component_props": "{\"table\":\"x_2327324_konnect_digital_coupon\",\"listTitle\":\"My Digital Coupons / Receipts\",\"columns\":\"coupon_code,vendor,item_name,value,status,issued_at\",\"fixedQuery\":\"\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
+    "can_edit": true
+  }
+]
