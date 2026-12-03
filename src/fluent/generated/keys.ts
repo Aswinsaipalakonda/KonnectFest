@@ -927,6 +927,10 @@ declare global {
                         table: 'sysevent_email_action'
                         id: 'e9239f1a9ed7468a9f752a7c20c4fc8a'
                     }
+                    notif_reg_submitted: {
+                        table: 'sysevent_email_action'
+                        id: 'a26ea6de36ee46ddbec9f850335db1c4'
+                    }
                     notif_settlement_paid: {
                         table: 'sysevent_email_action'
                         id: '8e57d793a9cd43fdb1de99a30c347c24'
@@ -1314,6 +1318,30 @@ declare global {
                     si_wallet_helper: {
                         table: 'sys_script_include'
                         id: '859213d74d034a4bb4e0d17b6eae808c'
+                    }
+                    sp_col_register: {
+                        table: 'sp_column'
+                        id: '9ee918ea411540b7b28c4928e0a75b80'
+                    }
+                    sp_cont_register: {
+                        table: 'sp_container'
+                        id: '4a6b84c9b284496f85f52a09b20b6cb8'
+                    }
+                    sp_inst_register: {
+                        table: 'sp_instance'
+                        id: '4d1a2e1038a5411bb43952e3e60b7e10'
+                    }
+                    sp_portal_konnectfest: {
+                        table: 'sp_portal'
+                        id: '9026df353ac1416ab7ffb994cf6f50be'
+                    }
+                    sp_row_register: {
+                        table: 'sp_row'
+                        id: '654a7ddce4e84530986f6abafdc7969b'
+                    }
+                    sp_w_event_register: {
+                        table: 'sp_widget'
+                        id: '1bde0f1669c8481bbdf73853b01f0639'
                     }
                     src_server_businessRules_ts: {
                         table: 'sys_module'
@@ -6118,6 +6146,13 @@ declare global {
                             name: 'x_2327324_konnect_vendor_stall'
                             element: 'location_notes'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sp_page'
+                        id: '474f53f3fca3464cb50f64be69210071'
+                        key: {
+                            id: 'x_2327324_konnect-register'
                         }
                     },
                     {
