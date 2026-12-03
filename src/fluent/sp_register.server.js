@@ -1,7 +1,7 @@
 (function() {
   data.events = [];
   var evGr = new GlideRecord('x_2327324_konnect_event');
-  evGr.addQuery('state', 'registration_open');
+  evGr.addQuery('state', 'IN', 'registration_open,active');
   evGr.orderBy('start_date');
   evGr.query();
   while (evGr.next()) {
@@ -34,7 +34,7 @@
     }
 
     var ev = new GlideRecord('x_2327324_konnect_event');
-    if (!ev.get(eventId) || ev.getValue('state') !== 'registration_open') {
+    if (!ev.get(eventId) || (ev.getValue('state') !== 'registration_open' && ev.getValue('state') !== 'active')) {
       data.result = { success: false, message: 'Selected event is not open for registration.' };
       return;
     }
