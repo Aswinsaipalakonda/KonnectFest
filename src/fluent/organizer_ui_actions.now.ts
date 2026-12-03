@@ -43,13 +43,13 @@ export const formVendorStallOrganizer = Form({
                 {
                     layout: 'two-column',
                     leftElements: [
-                        { type: 'table_field', field: 'number' },
-                        { type: 'table_field', field: 'name' },
+                        { type: 'table_field', field: 'stall_code' },
+                        { type: 'table_field', field: 'stall_name' },
                         { type: 'table_field', field: 'vendor' },
                     ],
                     rightElements: [
                         { type: 'table_field', field: 'event' },
-                        { type: 'table_field', field: 'active' },
+                        { type: 'table_field', field: 'location_notes' },
                     ],
                 },
             ],

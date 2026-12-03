@@ -100,3 +100,47 @@ export function logFinancerAudit(current: GlideRecord, previous: GlideRecord) {
     auditGr.setValue('timestamp', new GlideDateTime().getValue())
     auditGr.insert()
 }
+
+/**
+ * Blocks Organizer/Financer from manually editing participant personal details,
+ * participant-entered payment/registration amounts, or wallet balances on forms.
+ */
+export function guardImmutableParticipantAndAmounts(current: GlideRecord, previous: GlideRecord) {
+    if (!previous || !previous.getUniqueValue()) return
+    if (gs.hasRole('admin') && !gs.isInteractive()) return
+
+    const tableName = current.getTableName()
+    if (tableName === 'x_2327324_konnect_participant' && gs.isInteractive()) {
+        const protectedFields = ['name', 'email', 'phone', 'college_organization', 'participant_id_code', 'event']
+        for (let i = 0; i < protectedFields.length; i++) {
+            const f = protectedFields[i]
+            if (current.getValue(f) !== previous.getValue(f)) {
+                gs.addErrorMessage(`Participant personal details (${f}) cannot be edited by Organizer or Financer.`)
+                current.setAbortAction(true)
+                return
+            }
+        }
+    } else if (tableName === 'x_2327324_konnect_payment' && gs.isInteractive()) {
+        if (current.getValue('requested_amount') !== previous.getValue('requested_amount')) {
+            gs.addErrorMessage('Participant-entered Requested Amount cannot be modified.')
+            current.setAbortAction(true)
+            return
+        }
+    } else if (tableName === 'x_2327324_konnect_registration' && gs.isInteractive()) {
+        if (current.getValue('requested_initial_amount') !== previous.getValue('requested_initial_amount')) {
+            gs.addErrorMessage('Participant-entered Requested Initial Amount cannot be modified.')
+            current.setAbortAction(true)
+            return
+        }
+    } else if (tableName === 'x_2327324_konnect_wallet' && gs.isInteractive()) {
+        const balFields = ['initial_amount', 'available_balance', 'reserved_balance', 'total_spent', 'total_refunded']
+        for (let i = 0; i < balFields.length; i++) {
+            const f = balFields[i]
+            if (current.getValue(f) !== previous.getValue(f)) {
+                gs.addErrorMessage('Wallet balances cannot be manually edited. Use the Credit Wallet / Top-Up workflow.')
+                current.setAbortAction(true)
+                return
+            }
+        }
+    }
+}

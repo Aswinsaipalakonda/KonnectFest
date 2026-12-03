@@ -413,6 +413,22 @@ declare global {
                         table: 'sys_script'
                         id: '8982a455385243428fb68041468cbd10'
                     }
+                    br_guard_participant_immutable: {
+                        table: 'sys_script'
+                        id: '44608e3a0de0404fa54f68db89169cf5'
+                    }
+                    br_guard_payment_amount_immutable: {
+                        table: 'sys_script'
+                        id: 'b9cba8e08e5646f2a3578d1fbde70e51'
+                    }
+                    br_guard_reg_amount_immutable: {
+                        table: 'sys_script'
+                        id: '6a6a98a68886447f81f406f889afbc32'
+                    }
+                    br_guard_wallet_manual_edits: {
+                        table: 'sys_script'
+                        id: 'a2f09756853c4f8b921d8493d6fdf1ca'
+                    }
                     br_part_isolate_coupon: {
                         table: 'sys_script'
                         id: 'fb74b90d0ce1464d8adbd16af6db0a91'
@@ -3624,6 +3640,28 @@ declare global {
                             value: 'paid'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '20bcf27196744bf192b11bf3894730cb'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd4fdd6578c5f44b8a698b3af13237794'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_stall'
+                                    caption: 'Vendor Stall Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'stall_code'
+                            position: '1'
                         }
                     },
                     {
@@ -7381,6 +7419,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '6147ad2c5f72411caa69ab2675f827e8'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: 'd4fdd6578c5f44b8a698b3af13237794'
@@ -9255,6 +9294,28 @@ declare global {
                                     name: 'x_495021_konnect.participant'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '7d831b9c66374c3f8b49e270789f4996'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd4fdd6578c5f44b8a698b3af13237794'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_stall'
+                                    caption: 'Vendor Stall Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'stall_name'
+                            position: '2'
                         }
                     },
                     {
@@ -13196,6 +13257,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: 'b900de8fdcaa406fbf4fb9ee80ed5576'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: 'd4fdd6578c5f44b8a698b3af13237794'
@@ -14044,6 +14106,28 @@ declare global {
                                 }
                             }
                             element: 'participant'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'c71c7c6465094b08b6ff70e867f6b521'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd4fdd6578c5f44b8a698b3af13237794'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_stall'
+                                    caption: 'Vendor Stall Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'location_notes'
+                            position: '6'
                         }
                     },
                     {
@@ -16273,6 +16357,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: 'eb04a651804f4a5eb6d7689d45a0d23c'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: 'd4fdd6578c5f44b8a698b3af13237794'
