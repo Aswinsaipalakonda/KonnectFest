@@ -78,7 +78,7 @@ export const x_2327324_konnect_participant = Table({
         }),
         status: StringColumn({
             label: 'Status',
-            maxLength: 30, readOnly: true,
+            maxLength: 30,
             dropdown: 'dropdown_without_none',
             choices: {
                 pending_verification: 'Pending Verification',
