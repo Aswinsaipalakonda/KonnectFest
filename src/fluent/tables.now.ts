@@ -62,23 +62,23 @@ export const x_2327324_konnect_participant = Table({
     },
     schema: {
         number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true, default: 'javascript:global.getNextObjNumberPadded();' }),
-        name: StringColumn({ label: 'Full Name', maxLength: 100, mandatory: true }),
-        email: StringColumn({ label: 'Email', maxLength: 100, mandatory: true }),
-        phone: StringColumn({ label: 'Phone Number', maxLength: 20 }),
-        college_organization: StringColumn({ label: 'College / Organization', maxLength: 150 }),
-        participant_id_code: StringColumn({ label: 'Participant ID / Student Code', maxLength: 50 }),
+        name: StringColumn({ label: 'Full Name', maxLength: 100, mandatory: true, readOnly: true }),
+        email: StringColumn({ label: 'Email', maxLength: 100, mandatory: true, readOnly: true }),
+        phone: StringColumn({ label: 'Phone Number', maxLength: 20, readOnly: true }),
+        college_organization: StringColumn({ label: 'College / Organization', maxLength: 150, readOnly: true }),
+        participant_id_code: StringColumn({ label: 'Participant ID / Student Code', maxLength: 50, readOnly: true }),
         event: ReferenceColumn({
             label: 'Event',
             referenceTable: 'x_2327324_konnect_event',
-            mandatory: true,
+            mandatory: true, readOnly: true,
         }),
         sys_user: ReferenceColumn({
             label: 'Linked ServiceNow User',
-            referenceTable: 'sys_user',
+            referenceTable: 'sys_user', readOnly: true,
         }),
         status: StringColumn({
             label: 'Status',
-            maxLength: 30,
+            maxLength: 30, readOnly: true,
             dropdown: 'dropdown_without_none',
             choices: {
                 pending_verification: 'Pending Verification',
@@ -89,10 +89,10 @@ export const x_2327324_konnect_participant = Table({
             },
             default: 'pending_verification',
         }),
-        verification_date: DateTimeColumn({ label: 'Verification Date' }),
-        access_password: StringColumn({ label: 'Portal Access Password', maxLength: 100 }),
-        reset_otp: StringColumn({ label: 'Reset OTP / PIN', maxLength: 10 }),
-        reset_otp_expiry: DateTimeColumn({ label: 'Reset OTP Expiry' }),
+        verification_date: DateTimeColumn({ label: 'Verification Date', readOnly: true }),
+        access_password: StringColumn({ label: 'Portal Access Password', maxLength: 100, readOnly: true }),
+        reset_otp: StringColumn({ label: 'Reset OTP / PIN', maxLength: 10, readOnly: true }),
+        reset_otp_expiry: DateTimeColumn({ label: 'Reset OTP Expiry', readOnly: true }),
     },
 })
 
