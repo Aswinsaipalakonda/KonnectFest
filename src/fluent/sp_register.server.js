@@ -121,6 +121,11 @@
       return;
     }
 
+    if (!input.fileBase64 || !input.fileName) {
+      data.result = { success: false, message: 'Payment screenshot upload is mandatory.' };
+      return;
+    }
+
     var dupUtr = new GlideRecord('x_2327324_konnect_payment');
     dupUtr.addQuery('utr_reference', utr);
     dupUtr.addQuery('status', 'verified');
@@ -136,12 +141,9 @@
       return;
     }
 
-    if (input.fileBase64 && input.fileName) {
-      var att = new GlideSysAttachment();
-      var decoded = GlideStringUtil.base64DecodeAsBytes(input.fileBase64);
-      var attId = att.write(payUpd, input.fileName, input.fileType || 'image/png', decoded);
-      if (attId) payUpd.setValue('proof_attachment_sys_id', attId);
-    }
+    var att = new GlideSysAttachment();
+    var attId = att.writeBase64(payUpd, input.fileName, input.fileType || 'image/png', input.fileBase64);
+    if (attId) payUpd.setValue('proof_attachment_sys_id', attId);
 
     payUpd.setValue('utr_reference', utr);
     payUpd.setValue('status', 'payment_proof_received');

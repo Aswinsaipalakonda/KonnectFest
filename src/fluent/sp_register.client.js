@@ -55,9 +55,13 @@ api.controller = function($scope) {
 
   c.submitProof = function() {
     c.errorMsg = '';
-    c.busy = true;
     var fileEl = document.getElementById('kfProofFile');
     var file = fileEl && fileEl.files && fileEl.files[0];
+    if (!file) {
+      c.errorMsg = 'Payment screenshot is mandatory. Please select an image file.';
+      return;
+    }
+    c.busy = true;
 
     var sendProof = function(b64, fileName, fileType) {
       c.server.get({
