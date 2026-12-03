@@ -21,13 +21,14 @@ export const x_2327324_konnect_event = Table({
         numberOfDigits: 7,
     },
     schema: {
-        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true }),
+        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true, default: 'javascript:global.getNextObjNumberPadded();' }),
         name: StringColumn({ label: 'Event Name', maxLength: 100, mandatory: true }),
         start_date: DateTimeColumn({ label: 'Start Date' }),
         end_date: DateTimeColumn({ label: 'End Date' }),
         state: StringColumn({
             label: 'State',
             maxLength: 30,
+            dropdown: 'dropdown_without_none',
             choices: {
                 draft: 'Draft',
                 registration_open: 'Registration Open',
@@ -60,7 +61,7 @@ export const x_2327324_konnect_participant = Table({
         numberOfDigits: 7,
     },
     schema: {
-        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true }),
+        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true, default: 'javascript:global.getNextObjNumberPadded();' }),
         name: StringColumn({ label: 'Full Name', maxLength: 100, mandatory: true }),
         email: StringColumn({ label: 'Email', maxLength: 100, mandatory: true }),
         phone: StringColumn({ label: 'Phone Number', maxLength: 20 }),
@@ -78,6 +79,7 @@ export const x_2327324_konnect_participant = Table({
         status: StringColumn({
             label: 'Status',
             maxLength: 30,
+            dropdown: 'dropdown_without_none',
             choices: {
                 pending_verification: 'Pending Verification',
                 verified: 'Verified',
@@ -108,7 +110,7 @@ export const x_2327324_konnect_registration = Table({
         numberOfDigits: 7,
     },
     schema: {
-        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true }),
+        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true, default: 'javascript:global.getNextObjNumberPadded();' }),
         participant: ReferenceColumn({
             label: 'Participant',
             referenceTable: 'x_2327324_konnect_participant',
@@ -123,6 +125,7 @@ export const x_2327324_konnect_registration = Table({
         status: StringColumn({
             label: 'Status',
             maxLength: 30,
+            dropdown: 'dropdown_without_none',
             choices: {
                 submitted: 'Submitted',
                 pending_verification: 'Pending Verification',
@@ -150,12 +153,13 @@ export const x_2327324_konnect_vendor = Table({
         numberOfDigits: 7,
     },
     schema: {
-        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true }),
+        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true, default: 'javascript:global.getNextObjNumberPadded();' }),
         name: StringColumn({ label: 'Vendor / Brand Name', maxLength: 100, mandatory: true }),
         stall_number: StringColumn({ label: 'Assigned Stall Number', maxLength: 50 }),
         category: StringColumn({
             label: 'Category',
             maxLength: 40,
+            dropdown: 'dropdown_without_none',
             choices: {
                 food_beverage: 'Food & Beverage',
                 merchandise: 'Merchandise & Apparel',
@@ -177,6 +181,7 @@ export const x_2327324_konnect_vendor = Table({
         status: StringColumn({
             label: 'Status',
             maxLength: 30,
+            dropdown: 'dropdown_without_none',
             choices: {
                 active: 'Active',
                 suspended: 'Suspended',
@@ -229,10 +234,11 @@ export const x_2327324_konnect_payment = Table({
         numberOfDigits: 7,
     },
     schema: {
-        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true }),
+        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true, default: 'javascript:global.getNextObjNumberPadded();' }),
         type: StringColumn({
             label: 'Payment Type',
             maxLength: 30,
+            dropdown: 'dropdown_without_none',
             choices: {
                 initial_registration: 'Initial Registration',
                 event_topup: 'Event Top-Up',
@@ -255,6 +261,7 @@ export const x_2327324_konnect_payment = Table({
         status: StringColumn({
             label: 'Status',
             maxLength: 30,
+            dropdown: 'dropdown_without_none',
             choices: {
                 draft: 'Draft',
                 submitted: 'Submitted',
@@ -276,6 +283,7 @@ export const x_2327324_konnect_payment = Table({
         wallet_credit_status: StringColumn({
             label: 'Wallet Credit Status',
             maxLength: 30,
+            dropdown: 'dropdown_without_none',
             choices: {
                 pending: 'Pending',
                 credited: 'Credited',
@@ -302,7 +310,7 @@ export const x_2327324_konnect_wallet = Table({
         numberOfDigits: 7,
     },
     schema: {
-        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true }),
+        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true, default: 'javascript:global.getNextObjNumberPadded();' }),
         participant: ReferenceColumn({
             label: 'Participant',
             referenceTable: 'x_2327324_konnect_participant',
@@ -322,6 +330,7 @@ export const x_2327324_konnect_wallet = Table({
         status: StringColumn({
             label: 'Wallet Status',
             maxLength: 30,
+            dropdown: 'dropdown_without_none',
             choices: {
                 active: 'Active',
                 frozen: 'Frozen',
@@ -346,7 +355,7 @@ export const x_2327324_konnect_wallet_ledger = Table({
         numberOfDigits: 7,
     },
     schema: {
-        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true }),
+        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true, default: 'javascript:global.getNextObjNumberPadded();' }),
         wallet: ReferenceColumn({
             label: 'Wallet',
             referenceTable: 'x_2327324_konnect_wallet',
@@ -365,6 +374,7 @@ export const x_2327324_konnect_wallet_ledger = Table({
         entry_type: StringColumn({
             label: 'Entry Type',
             maxLength: 30,
+            dropdown: 'dropdown_without_none',
             choices: {
                 initial_credit: 'Initial Credit',
                 top_up: 'Top-Up',
@@ -390,6 +400,7 @@ export const x_2327324_konnect_wallet_ledger = Table({
         status: StringColumn({
             label: 'Status',
             maxLength: 30,
+            dropdown: 'dropdown_without_none',
             choices: {
                 posted: 'Posted',
                 reversed: 'Reversed',
@@ -414,7 +425,7 @@ export const x_2327324_konnect_purchase_tx = Table({
         numberOfDigits: 7,
     },
     schema: {
-        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true }),
+        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true, default: 'javascript:global.getNextObjNumberPadded();' }),
         transaction_id: StringColumn({ label: 'Transaction ID', maxLength: 60, mandatory: true }),
         event: ReferenceColumn({
             label: 'Event',
@@ -438,6 +449,7 @@ export const x_2327324_konnect_purchase_tx = Table({
         status: StringColumn({
             label: 'Status',
             maxLength: 30,
+            dropdown: 'dropdown_without_none',
             choices: {
                 pending: 'Pending Participant Scan',
                 confirmed_processing: 'Confirmed / Processing',
@@ -468,7 +480,7 @@ export const x_2327324_konnect_vendor_ledger = Table({
         numberOfDigits: 7,
     },
     schema: {
-        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true }),
+        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true, default: 'javascript:global.getNextObjNumberPadded();' }),
         vendor: ReferenceColumn({
             label: 'Vendor',
             referenceTable: 'x_2327324_konnect_vendor',
@@ -488,6 +500,7 @@ export const x_2327324_konnect_vendor_ledger = Table({
         status: StringColumn({
             label: 'Settlement Status',
             maxLength: 30,
+            dropdown: 'dropdown_without_none',
             choices: {
                 unsettled: 'Unsettled',
                 in_settlement_batch: 'In Settlement Batch',
@@ -534,6 +547,7 @@ export const x_2327324_konnect_digital_coupon = Table({
         status: StringColumn({
             label: 'Status',
             maxLength: 30,
+            dropdown: 'dropdown_without_none',
             choices: {
                 issued: 'Issued',
                 redeemed: 'Redeemed',
@@ -558,7 +572,7 @@ export const x_2327324_konnect_refund_request = Table({
         numberOfDigits: 7,
     },
     schema: {
-        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true }),
+        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true, default: 'javascript:global.getNextObjNumberPadded();' }),
         participant: ReferenceColumn({
             label: 'Participant',
             referenceTable: 'x_2327324_konnect_participant',
@@ -579,6 +593,7 @@ export const x_2327324_konnect_refund_request = Table({
         status: StringColumn({
             label: 'Status',
             maxLength: 30,
+            dropdown: 'dropdown_without_none',
             choices: {
                 submitted: 'Submitted',
                 under_review: 'Under Review',
@@ -616,7 +631,7 @@ export const x_2327324_konnect_settlement = Table({
         numberOfDigits: 7,
     },
     schema: {
-        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true }),
+        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true, default: 'javascript:global.getNextObjNumberPadded();' }),
         batch_id: StringColumn({ label: 'Batch ID', maxLength: 60, mandatory: true }),
         event: ReferenceColumn({
             label: 'Event',
@@ -634,6 +649,7 @@ export const x_2327324_konnect_settlement = Table({
         status: StringColumn({
             label: 'Status',
             maxLength: 30,
+            dropdown: 'dropdown_without_none',
             choices: {
                 draft: 'Draft',
                 reviewed: 'Reviewed',
@@ -666,7 +682,7 @@ export const x_2327324_konnect_audit_log = Table({
         numberOfDigits: 7,
     },
     schema: {
-        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true }),
+        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true, default: 'javascript:global.getNextObjNumberPadded();' }),
         event: ReferenceColumn({
             label: 'Event',
             referenceTable: 'x_2327324_konnect_event',
