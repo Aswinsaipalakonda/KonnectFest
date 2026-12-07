@@ -143,29 +143,25 @@ KonnectFestOrganizerAPI.prototype = Object.extendsObject(global.AbstractAjaxProc
     },
 
     /**
-     * Initializes an event wallet for a verified participant, provisions sys_user + participant role,
-     * and activates the participant record.
-     * Param: sysparm_participant_id
+     * Server helper used by Allocate Wallet UI Action (form + multi-select list) and GlideAjax.
+     * Provisions sys_user + temporary password, creates active wallet, activates participant,
+     * and queues credential email notification.
      */
-    initializeParticipantWallet: function() {
-        if (!this._hasOrganizerAccess()) {
-            return this._jsonError('Unauthorized: Organizer/Admin role required.');
-        }
-
-        var partId = (this.getParameter('sysparm_participant_id') || '').trim();
-        var partGr = new GlideRecord('x_2327324_konnect_participant');
-        if (!partGr.get(partId)) {
-            return this._jsonError('Participant record not found.');
+    allocateSingleParticipantWallet: function(partGr) {
+        if (!partGr || !partGr.isValidRecord()) {
+            return { success: false, message: 'Participant record not found.' };
         }
 
         var st = partGr.getValue('status');
-        if (st !== 'verified' && st !== 'active') {
-            return this._jsonError('Participant must be verified by Finance before wallet initialization (current: ' + st + ').');
+        if (st !== 'pending_wallet' && st !== 'verified' && st !== 'active') {
+            return { success: false, message: 'Participant cannot be allocated in status: ' + st };
         }
 
+        var partId = partGr.getUniqueValue();
         var eventId = partGr.getValue('event');
-        var email = (partGr.getValue('email') || '').trim();
+        var email = (partGr.getValue('email') || '').trim().toLowerCase();
         var userSysId = partGr.getValue('sys_user');
+        var tempPassword = '';
 
         if (!userSysId && email) {
             var uGr = new GlideRecord('sys_user');
@@ -174,10 +170,13 @@ KonnectFestOrganizerAPI.prototype = Object.extendsObject(global.AbstractAjaxProc
             if (uGr.next()) {
                 userSysId = uGr.getUniqueValue();
             } else {
+                tempPassword = 'KF@' + Math.floor(100000 + Math.random() * 900000);
                 uGr.initialize();
                 uGr.setValue('user_name', email);
                 uGr.setValue('email', email);
                 uGr.setValue('first_name', partGr.getValue('name') || 'Participant');
+                uGr.setValue('user_password', tempPassword);
+                uGr.setValue('password_needs_reset', true);
                 uGr.setValue('active', true);
                 userSysId = uGr.insert();
             }
@@ -207,8 +206,10 @@ KonnectFestOrganizerAPI.prototype = Object.extendsObject(global.AbstractAjaxProc
         walGr.query();
 
         var walletId = '';
+        var walletNumber = '';
         if (walGr.next()) {
             walletId = walGr.getUniqueValue();
+            walletNumber = walGr.getValue('number');
         } else {
             walGr.initialize();
             walGr.setValue('participant', partId);
@@ -220,17 +221,37 @@ KonnectFestOrganizerAPI.prototype = Object.extendsObject(global.AbstractAjaxProc
             walGr.setValue('total_refunded', 0);
             walGr.setValue('status', 'active');
             walletId = walGr.insert();
+            if (walGr.get(walletId)) {
+                walletNumber = walGr.getValue('number');
+            }
         }
 
         partGr.setValue('status', 'active');
         partGr.update();
 
-        return JSON.stringify({
+        gs.eventQueue('x_2327324_konnect.wallet.activated', walGr, partId, tempPassword || 'Use existing password');
+
+        return {
             success: true,
             walletSysId: walletId,
+            walletNumber: walletNumber,
             userSysId: userSysId,
-            message: 'Wallet initialized and participant activated.'
-        });
+            message: 'Wallet allocated and participant activated.'
+        };
+    },
+
+    initializeParticipantWallet: function() {
+        if (!this._hasOrganizerAccess()) {
+            return this._jsonError('Unauthorized: Organizer/Admin role required.');
+        }
+
+        var partId = (this.getParameter('sysparm_participant_id') || '').trim();
+        var partGr = new GlideRecord('x_2327324_konnect_participant');
+        if (!partGr.get(partId)) {
+            return this._jsonError('Participant record not found.');
+        }
+
+        return JSON.stringify(this.allocateSingleParticipantWallet(partGr));
     },
 
     /**

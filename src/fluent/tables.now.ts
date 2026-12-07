@@ -3,7 +3,6 @@ import {
     StringColumn,
     DecimalColumn,
     DateTimeColumn,
-    BooleanColumn,
     ReferenceColumn,
 } from '@servicenow/sdk/core'
 
@@ -23,33 +22,28 @@ export const x_2327324_konnect_event = Table({
     schema: {
         number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true, default: 'javascript:global.getNextObjNumberPadded();' }),
         name: StringColumn({ label: 'Event Name', maxLength: 100, mandatory: true }),
-        start_date: DateTimeColumn({ label: 'Start Date' }),
-        end_date: DateTimeColumn({ label: 'End Date' }),
+        start_date: DateTimeColumn({ label: 'Start Date', mandatory: true }),
+        end_date: DateTimeColumn({ label: 'End Date', mandatory: true }),
         state: StringColumn({
             label: 'State',
             maxLength: 30,
             dropdown: 'dropdown_without_none',
             choices: {
                 draft: 'Draft',
-                registration_open: 'Registration Open',
                 active: 'Active / In Progress',
                 completed: 'Completed',
                 closed: 'Closed',
             },
             default: 'draft',
         }),
-        upi_id: StringColumn({ label: 'Designated Event UPI ID', maxLength: 100, mandatory: true }),
-        upi_payee_name: StringColumn({ label: 'Designated Payee Name', maxLength: 100, mandatory: true }),
-        redemption_window_open: BooleanColumn({ label: 'Redemption Window Open', default: false }),
-        redemption_deadline: DateTimeColumn({ label: 'Redemption Deadline' }),
         description: StringColumn({ label: 'Description', maxLength: 1000 }),
-        registration_fee: DecimalColumn({ label: 'Registration Fee (INR)', scale: 2, default: 300.00 }),
+        registration_fee: DecimalColumn({ label: 'Initial Wallet Amount (INR)', scale: 2 }),
     },
 })
 
 /**
  * 2. PARTICIPANT TABLE
- * Registered festival attendee with personal/org details and link to ServiceNow sys_user.
+ * Imported festival attendee with personal/org details and link to ServiceNow sys_user.
  */
 export const x_2327324_konnect_participant = Table({
     name: 'x_2327324_konnect_participant',
@@ -81,13 +75,11 @@ export const x_2327324_konnect_participant = Table({
             maxLength: 30,
             dropdown: 'dropdown_without_none',
             choices: {
-                pending_verification: 'Pending Verification',
-                verified: 'Verified',
-                rejected: 'Rejected',
+                pending_wallet: 'Pending Wallet Allocation',
                 active: 'Active',
                 deactivated: 'Deactivated',
             },
-            default: 'pending_verification',
+            default: 'pending_wallet',
         }),
         verification_date: DateTimeColumn({ label: 'Verification Date', readOnly: true }),
         access_password: StringColumn({ label: 'Portal Access Password', maxLength: 100, readOnly: true }),

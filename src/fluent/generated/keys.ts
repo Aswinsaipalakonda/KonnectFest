@@ -29,6 +29,14 @@ declare global {
                         table: 'sys_security_acl'
                         id: '69c67e71a99c4ab899c84e0d88144014'
                     }
+                    acl_org_part_imp_create: {
+                        table: 'sys_security_acl'
+                        id: 'e0f85e7612b0499fa288d6ddf78812e4'
+                    }
+                    acl_org_part_imp_read: {
+                        table: 'sys_security_acl'
+                        id: 'b6f8c702d1e74b99a366ee8d62494e80'
+                    }
                     acl_org_participant_create: {
                         table: 'sys_security_acl'
                         id: 'c82e47297a3f4a61bf459f389590a4e5'
@@ -1452,6 +1460,10 @@ declare global {
                         table: 'sys_public'
                         id: 'd4d06d2e64594f88a1f82e2a79044d5a'
                     }
+                    tm_participant_csv: {
+                        table: 'sys_transform_map'
+                        id: '62778d53dd2a4235bee01a9305ef5cbf'
+                    }
                     ua_activate_event: {
                         table: 'sys_ui_action'
                         id: 'cb0476b68a2341739b0155b2abbe67bc'
@@ -2772,6 +2784,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '0bdce084a8df4482a1eb66e6233eb657'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '5e34a1204b43485789fce7664c5bcd66'
@@ -2912,6 +2925,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '0db0a3d0f25a4bffb3a4499179f19e9a'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '5e34a1204b43485789fce7664c5bcd66'
@@ -3261,6 +3275,17 @@ declare global {
                     },
                     {
                         table: 'sys_choice'
+                        id: '12c2b1439ead403d8062b273a6f756b3'
+                        key: {
+                            name: 'x_2327324_konnect_participant'
+                            element: 'status'
+                            value: 'pending_wallet'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
                         id: '12ea759cb4bd41f296ae4b131fbead0f'
                         key: {
                             name: 'x_2327324_konnect_payment'
@@ -3470,12 +3495,22 @@ declare global {
                     {
                         table: 'sys_choice'
                         id: '18bcd22e0c9b4729aa8c4ce699415fb6'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_participant'
                             element: 'status'
                             value: 'pending_verification'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '19452c0db1d24e438cd360f7a840f182'
+                        key: {
+                            name: 'x_2327324_konnect_participant_imp'
+                            element: 'u_email'
+                            language: 'en'
                         }
                     },
                     {
@@ -3812,6 +3847,28 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_vendor_ledger'
                             element: 'purchase_transaction'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '1e6636812df24b80bede723f792639f7'
+                        key: {
+                            sys_ui_section: {
+                                id: '815288635b79462e81cfe1f39cbb83d3'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    caption: 'Participant Profile'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'phone'
+                            position: '4'
                         }
                     },
                     {
@@ -4332,6 +4389,15 @@ declare global {
                     },
                     {
                         table: 'sys_documentation'
+                        id: '294f4c05741d4ce587a9bac8c9b6181f'
+                        key: {
+                            name: 'x_2327324_konnect_participant_imp'
+                            element: 'u_name'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
                         id: '298a948d826f433990146d70a7fb8a21'
                         key: {
                             name: 'x_2327324_konnect_digital_coupon'
@@ -4694,6 +4760,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '3257267539c74bfb8d800e396c1a1db9'
+                        key: {
+                            sys_security_acl: 'b6f8c702d1e74b99a366ee8d62494e80'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: '3281dd734e7943c48971ad6a0c6ee829'
                         key: {
@@ -4726,11 +4805,41 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_transform_entry'
+                        id: '32e6e7fdf2ed47c4beaf9a2393b53d1c'
+                        key: {
+                            map: '62778d53dd2a4235bee01a9305ef5cbf'
+                            target_field: 'email'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '32ecf1807f1e44c1ae82dd91990ebc91'
                         key: {
                             name: 'x_2327324_konnect_wallet_ledger'
                             element: 'available_balance_after'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '330a52b8a63c4e4daa1ce4a7c5f7eac6'
+                        key: {
+                            sys_ui_section: {
+                                id: '815288635b79462e81cfe1f39cbb83d3'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    caption: 'Participant Profile'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
                         }
                     },
                     {
@@ -4794,6 +4903,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '339a60bb8ac8402ab8e05b6c742aed2d'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '5e34a1204b43485789fce7664c5bcd66'
@@ -4994,6 +5104,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: '36eb07323d09423da298efdeef880b93'
+                        key: {
+                            name: 'x_2327324_konnect_participant_imp'
+                            element: 'u_participant_id_code'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '37027e898481427aaa48f0cfc782c049'
                         key: {
@@ -5009,6 +5127,28 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_purchase_tx'
                             element: 'qr_token'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '372e83d21d8d42db876c2722f9d04a8d'
+                        key: {
+                            sys_ui_section: {
+                                id: '815288635b79462e81cfe1f39cbb83d3'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    caption: 'Participant Profile'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'email'
+                            position: '3'
                         }
                     },
                     {
@@ -5212,6 +5352,7 @@ declare global {
                     {
                         table: 'sys_choice'
                         id: '3a6ff5e3e40443b1af108ca5bc153b1d'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_participant'
                             element: 'status'
@@ -5425,6 +5566,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '3c98287559c244da9c30b97f6d46ccc9'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '5e34a1204b43485789fce7664c5bcd66'
@@ -5599,6 +5741,7 @@ declare global {
                     {
                         table: 'sys_ui_form_section'
                         id: '3ee1bc2a6e354f809e0932b1af297f8d'
+                        deleted: true
                         key: {
                             sys_ui_form: {
                                 id: '07c6389af8884a60af7177acd4ab21ae'
@@ -5657,6 +5800,28 @@ declare global {
                             }
                             element: 'type'
                             position: '2'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '3f45efd3fdd5456597fd57fd55c56bf4'
+                        key: {
+                            sys_ui_section: {
+                                id: '815288635b79462e81cfe1f39cbb83d3'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    caption: 'Participant Profile'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'sys_user'
+                            position: '10'
                         }
                     },
                     {
@@ -6115,6 +6280,14 @@ declare global {
                     },
                     {
                         table: 'sys_dictionary'
+                        id: '4694696b6afe493d885eab3aaa61bd0f'
+                        key: {
+                            name: 'x_2327324_konnect_participant_imp'
+                            element: 'u_email'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
                         id: '46bfea1545fe4057953ad39ef7bae17e'
                         deleted: true
                         key: {
@@ -6549,6 +6722,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '4e0efdf07dd94aec962efa98f1890190'
+                        key: {
+                            sys_security_acl: 'e0f85e7612b0499fa288d6ddf78812e4'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '4e8a8548a7da43fe9858bcd82d8aff30'
                         key: {
@@ -6647,6 +6833,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '504af4ab550d40b6bf9f41c242a9bb29'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '5e34a1204b43485789fce7664c5bcd66'
@@ -6848,6 +7035,15 @@ declare global {
                     },
                     {
                         table: 'sys_documentation'
+                        id: '532b629259784818a111b791a9e3d8bb'
+                        key: {
+                            name: 'x_2327324_konnect_participant_imp'
+                            element: 'NULL'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
                         id: '5356e6ecc5194e5bab05668e88c3134d'
                         deleted: true
                         key: {
@@ -6897,6 +7093,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '53dcd731526d49338de44bca1013ca6a'
+                        key: {
+                            sys_ui_section: {
+                                id: '815288635b79462e81cfe1f39cbb83d3'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    caption: 'Participant Profile'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'name'
+                            position: '2'
+                        }
+                    },
+                    {
                         table: 'sys_db_object'
                         id: '53f99149c4544b0882e978222b8eba57'
                         key: {
@@ -6930,6 +7148,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: '54a63f164a944efcbba5d0f0db222c48'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_event'
                             element: 'upi_payee_name'
@@ -7095,6 +7314,15 @@ declare global {
                         key: {
                             category: 'x_2327324_konnect_vendor_ledger'
                             prefix: 'VLD'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '570ad098c2e64694afcdf9f999f0abb2'
+                        key: {
+                            name: 'x_2327324_konnect_participant_imp'
+                            element: 'u_phone'
+                            language: 'en'
                         }
                     },
                     {
@@ -7390,6 +7618,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '5d8365537c91418c826832f12163911e'
+                        key: {
+                            sys_ui_section: {
+                                id: '815288635b79462e81cfe1f39cbb83d3'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    caption: 'Participant Profile'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'college_organization'
+                            position: '6'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '5dd47b3f8d2547d993c8494221dd87e1'
                         deleted: true
@@ -7427,6 +7677,7 @@ declare global {
                     {
                         table: 'sys_ui_section'
                         id: '5e34a1204b43485789fce7664c5bcd66'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_participant'
                             caption: 'Participant Profile & Verification'
@@ -7448,6 +7699,28 @@ declare global {
                             value: 'pending'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '5e3e1f87fc99451cbb127b2894e30d32'
+                        key: {
+                            sys_ui_section: {
+                                id: '815288635b79462e81cfe1f39cbb83d3'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    caption: 'Participant Profile'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'number'
+                            position: '1'
                         }
                     },
                     {
@@ -7480,6 +7753,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '5eceb0143c614425b22190ea8f426345'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '5e34a1204b43485789fce7664c5bcd66'
@@ -7843,6 +8117,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: '62e9bb18a2b44568a8600d4523ea3e10'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_event'
                             element: 'redemption_window_open'
@@ -8326,6 +8601,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '6ac631f6135e44d0935b62c5b009e458'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '5e34a1204b43485789fce7664c5bcd66'
@@ -8734,6 +9010,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '70346b743b3b499e800999dbc857ce37'
+                        key: {
+                            sys_ui_section: {
+                                id: '815288635b79462e81cfe1f39cbb83d3'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    caption: 'Participant Profile'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'status'
+                            position: '9'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '7069b134b6784846b156dffec265290c'
                         deleted: true
@@ -8777,6 +9075,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '7135e3c1d38f48c191a1e7264075199b'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: 'd5acd65109584ca1aa57f7e3d7214666'
@@ -9300,6 +9599,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '7831add05e0743fb9838dc57c32bb55f'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '5e34a1204b43485789fce7664c5bcd66'
@@ -9518,6 +9818,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: '7bdc0bfe3cbe4e65808eaafd69bc4f9e'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_event'
                             element: 'upi_id'
@@ -9683,6 +9984,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '7f2d23b4e6fd4b3986f036f762b480a7'
+                        key: {
+                            sys_ui_section: {
+                                id: '815288635b79462e81cfe1f39cbb83d3'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    caption: 'Participant Profile'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '11'
+                        }
+                    },
+                    {
                         table: 'par_dashboard_canvas'
                         id: '7f33a22495944c4d8de3f4f6c3a927d7'
                         key: {
@@ -9825,6 +10148,21 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_section'
+                        id: '815288635b79462e81cfe1f39cbb83d3'
+                        key: {
+                            name: 'x_2327324_konnect_participant'
+                            caption: 'Participant Profile'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '8199bd9cdf02418b80b301208a21d371'
                         deleted: true
@@ -9906,6 +10244,13 @@ declare global {
                             value: 'food_beverage'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'ua_table_licensing_config'
+                        id: '8391922646ce49e99c9ff91c269b9351'
+                        key: {
+                            name: 'x_2327324_konnect_participant_imp'
                         }
                     },
                     {
@@ -10566,6 +10911,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '8ca6085af22848229d349a94a9c40ecd'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: 'd5acd65109584ca1aa57f7e3d7214666'
@@ -10757,6 +11103,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '8fbdd2ed34ea46f1837819962811c9de'
+                        key: {
+                            sys_ui_section: {
+                                id: '815288635b79462e81cfe1f39cbb83d3'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    caption: 'Participant Profile'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'participant_id_code'
+                            position: '7'
+                        }
+                    },
+                    {
                         table: 'sys_ui_form'
                         id: '8fdc901b61f74aedb6b3feb9462aaeea'
                         key: {
@@ -10778,6 +11146,28 @@ declare global {
                             name: 'x_2327324_konnect_event'
                             element: 'min_topup_amount'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '90035029fb614c83abda4a75c2aed52c'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd5acd65109584ca1aa57f7e3d7214666'
+                                key: {
+                                    name: 'x_2327324_konnect_wallet'
+                                    caption: 'Participant Event Wallet'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'total_spent'
+                            position: '8'
                         }
                     },
                     {
@@ -11198,6 +11588,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '9596ce92c57846318596bfab1d65ecad'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '5e34a1204b43485789fce7664c5bcd66'
@@ -11445,6 +11836,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: '99a058ed4f9a4e6982cd7f92cfb8d255'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_event'
                             element: 'redemption_window_open'
@@ -11861,6 +12253,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '9d9b29cf8f0649e6899e7555df90fe7f'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '5e34a1204b43485789fce7664c5bcd66'
@@ -11914,6 +12307,28 @@ declare global {
                             value: 'verified'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '9e333b8f525d4fd8803af1d1245ac8bb'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd5acd65109584ca1aa57f7e3d7214666'
+                                key: {
+                                    name: 'x_2327324_konnect_wallet'
+                                    caption: 'Participant Event Wallet'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '9'
                         }
                     },
                     {
@@ -12057,6 +12472,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: 'a072e2e7872543f5ab172b31f5785ed9'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_event'
                             element: 'upi_payee_name'
@@ -12516,6 +12932,15 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_payment'
                             element: 'event'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'a77d076ba5624e5a8a280d46a5aca5c5'
+                        key: {
+                            name: 'x_2327324_konnect_participant_imp'
+                            element: 'u_participant_id_code'
                             language: 'en'
                         }
                     },
@@ -13366,6 +13791,39 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_form_section'
+                        id: 'b588fd2340c147d4a1c0bc6f9af67542'
+                        key: {
+                            sys_ui_form: {
+                                id: '07c6389af8884a60af7177acd4ab21ae'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: '815288635b79462e81cfe1f39cbb83d3'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    caption: 'Participant Profile'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_number'
                         id: 'b5893dacd6c1471a986efc5a8e8b8baf'
                         key: {
@@ -13610,6 +14068,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: 'b927bb98e526471c93d22ff781b7212c'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: 'd5acd65109584ca1aa57f7e3d7214666'
@@ -13652,6 +14111,7 @@ declare global {
                     {
                         table: 'sys_choice'
                         id: 'ba968cbf571d4988a295ae123e8beadb'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_participant'
                             element: 'status'
@@ -13693,6 +14153,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: 'bacd0300c8974c9ab6616c9c4efc2ed1'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '5e34a1204b43485789fce7664c5bcd66'
@@ -13844,6 +14305,15 @@ declare global {
                                     name: 'x_495021_konnect.organizer_admin'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'bdd63626370c4f1cb013f3d37d948800'
+                        key: {
+                            name: 'x_2327324_konnect_participant_imp'
+                            element: 'u_event_name'
+                            language: 'en'
                         }
                     },
                     {
@@ -14402,6 +14872,14 @@ declare global {
                     },
                     {
                         table: 'sys_dictionary'
+                        id: 'c5a943873dd74a17950078d52547b503'
+                        key: {
+                            name: 'x_2327324_konnect_participant_imp'
+                            element: 'u_phone'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
                         id: 'c5ead06a360f426aa495a2cb0ef75d2c'
                         deleted: true
                         key: {
@@ -14687,6 +15165,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: 'ca191d960c2945af8204b2619110a7fd'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '5e34a1204b43485789fce7664c5bcd66'
@@ -14781,6 +15260,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: 'cb8908773e704da0b9dda50196a1079f'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_event'
                             element: 'upi_id'
@@ -14830,6 +15310,15 @@ declare global {
                                     name: 'x_2327324_konnect.organizer_admin'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'cc6fa0439d3c4fdc9c159e64a735cf22'
+                        key: {
+                            name: 'x_2327324_konnect_participant_imp'
+                            element: 'u_college_organization'
+                            language: 'en'
                         }
                     },
                     {
@@ -15350,6 +15839,13 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_db_object'
+                        id: 'd4ba6f2145bc4c2e99fb1839bb02664c'
+                        key: {
+                            name: 'x_2327324_konnect_participant_imp'
+                        }
+                    },
+                    {
                         table: 'sys_ui_section'
                         id: 'd4fdd6578c5f44b8a698b3af13237794'
                         key: {
@@ -15398,6 +15894,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: 'd57efbe9697a47af8137290db80238db'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_event'
                             element: 'redemption_deadline'
@@ -15538,6 +16035,14 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'd76605163e27454aacef06254ec30a00'
+                        key: {
+                            name: 'x_2327324_konnect_participant_imp'
+                            element: 'u_event_name'
                         }
                     },
                     {
@@ -16085,6 +16590,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: 'e139c7d374944ce99d5b00d412f40bf8'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: 'd5acd65109584ca1aa57f7e3d7214666'
@@ -16398,6 +16904,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_transform_entry'
+                        id: 'e520a27a4a034793a3b70dd3136c8280'
+                        key: {
+                            map: '62778d53dd2a4235bee01a9305ef5cbf'
+                            target_field: 'event'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'e52d5105bc444f8bb4590f86e9b6eb5e'
                         deleted: true
@@ -16450,6 +16964,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: 'e5dd333b3f6f4d91b6f5cf902e3fe56d'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_event'
                             element: 'redemption_deadline'
@@ -16778,6 +17293,14 @@ declare global {
                             name: 'x_2327324_konnect_settlement'
                             element: 'batch_id'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'ec7937178c94469a9541b913519a1c45'
+                        key: {
+                            name: 'x_2327324_konnect_participant_imp'
+                            element: 'u_college_organization'
                         }
                     },
                     {
@@ -17111,6 +17634,14 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_wallet_ledger'
                             element: 'entry_type'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'f22712e7bf644168925b732d2e696709'
+                        key: {
+                            name: 'x_2327324_konnect_participant_imp'
+                            element: 'NULL'
                         }
                     },
                     {
@@ -17496,6 +18027,7 @@ declare global {
                     {
                         table: 'sys_choice'
                         id: 'f99efecb34ba47278cae6bce6a032c56'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_event'
                             element: 'state'
@@ -17563,6 +18095,28 @@ declare global {
                     },
                     {
                         table: 'sys_ui_element'
+                        id: 'f9f90bee317e49a589d97f468f45f80b'
+                        key: {
+                            sys_ui_section: {
+                                id: '815288635b79462e81cfe1f39cbb83d3'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    caption: 'Participant Profile'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'event'
+                            position: '8'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
                         id: 'fa275415bae441cc898ed41894661921'
                         key: {
                             sys_ui_section: {
@@ -17595,6 +18149,28 @@ declare global {
                                 }
                             }
                             sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'fa741cbe7c5e41f7b0ffdad4264040e0'
+                        key: {
+                            sys_ui_section: {
+                                id: '815288635b79462e81cfe1f39cbb83d3'
+                                key: {
+                                    name: 'x_2327324_konnect_participant'
+                                    caption: 'Participant Profile'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '5'
                         }
                     },
                     {
@@ -17639,6 +18215,14 @@ declare global {
                             }
                             element: 'transaction_id'
                             position: '2'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'fb274672adf447daa02b1d4664d454bd'
+                        key: {
+                            name: 'x_2327324_konnect_participant_imp'
+                            element: 'u_name'
                         }
                     },
                     {
