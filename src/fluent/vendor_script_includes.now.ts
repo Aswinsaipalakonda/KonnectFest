@@ -157,7 +157,7 @@ KonnectFestVendorAPI.prototype = Object.extendsObject(global.AbstractAjaxProcess
             expiresAt: expGdt.getValue(),
             amount: amount,
             itemDescription: itemDesc,
-            message: '60s Purchase QR generated.'
+            message: '120s Purchase QR generated.'
         });
     },
 

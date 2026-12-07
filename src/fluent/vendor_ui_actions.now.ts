@@ -121,7 +121,7 @@ export const uaVendorGenerateQR = UiAction({
         }
         current.setValue('qr_token', 'KF_QR_' + Math.random().toString(36).substring(2, 10).toUpperCase() + '_' + nowMs);
         var expGdt = new GlideDateTime();
-        expGdt.addSeconds(60);
+        expGdt.addSeconds(120);
         current.setValue('qr_expires_at', expGdt.getValue());
         current.setValue('status', 'pending');
         if (current.isNewRecord()) {
@@ -129,7 +129,7 @@ export const uaVendorGenerateQR = UiAction({
         } else {
             current.update();
         }
-        gs.addInfoMessage('60-second QR generated: ' + current.getValue('qr_token'));
+        gs.addInfoMessage('120-second QR generated: ' + current.getValue('qr_token'));
         action.setRedirectURL(current);
     `,
 })
@@ -138,12 +138,12 @@ export const uaVendorRegenerateQR = UiAction({
     $id: Now.ID['ua_ven_regenerate_qr'],
     table: 'x_2327324_konnect_purchase_tx',
     actionName: 'regenerate_purchase_qr',
-    name: 'Regenerate 60s QR',
+    name: 'Regenerate 120s QR',
     active: true,
     showUpdate: true,
     order: 200,
     roles: [roleVendor, roleOrganizerAdmin],
-    hint: 'Generate a fresh 60-second QR token if the previous one expired',
+    hint: 'Generate a fresh 120-second QR token if the previous one expired',
     condition: "current.status == 'expired' || current.status == 'pending'",
     form: { showButton: true },
     workspace: { isConfigurableWorkspace: true, showFormButtonV2: true },
@@ -151,11 +151,11 @@ export const uaVendorRegenerateQR = UiAction({
         var nowMs = new GlideDateTime().getNumericValue();
         current.setValue('qr_token', 'KF_QR_' + Math.random().toString(36).substring(2, 10).toUpperCase() + '_' + nowMs);
         var expGdt = new GlideDateTime();
-        expGdt.addSeconds(60);
+        expGdt.addSeconds(120);
         current.setValue('qr_expires_at', expGdt.getValue());
         current.setValue('status', 'pending');
         current.update();
-        gs.addInfoMessage('Fresh 60s QR generated: ' + current.getValue('qr_token'));
+        gs.addInfoMessage('Fresh 120s QR generated: ' + current.getValue('qr_token'));
         action.setRedirectURL(current);
     `,
 })
