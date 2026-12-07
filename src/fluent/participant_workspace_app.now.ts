@@ -28,7 +28,7 @@ export const participantListMenuConfig = UxListMenuConfig({
                     active: true,
                     order: 100,
                     roles: 'x_2327324_konnect.participant,x_2327324_konnect.organizer_admin',
-                    columns: 'number,event,available_balance,reserved_balance,total_spent,total_refunded,status',
+                    columns: 'number,event,available_balance,reserved_balance,total_spent,status',
                     applicabilities: [{ $id: Now.ID['app_list_part_wal'], applicability: participantWorkspaceApplicability, active: true, order: 100 }],
                 },
                 {
@@ -38,7 +38,7 @@ export const participantListMenuConfig = UxListMenuConfig({
                     active: true,
                     order: 200,
                     roles: 'x_2327324_konnect.participant,x_2327324_konnect.organizer_admin',
-                    columns: 'number,type,event,requested_amount,verified_amount,utr_reference,status,wallet_credit_status',
+                    columns: 'number,type,event,requested_amount,gateway_order_id,gateway_payment_id,gateway_status,wallet_credit_status',
                     applicabilities: [{ $id: Now.ID['app_list_part_top'], applicability: participantWorkspaceApplicability, active: true, order: 100 }],
                 },
                 {
@@ -117,8 +117,6 @@ export const participantWorkspace = Workspace({
         'x_2327324_konnect_wallet_ledger',
         'x_2327324_konnect_purchase_tx',
         'x_2327324_konnect_digital_coupon',
-        'x_2327324_konnect_registration',
-        'x_2327324_konnect_refund_request',
     ],
 })
 
