@@ -171,6 +171,25 @@ export const uaOrganizerSuspendVendor = UiAction({
     `,
 })
 
+export const uaOrganizerImportParticipants = UiAction({
+    $id: Now.ID['ua_org_import_participants'],
+    table: 'x_2327324_konnect_participant',
+    actionName: 'import_participants_csv',
+    name: 'Import CSV',
+    active: true,
+    order: 50,
+    roles: [roleOrganizerAdmin],
+    hint: 'Upload a CSV file of participants via ServiceNow Import Sets',
+    form: { showButton: false },
+    list: { showButton: true, style: 'primary' },
+    workspace: {
+        isConfigurableWorkspace: true,
+        showFormMenuButtonV2: true,
+        clientScriptV2: "function onClick() { top.window.open('/sys_import.do?sysparm_table=x_2327324_konnect_participant_imp', '_blank'); }",
+    },
+    script: `action.setRedirectURL('/sys_import.do?sysparm_table=x_2327324_konnect_participant_imp');`,
+})
+
 export const uaOrganizerInitWallet = UiAction({
     $id: Now.ID['ua_org_init_wallet'],
     table: 'x_2327324_konnect_participant',
