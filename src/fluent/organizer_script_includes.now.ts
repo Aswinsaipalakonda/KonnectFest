@@ -161,13 +161,13 @@ KonnectFestOrganizerAPI.prototype = Object.extendsObject(global.AbstractAjaxProc
         var eventId = partGr.getValue('event');
         var email = (partGr.getValue('email') || '').trim().toLowerCase();
         var userSysId = partGr.getValue('sys_user');
-        var tempPassword = 'KF@' + Math.floor(100000 + Math.random() * 900000);
+        var tempPassword = 'Kf@' + Math.floor(100000 + Math.random() * 900000);
 
         if (email) {
             var uGr = new GlideRecord('sys_user');
             if (userSysId && uGr.get(userSysId)) {
                 if (st !== 'active') {
-                    uGr.setValue('user_password', tempPassword);
+                    uGr.user_password.setDisplayValue(tempPassword);
                     uGr.setValue('password_needs_reset', false);
                     uGr.update();
                 } else {
@@ -179,7 +179,7 @@ KonnectFestOrganizerAPI.prototype = Object.extendsObject(global.AbstractAjaxProc
                 if (uGr.next()) {
                     userSysId = uGr.getUniqueValue();
                     if (st !== 'active') {
-                        uGr.setValue('user_password', tempPassword);
+                        uGr.user_password.setDisplayValue(tempPassword);
                         uGr.setValue('password_needs_reset', false);
                         uGr.update();
                     } else {
@@ -190,7 +190,7 @@ KonnectFestOrganizerAPI.prototype = Object.extendsObject(global.AbstractAjaxProc
                     uGr.setValue('user_name', email);
                     uGr.setValue('email', email);
                     uGr.setValue('first_name', partGr.getValue('name') || 'Participant');
-                    uGr.setValue('user_password', tempPassword);
+                    uGr.user_password.setDisplayValue(tempPassword);
                     uGr.setValue('password_needs_reset', false);
                     uGr.setValue('time_zone', 'Asia/Calcutta');
                     uGr.setValue('active', true);

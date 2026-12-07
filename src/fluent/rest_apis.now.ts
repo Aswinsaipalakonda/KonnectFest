@@ -28,6 +28,11 @@ import {
     handlePaySettlement,
     handleParticipantAuth,
 } from '../server/restEndpoints'
+import {
+    handleGatewayCreateOrder,
+    handleGatewayVerifyCheckout,
+    handleGatewayWebhook,
+} from '../server/gatewayService'
 
 export const konnectfestApi = RestApi({
     $id: Now.ID['rest_konnectfest'],
@@ -408,6 +413,45 @@ export const konnectfestApi = RestApi({
             enforceAcl: [],
             script: handleParticipantAuth,
             shortDescription: 'Participant authentication, PIN reset, and change password',
+        },
+        {
+            $id: Now.ID['route_gateway_create_order'],
+            name: 'GatewayCreateOrder',
+            method: 'POST',
+            path: '/gateway/create_order',
+            active: true,
+            authentication: true,
+            authorization: false,
+            internalRole: false,
+            enforceAcl: [],
+            script: handleGatewayCreateOrder,
+            shortDescription: 'Create Payment Gateway top-up order for participant wallet',
+        },
+        {
+            $id: Now.ID['route_gateway_verify'],
+            name: 'GatewayVerifyCheckout',
+            method: 'POST',
+            path: '/gateway/verify_checkout',
+            active: true,
+            authentication: true,
+            authorization: false,
+            internalRole: false,
+            enforceAcl: [],
+            script: handleGatewayVerifyCheckout,
+            shortDescription: 'Verify Payment Gateway checkout callback and credit wallet',
+        },
+        {
+            $id: Now.ID['route_gateway_webhook'],
+            name: 'GatewayWebhook',
+            method: 'POST',
+            path: '/gateway/webhook',
+            active: true,
+            authentication: false,
+            authorization: false,
+            internalRole: false,
+            enforceAcl: [],
+            script: handleGatewayWebhook,
+            shortDescription: 'Payment Gateway webhook receiver for payment.captured and payment.failed',
         },
     ],
 })
