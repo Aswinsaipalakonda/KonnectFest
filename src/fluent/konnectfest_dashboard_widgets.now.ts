@@ -6,10 +6,10 @@ export const w_fin_1 = Record({
     data: {
         canvas: 'b2b1dfeacd4641798f0e30588ce6ae8c',
         component: 'd24d53f60350de7a652caf3188a46ed2',
-        component_props: "{\"applyDateRange\":false,\"bareBorder\":false,\"colorConfig\":{\"type\":\"default\"},\"configVersion\":\"23.0.0-ci-SNAPSHOT\",\"dataSources\":[{\"allowRealTime\":true,\"dataCategories\":[\"trend\",\"group\",\"simple\"],\"filterQuery\":\"statusINsubmitted,payment_proof_received,under_review^EQ\",\"id\":\"ds_Pending_Verifications\",\"isDatabaseView\":false,\"preferredVisualizations\":[\"d24d53f60350de7a652caf3188a46ed2\"],\"sourceType\":\"table\",\"tableOrViewName\":\"x_2327324_konnect_payment\"}],\"enableDrilldown\":true,\"followFilters\":true,\"headerTitle\":\"Pending Verifications\",\"metrics\":[{\"aggregateFunction\":\"COUNT\",\"axisId\":\"primary\",\"dataSource\":\"ds_Pending_Verifications\",\"id\":\"m_Pending_Verifications\",\"numberFormat\":{\"customFormat\":false}}],\"showBorder\":true,\"showHeader\":true,\"showHeaderSeparator\":true,\"showZero\":true}",
+        component_props: "{\"applyDateRange\":false,\"bareBorder\":false,\"colorConfig\":{\"type\":\"default\"},\"configVersion\":\"23.0.0-ci-SNAPSHOT\",\"dataSources\":[{\"allowRealTime\":true,\"dataCategories\":[\"trend\",\"group\",\"simple\"],\"filterQuery\":\"entry_type=top_up^status=posted^EQ\",\"id\":\"ds_Gateway_Top_Ups_Count\",\"isDatabaseView\":false,\"preferredVisualizations\":[\"d24d53f60350de7a652caf3188a46ed2\"],\"sourceType\":\"table\",\"tableOrViewName\":\"x_2327324_konnect_wallet_ledger\"}],\"enableDrilldown\":true,\"followFilters\":true,\"headerTitle\":\"Gateway Top-Ups (Count)\",\"metrics\":[{\"aggregateFunction\":\"COUNT\",\"axisId\":\"primary\",\"dataSource\":\"ds_Gateway_Top_Ups_Count\",\"id\":\"m_Gateway_Top_Ups_Count\",\"numberFormat\":{\"customFormat\":false}}],\"showBorder\":true,\"showHeader\":true,\"showHeaderSeparator\":true,\"showZero\":true}",
         x: 0,
         y: 0,
-        w: 9,
+        w: 12,
         h: 12,
     },
 })
@@ -20,10 +20,10 @@ export const w_fin_2 = Record({
     data: {
         canvas: 'b2b1dfeacd4641798f0e30588ce6ae8c',
         component: 'd24d53f60350de7a652caf3188a46ed2',
-        component_props: "{\"applyDateRange\":false,\"bareBorder\":false,\"colorConfig\":{\"type\":\"default\"},\"configVersion\":\"23.0.0-ci-SNAPSHOT\",\"dataSources\":[{\"allowRealTime\":true,\"dataCategories\":[\"trend\",\"group\",\"simple\"],\"filterQuery\":\"status=verified^EQ\",\"id\":\"ds_Verified_Payments\",\"isDatabaseView\":false,\"preferredVisualizations\":[\"d24d53f60350de7a652caf3188a46ed2\"],\"sourceType\":\"table\",\"tableOrViewName\":\"x_2327324_konnect_payment\"}],\"enableDrilldown\":true,\"followFilters\":true,\"headerTitle\":\"Verified Payments\",\"metrics\":[{\"aggregateFunction\":\"COUNT\",\"axisId\":\"primary\",\"dataSource\":\"ds_Verified_Payments\",\"id\":\"m_Verified_Payments\",\"numberFormat\":{\"customFormat\":false}}],\"showBorder\":true,\"showHeader\":true,\"showHeaderSeparator\":true,\"showZero\":true}",
-        x: 9,
+        component_props: "{\"applyDateRange\":false,\"bareBorder\":false,\"colorConfig\":{\"type\":\"default\"},\"configVersion\":\"23.0.0-ci-SNAPSHOT\",\"dataSources\":[{\"allowRealTime\":true,\"dataCategories\":[\"trend\",\"group\",\"simple\"],\"filterQuery\":\"entry_type=top_up^status=posted^EQ\",\"id\":\"ds_Gateway_Top_Ups_INR\",\"isDatabaseView\":false,\"preferredVisualizations\":[\"d24d53f60350de7a652caf3188a46ed2\"],\"sourceType\":\"table\",\"tableOrViewName\":\"x_2327324_konnect_wallet_ledger\"}],\"enableDrilldown\":true,\"followFilters\":true,\"headerTitle\":\"Gateway Top-Ups (INR)\",\"metrics\":[{\"aggregateFunction\":\"SUM\",\"aggregateField\":\"amount\",\"axisId\":\"primary\",\"dataSource\":\"ds_Gateway_Top_Ups_INR\",\"id\":\"m_Gateway_Top_Ups_INR\",\"numberFormat\":{\"customFormat\":false}}],\"showBorder\":true,\"showHeader\":true,\"showHeaderSeparator\":true,\"showZero\":true}",
+        x: 12,
         y: 0,
-        w: 9,
+        w: 12,
         h: 12,
     },
 })
@@ -34,8 +34,8 @@ export const w_fin_3 = Record({
     data: {
         canvas: 'b2b1dfeacd4641798f0e30588ce6ae8c',
         component: 'd24d53f60350de7a652caf3188a46ed2',
-        component_props: "{\"applyDateRange\":false,\"bareBorder\":false,\"colorConfig\":{\"type\":\"default\"},\"configVersion\":\"23.0.0-ci-SNAPSHOT\",\"dataSources\":[{\"allowRealTime\":true,\"dataCategories\":[\"trend\",\"group\",\"simple\"],\"filterQuery\":\"entry_type=top_up^status=posted^EQ\",\"id\":\"ds_Wallet_Credits__INR_\",\"isDatabaseView\":false,\"preferredVisualizations\":[\"d24d53f60350de7a652caf3188a46ed2\"],\"sourceType\":\"table\",\"tableOrViewName\":\"x_2327324_konnect_wallet_ledger\"}],\"enableDrilldown\":true,\"followFilters\":true,\"headerTitle\":\"Wallet Credits (INR)\",\"metrics\":[{\"aggregateFunction\":\"SUM\",\"aggregateField\":\"amount\",\"axisId\":\"primary\",\"dataSource\":\"ds_Wallet_Credits__INR_\",\"id\":\"m_Wallet_Credits__INR_\",\"numberFormat\":{\"customFormat\":false}}],\"showBorder\":true,\"showHeader\":true,\"showHeaderSeparator\":true,\"showZero\":true}",
-        x: 18,
+        component_props: "{\"applyDateRange\":false,\"bareBorder\":false,\"colorConfig\":{\"type\":\"default\"},\"configVersion\":\"23.0.0-ci-SNAPSHOT\",\"dataSources\":[{\"allowRealTime\":true,\"dataCategories\":[\"trend\",\"group\",\"simple\"],\"filterQuery\":\"statusINunsettled,in_settlement_batch^EQ\",\"id\":\"ds_Unsettled_Vendor_Credits\",\"isDatabaseView\":false,\"preferredVisualizations\":[\"d24d53f60350de7a652caf3188a46ed2\"],\"sourceType\":\"table\",\"tableOrViewName\":\"x_2327324_konnect_vendor_ledger\"}],\"enableDrilldown\":true,\"followFilters\":true,\"headerTitle\":\"Unsettled Vendor Credits (INR)\",\"metrics\":[{\"aggregateFunction\":\"SUM\",\"aggregateField\":\"credit_amount\",\"axisId\":\"primary\",\"dataSource\":\"ds_Unsettled_Vendor_Credits\",\"id\":\"m_Unsettled_Vendor_Credits\",\"numberFormat\":{\"customFormat\":false}}],\"showBorder\":true,\"showHeader\":true,\"showHeaderSeparator\":true,\"showZero\":true}",
+        x: 24,
         y: 0,
         w: 12,
         h: 12,
@@ -48,10 +48,10 @@ export const w_fin_4 = Record({
     data: {
         canvas: 'b2b1dfeacd4641798f0e30588ce6ae8c',
         component: 'd24d53f60350de7a652caf3188a46ed2',
-        component_props: "{\"applyDateRange\":false,\"bareBorder\":false,\"colorConfig\":{\"type\":\"default\"},\"configVersion\":\"23.0.0-ci-SNAPSHOT\",\"dataSources\":[{\"allowRealTime\":true,\"dataCategories\":[\"trend\",\"group\",\"simple\"],\"filterQuery\":\"statusINsubmitted,under_review,approved_for_payout^EQ\",\"id\":\"ds_Refund_Requests\",\"isDatabaseView\":false,\"preferredVisualizations\":[\"d24d53f60350de7a652caf3188a46ed2\"],\"sourceType\":\"table\",\"tableOrViewName\":\"x_2327324_konnect_refund_request\"}],\"enableDrilldown\":true,\"followFilters\":true,\"headerTitle\":\"Refund Requests\",\"metrics\":[{\"aggregateFunction\":\"COUNT\",\"axisId\":\"primary\",\"dataSource\":\"ds_Refund_Requests\",\"id\":\"m_Refund_Requests\",\"numberFormat\":{\"customFormat\":false}}],\"showBorder\":true,\"showHeader\":true,\"showHeaderSeparator\":true,\"showZero\":true}",
-        x: 30,
+        component_props: "{\"applyDateRange\":false,\"bareBorder\":false,\"colorConfig\":{\"type\":\"default\"},\"configVersion\":\"23.0.0-ci-SNAPSHOT\",\"dataSources\":[{\"allowRealTime\":true,\"dataCategories\":[\"trend\",\"group\",\"simple\"],\"filterQuery\":\"statusINdraft,reviewed,approved^EQ\",\"id\":\"ds_Pending_Settlement_Batches\",\"isDatabaseView\":false,\"preferredVisualizations\":[\"d24d53f60350de7a652caf3188a46ed2\"],\"sourceType\":\"table\",\"tableOrViewName\":\"x_2327324_konnect_settlement\"}],\"enableDrilldown\":true,\"followFilters\":true,\"headerTitle\":\"Pending Settlement Batches\",\"metrics\":[{\"aggregateFunction\":\"COUNT\",\"axisId\":\"primary\",\"dataSource\":\"ds_Pending_Settlement_Batches\",\"id\":\"m_Pending_Settlement_Batches\",\"numberFormat\":{\"customFormat\":false}}],\"showBorder\":true,\"showHeader\":true,\"showHeaderSeparator\":true,\"showZero\":true}",
+        x: 36,
         y: 0,
-        w: 9,
+        w: 12,
         h: 12,
     },
 })
@@ -61,12 +61,12 @@ export const w_fin_5 = Record({
     table: 'par_dashboard_widget',
     data: {
         canvas: 'b2b1dfeacd4641798f0e30588ce6ae8c',
-        component: 'd24d53f60350de7a652caf3188a46ed2',
-        component_props: "{\"applyDateRange\":false,\"bareBorder\":false,\"colorConfig\":{\"type\":\"default\"},\"configVersion\":\"23.0.0-ci-SNAPSHOT\",\"dataSources\":[{\"allowRealTime\":true,\"dataCategories\":[\"trend\",\"group\",\"simple\"],\"filterQuery\":\"statusINdraft,reviewed,approved^EQ\",\"id\":\"ds_Settlement_Requests\",\"isDatabaseView\":false,\"preferredVisualizations\":[\"d24d53f60350de7a652caf3188a46ed2\"],\"sourceType\":\"table\",\"tableOrViewName\":\"x_2327324_konnect_settlement\"}],\"enableDrilldown\":true,\"followFilters\":true,\"headerTitle\":\"Settlement Requests\",\"metrics\":[{\"aggregateFunction\":\"COUNT\",\"axisId\":\"primary\",\"dataSource\":\"ds_Settlement_Requests\",\"id\":\"m_Settlement_Requests\",\"numberFormat\":{\"customFormat\":false}}],\"showBorder\":true,\"showHeader\":true,\"showHeaderSeparator\":true,\"showZero\":true}",
-        x: 39,
-        y: 0,
-        w: 9,
-        h: 12,
+        component: 'a2b0596cec6b9d49dd1ff9bf76b5084b',
+        component_props: "{\"applyDateRange\":false,\"bareBorder\":false,\"colorConfig\":{\"type\":\"default\"},\"configVersion\":\"23.0.0-ci-SNAPSHOT\",\"dataLabelsType\":\"value\",\"dataSources\":[{\"allowRealTime\":true,\"dataCategories\":[\"group\",\"simple\",\"trend\"],\"filterQuery\":\"\",\"id\":\"ds_Settlements_by_Status\",\"isDatabaseView\":false,\"preferredVisualizations\":[\"a2b0596cec6b9d49dd1ff9bf76b5084b\"],\"sourceType\":\"table\",\"tableOrViewName\":\"x_2327324_konnect_settlement\"}],\"enableDrilldown\":true,\"followFilters\":true,\"groupBy\":[{\"groupBy\":[{\"dataSource\":\"ds_Settlements_by_Status\",\"groupByField\":\"status\",\"isChoice\":true,\"isPaBucket\":false,\"isRange\":false}],\"maxNumberOfGroups\":12,\"numberOfGroupsBasedOn\":\"NO_OF_GROUP_BASED_ON_PER_METRIC\",\"showOthers\":true}],\"headerTitle\":\"Settlements by Status\",\"metrics\":[{\"aggregateFunction\":\"COUNT\",\"axisId\":\"primary\",\"dataSource\":\"ds_Settlements_by_Status\",\"id\":\"m_Settlements_by_Status\",\"numberFormat\":{\"customFormat\":false}}],\"showBorder\":true,\"showDataLabels\":true,\"showHeader\":true,\"showHeaderSeparator\":true,\"showRegister\":true,\"showRegisterValue\":true,\"sortBy\":\"value\",\"sortByOrder\":\"desc\"}",
+        x: 0,
+        y: 12,
+        w: 24,
+        h: 24,
     },
 })
 
@@ -75,9 +75,9 @@ export const w_fin_6 = Record({
     table: 'par_dashboard_widget',
     data: {
         canvas: 'b2b1dfeacd4641798f0e30588ce6ae8c',
-        component: 'a2b0596cec6b9d49dd1ff9bf76b5084b',
-        component_props: "{\"applyDateRange\":false,\"bareBorder\":false,\"colorConfig\":{\"type\":\"default\"},\"configVersion\":\"23.0.0-ci-SNAPSHOT\",\"dataLabelsType\":\"value\",\"dataSources\":[{\"allowRealTime\":true,\"dataCategories\":[\"group\",\"simple\",\"trend\"],\"filterQuery\":\"\",\"id\":\"ds_Payments_by_Verification_Status\",\"isDatabaseView\":false,\"preferredVisualizations\":[\"a2b0596cec6b9d49dd1ff9bf76b5084b\"],\"sourceType\":\"table\",\"tableOrViewName\":\"x_2327324_konnect_payment\"}],\"enableDrilldown\":true,\"followFilters\":true,\"groupBy\":[{\"groupBy\":[{\"dataSource\":\"ds_Payments_by_Verification_Status\",\"groupByField\":\"status\",\"isChoice\":true,\"isPaBucket\":false,\"isRange\":false}],\"maxNumberOfGroups\":12,\"numberOfGroupsBasedOn\":\"NO_OF_GROUP_BASED_ON_PER_METRIC\",\"showOthers\":true}],\"headerTitle\":\"Payments by Verification Status\",\"metrics\":[{\"aggregateFunction\":\"COUNT\",\"axisId\":\"primary\",\"dataSource\":\"ds_Payments_by_Verification_Status\",\"id\":\"m_Payments_by_Verification_Status\",\"numberFormat\":{\"customFormat\":false}}],\"showBorder\":true,\"showDataLabels\":true,\"showHeader\":true,\"showHeaderSeparator\":true,\"showRegister\":true,\"showRegisterValue\":true,\"sortBy\":\"value\",\"sortByOrder\":\"desc\"}",
-        x: 0,
+        component: '2b1c080881e05dc63b917044290b233f',
+        component_props: "{\"table\":\"x_2327324_konnect_wallet_ledger\",\"listTitle\":\"Gateway Top-Up Feed\",\"columns\":\"number,wallet,participant,event,amount,status,sys_created_on\",\"fixedQuery\":\"entry_type=top_up\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
+        x: 24,
         y: 12,
         w: 24,
         h: 24,
@@ -90,9 +90,9 @@ export const w_fin_7 = Record({
     data: {
         canvas: 'b2b1dfeacd4641798f0e30588ce6ae8c',
         component: '2b1c080881e05dc63b917044290b233f',
-        component_props: "{\"table\":\"x_2327324_konnect_payment\",\"listTitle\":\"Pending Payment Verification Queue\",\"columns\":\"number,type,participant,requested_amount,utr_reference,status\",\"fixedQuery\":\"statusINsubmitted,payment_proof_received,under_review\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
-        x: 24,
-        y: 12,
+        component_props: "{\"table\":\"x_2327324_konnect_settlement\",\"listTitle\":\"Vendor Settlement Queue\",\"columns\":\"number,batch_id,vendor,net_payable_amount,status\",\"fixedQuery\":\"statusINdraft,reviewed,approved\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
+        x: 0,
+        y: 36,
         w: 24,
         h: 24,
     },
@@ -104,21 +104,7 @@ export const w_fin_8 = Record({
     data: {
         canvas: 'b2b1dfeacd4641798f0e30588ce6ae8c',
         component: '2b1c080881e05dc63b917044290b233f',
-        component_props: "{\"table\":\"x_2327324_konnect_refund_request\",\"listTitle\":\"Pending Refund Requests\",\"columns\":\"number,participant,requested_amount,upi_id,status\",\"fixedQuery\":\"statusINsubmitted,under_review,approved_for_payout\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
-        x: 0,
-        y: 36,
-        w: 24,
-        h: 24,
-    },
-})
-
-export const w_fin_9 = Record({
-    $id: Now.ID['par_w_fin_9'],
-    table: 'par_dashboard_widget',
-    data: {
-        canvas: 'b2b1dfeacd4641798f0e30588ce6ae8c',
-        component: '2b1c080881e05dc63b917044290b233f',
-        component_props: "{\"table\":\"x_2327324_konnect_settlement\",\"listTitle\":\"Vendor Settlement Queue\",\"columns\":\"number,batch_id,vendor,net_payable_amount,status\",\"fixedQuery\":\"statusINdraft,reviewed,approved\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
+        component_props: "{\"table\":\"x_2327324_konnect_vendor_ledger\",\"listTitle\":\"Unsettled Vendor Credits\",\"columns\":\"number,vendor,event,credit_amount,status,sys_created_on\",\"fixedQuery\":\"status=unsettled\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
         x: 24,
         y: 36,
         w: 24,
@@ -133,7 +119,7 @@ export const perm_fin_1 = Record({
         dashboard: '155225d700a146af81444ee081623374',
         role: '754a6cdbfd7e4ce9b4882601c4b20bd8',
         can_read: true,
-        can_write: true,
+        can_write: false,
         can_share: false,
     },
 })
@@ -145,7 +131,7 @@ export const perm_fin_2 = Record({
         dashboard: '155225d700a146af81444ee081623374',
         role: 'd79e2a65d31043c0859847c2b6b91c93',
         can_read: true,
-        can_write: true,
+        can_write: false,
         can_share: false,
     },
 })
