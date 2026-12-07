@@ -100,34 +100,6 @@ export const participantListMenuConfig = UxListMenuConfig({
                 },
             ],
         },
-        {
-            $id: Now.ID['cat_part_reg_refund'],
-            title: 'Registration & Refunds',
-            active: true,
-            order: 400,
-            lists: [
-                {
-                    $id: Now.ID['list_part_reg'],
-                    title: 'My Registration',
-                    table: 'x_2327324_konnect_registration',
-                    active: true,
-                    order: 100,
-                    roles: 'x_2327324_konnect.participant,x_2327324_konnect.organizer_admin',
-                    columns: 'number,event,status,payment_reference,sys_created_on',
-                    applicabilities: [{ $id: Now.ID['app_list_part_reg'], applicability: participantWorkspaceApplicability, active: true, order: 100 }],
-                },
-                {
-                    $id: Now.ID['list_part_refunds'],
-                    title: 'My Refund Requests',
-                    table: 'x_2327324_konnect_refund_request',
-                    active: true,
-                    order: 200,
-                    roles: 'x_2327324_konnect.participant,x_2327324_konnect.organizer_admin',
-                    columns: 'number,event,requested_amount,upi_id,status,payout_reference',
-                    applicabilities: [{ $id: Now.ID['app_list_part_ref'], applicability: participantWorkspaceApplicability, active: true, order: 100 }],
-                },
-            ],
-        },
     ],
 })
 

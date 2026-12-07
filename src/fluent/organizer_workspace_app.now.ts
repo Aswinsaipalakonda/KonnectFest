@@ -198,16 +198,6 @@ export const organizerListMenuConfig = UxListMenuConfig({
                     columns: 'number,batch_id,vendor,event,total_credit_amount,net_payable_amount,status',
                     applicabilities: [{ $id: Now.ID['app_list_org_set'], applicability: organizerWorkspaceApplicability, active: true, order: 100 }],
                 },
-                {
-                    $id: Now.ID['list_org_refunds'],
-                    title: 'Refund Requests',
-                    table: 'x_2327324_konnect_refund_request',
-                    active: true,
-                    order: 400,
-                    roles: 'x_2327324_konnect.organizer_admin',
-                    columns: 'number,participant,event,requested_amount,status,payout_reference',
-                    applicabilities: [{ $id: Now.ID['app_list_org_ref'], applicability: organizerWorkspaceApplicability, active: true, order: 100 }],
-                },
             ],
         },
         {

@@ -97,49 +97,6 @@ export const x_2327324_konnect_participant = Table({
 })
 
 /**
- * 3. PARTICIPANT REGISTRATION TABLE
- * Initial event registration application record.
- */
-export const x_2327324_konnect_registration = Table({
-    name: 'x_2327324_konnect_registration',
-    label: 'KonnectFest Registration',
-    display: 'number',
-    autoNumber: {
-        prefix: 'REG',
-        number: 100000,
-        numberOfDigits: 7,
-    },
-    schema: {
-        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true, default: 'javascript:global.getNextObjNumberPadded();' }),
-        participant: ReferenceColumn({
-            label: 'Participant',
-            referenceTable: 'x_2327324_konnect_participant',
-            mandatory: true,
-        }),
-        event: ReferenceColumn({
-            label: 'Event',
-            referenceTable: 'x_2327324_konnect_event',
-            mandatory: true,
-        }),
-        requested_initial_amount: DecimalColumn({ label: 'Requested Initial Wallet Amount', scale: 2, readOnly: true }),
-        status: StringColumn({
-            label: 'Status',
-            maxLength: 30,
-            dropdown: 'dropdown_without_none',
-            choices: {
-                submitted: 'Submitted',
-                pending_verification: 'Pending Verification',
-                verified: 'Verified',
-                rejected: 'Rejected',
-            },
-            default: 'submitted',
-        }),
-        payment_reference: StringColumn({ label: 'Payment / UTR Reference', maxLength: 100 }),
-        verification_notes: StringColumn({ label: 'Verification Notes', maxLength: 500 }),
-    },
-})
-
-/**
  * 4. VENDOR TABLE
  * Authorized stall merchant participating in the festival.
  */
@@ -566,61 +523,6 @@ export const x_2327324_konnect_digital_coupon = Table({
  * 12. REFUND REQUEST TABLE
  * Post-event balance redemption requests submitted by participants.
  */
-export const x_2327324_konnect_refund_request = Table({
-    name: 'x_2327324_konnect_refund_request',
-    label: 'KonnectFest Refund Request',
-    display: 'number',
-    autoNumber: {
-        prefix: 'REF',
-        number: 100000,
-        numberOfDigits: 7,
-    },
-    schema: {
-        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true, default: 'javascript:global.getNextObjNumberPadded();' }),
-        participant: ReferenceColumn({
-            label: 'Participant',
-            referenceTable: 'x_2327324_konnect_participant',
-            mandatory: true,
-        }),
-        wallet: ReferenceColumn({
-            label: 'Wallet',
-            referenceTable: 'x_2327324_konnect_wallet',
-            mandatory: true,
-        }),
-        event: ReferenceColumn({
-            label: 'Event',
-            referenceTable: 'x_2327324_konnect_event',
-            mandatory: true,
-        }),
-        requested_amount: DecimalColumn({ label: 'Requested Amount (INR)', scale: 2, mandatory: true, readOnly: true }),
-        reserved_amount: DecimalColumn({ label: 'Reserved Amount (INR)', scale: 2 }),
-        status: StringColumn({
-            label: 'Status',
-            maxLength: 30,
-            dropdown: 'dropdown_without_none',
-            choices: {
-                submitted: 'Submitted',
-                under_review: 'Under Review',
-                approved_for_payout: 'Approved for Payout',
-                paid: 'Paid / Completed',
-                rejected: 'Rejected',
-            },
-            default: 'submitted',
-        }),
-        bank_account_holder: StringColumn({ label: 'Account Holder Name', maxLength: 100 }),
-        bank_account_number: StringColumn({ label: 'Bank Account Number', maxLength: 50 }),
-        bank_ifsc: StringColumn({ label: 'Bank IFSC Code', maxLength: 20 }),
-        upi_id: StringColumn({ label: 'Payout UPI ID', maxLength: 100 }),
-        financer_decision_by: ReferenceColumn({
-            label: 'Financer Decision By',
-            referenceTable: 'sys_user',
-        }),
-        payout_reference: StringColumn({ label: 'Bank Payout Reference / UTR', maxLength: 100 }),
-        payout_date: DateTimeColumn({ label: 'Payout Date' }),
-        notes: StringColumn({ label: 'Notes', maxLength: 255 }),
-    },
-})
-
 /**
  * 13. VENDOR SETTLEMENT TABLE
  * Aggregates vendor transactions into payout batches.

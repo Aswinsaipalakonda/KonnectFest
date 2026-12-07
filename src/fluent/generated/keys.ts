@@ -189,22 +189,27 @@ declare global {
                     app_list_fin_cred: {
                         table: 'sys_ux_applicability_m2m_list'
                         id: '14193ca59c6f45dc976fc7b9e648089f'
+                        deleted: true
                     }
                     app_list_fin_pendcred: {
                         table: 'sys_ux_applicability_m2m_list'
                         id: 'adb21e393d2f4be08a8c2803b12d2459'
+                        deleted: true
                     }
                     app_list_fin_refd: {
                         table: 'sys_ux_applicability_m2m_list'
                         id: 'b94d92b8c1e3464594217dd91885b43e'
+                        deleted: true
                     }
                     app_list_fin_refq: {
                         table: 'sys_ux_applicability_m2m_list'
                         id: 'd626adba33624e539b0c1078801fc4a8'
+                        deleted: true
                     }
                     app_list_fin_reg: {
                         table: 'sys_ux_applicability_m2m_list'
                         id: '41910884c7ff47c8bc8f883dd5301953'
+                        deleted: true
                     }
                     app_list_fin_setp: {
                         table: 'sys_ux_applicability_m2m_list'
@@ -217,6 +222,15 @@ declare global {
                     app_list_fin_topup: {
                         table: 'sys_ux_applicability_m2m_list'
                         id: '34fc73c255c64cf593b20ac2d925b109'
+                        deleted: true
+                    }
+                    app_list_fin_tx: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: '6de3cdbbef4c41e18c1c5b7e36c88779'
+                    }
+                    app_list_fin_vled: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: '619bd17a402a47168e6fdec859178291'
                     }
                     app_list_fin_vlun: {
                         table: 'sys_ux_applicability_m2m_list'
@@ -269,6 +283,7 @@ declare global {
                     app_list_org_ref: {
                         table: 'sys_ux_applicability_m2m_list'
                         id: 'b363bf4cb29a46098483e1b16cc0a238'
+                        deleted: true
                     }
                     app_list_org_set: {
                         table: 'sys_ux_applicability_m2m_list'
@@ -313,10 +328,12 @@ declare global {
                     app_list_part_ref: {
                         table: 'sys_ux_applicability_m2m_list'
                         id: '8734d24ae6424635b06769052b3f0013'
+                        deleted: true
                     }
                     app_list_part_reg: {
                         table: 'sys_ux_applicability_m2m_list'
                         id: 'e32aabc3897c4a6ea27b88aa3b4f3046'
+                        deleted: true
                     }
                     app_list_part_top: {
                         table: 'sys_ux_applicability_m2m_list'
@@ -518,14 +535,20 @@ declare global {
                     cat_fin_payments: {
                         table: 'sys_ux_list_category'
                         id: '6314c09465ac4f02bd58553bdcac5274'
+                        deleted: true
                     }
                     cat_fin_refunds: {
                         table: 'sys_ux_list_category'
                         id: '31b4238b8b654ec5b998db129e6f32f8'
+                        deleted: true
                     }
                     cat_fin_settlements: {
                         table: 'sys_ux_list_category'
                         id: 'd0fae30613ff4edda499849a89910346'
+                    }
+                    cat_fin_transactions: {
+                        table: 'sys_ux_list_category'
+                        id: '7d95eaeba1da4e628120b1553fd3c2ac'
                     }
                     cat_fin_wallets: {
                         table: 'sys_ux_list_category'
@@ -562,6 +585,7 @@ declare global {
                     cat_part_reg_refund: {
                         table: 'sys_ux_list_category'
                         id: '5c07f3fcb388431b92f545a139249f34'
+                        deleted: true
                     }
                     cat_part_tx: {
                         table: 'sys_ux_list_category'
@@ -619,22 +643,31 @@ declare global {
                     list_fin_credited: {
                         table: 'sys_ux_list'
                         id: 'c7d6e70f0e6149749b77ef40f93b2a79'
+                        deleted: true
                     }
                     list_fin_pending_credit: {
                         table: 'sys_ux_list'
                         id: '15df4c88b652440e970a925b93a69813'
+                        deleted: true
+                    }
+                    list_fin_purchase_tx: {
+                        table: 'sys_ux_list'
+                        id: 'f558cf10cbc04e9c9259d9f3dcb5defa'
                     }
                     list_fin_refund_done: {
                         table: 'sys_ux_list'
                         id: '117c8a78beb3429aad3736c52e336572'
+                        deleted: true
                     }
                     list_fin_refund_queue: {
                         table: 'sys_ux_list'
                         id: 'd9ce34417ef34aef8ac80cff391dfdb1'
+                        deleted: true
                     }
                     list_fin_reg_pending: {
                         table: 'sys_ux_list'
                         id: '9c607ee3c1064d99a396899dd3c75718'
+                        deleted: true
                     }
                     list_fin_set_paid: {
                         table: 'sys_ux_list'
@@ -647,6 +680,11 @@ declare global {
                     list_fin_topup_pending: {
                         table: 'sys_ux_list'
                         id: 'f08fc32f527d4a7399dd6dd651a3cc78'
+                        deleted: true
+                    }
+                    list_fin_vendor_ledger: {
+                        table: 'sys_ux_list'
+                        id: '56f94a576d044535b55f587a6ffefe00'
                     }
                     list_fin_vledger_unsettled: {
                         table: 'sys_ux_list'
@@ -699,6 +737,7 @@ declare global {
                     list_org_refunds: {
                         table: 'sys_ux_list'
                         id: '3b5b6d475f254fab8f7f22d2ef5857fa'
+                        deleted: true
                     }
                     list_org_settlements: {
                         table: 'sys_ux_list'
@@ -747,10 +786,12 @@ declare global {
                     list_part_refunds: {
                         table: 'sys_ux_list'
                         id: '9101ee4c56fa4683aa83e172a6986b0e'
+                        deleted: true
                     }
                     list_part_reg: {
                         table: 'sys_ux_list'
                         id: '8355a11faa974fb3ac337d9989042997'
+                        deleted: true
                     }
                     list_part_topups: {
                         table: 'sys_ux_list'
@@ -931,6 +972,7 @@ declare global {
                     notif_reg_submitted: {
                         table: 'sysevent_email_action'
                         id: 'a26ea6de36ee46ddbec9f850335db1c4'
+                        deleted: true
                     }
                     notif_settlement_paid: {
                         table: 'sysevent_email_action'
@@ -1323,26 +1365,32 @@ declare global {
                     sp_col_register: {
                         table: 'sp_column'
                         id: '9ee918ea411540b7b28c4928e0a75b80'
+                        deleted: true
                     }
                     sp_cont_register: {
                         table: 'sp_container'
                         id: '4a6b84c9b284496f85f52a09b20b6cb8'
+                        deleted: true
                     }
                     sp_inst_register: {
                         table: 'sp_instance'
                         id: '4d1a2e1038a5411bb43952e3e60b7e10'
+                        deleted: true
                     }
                     sp_portal_konnectfest: {
                         table: 'sp_portal'
                         id: '9026df353ac1416ab7ffb994cf6f50be'
+                        deleted: true
                     }
                     sp_row_register: {
                         table: 'sp_row'
                         id: '654a7ddce4e84530986f6abafdc7969b'
+                        deleted: true
                     }
                     sp_w_event_register: {
                         table: 'sp_widget'
                         id: '1bde0f1669c8481bbdf73853b01f0639'
+                        deleted: true
                     }
                     src_server_businessRules_ts: {
                         table: 'sys_module'
@@ -1901,6 +1949,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: '00817c7c35e84d49b5c1c2f6c6c6b81e'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'financer_decision_by'
@@ -2278,6 +2327,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: '05e9201deee54584a6a7181742f6ccf7'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_registration'
                             element: 'participant'
@@ -2604,6 +2654,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: '0b3072d5d37c4e1e94ae41591daa0fe8'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_registration'
                             element: 'event'
@@ -3306,6 +3357,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: '1516cdf731bc411198c8e15f5577d722'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'status'
@@ -3564,6 +3616,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: '1afffb5b644743c29d13a41ae57e5f2e'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'bank_account_holder'
@@ -3746,6 +3799,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: '1e540a3e065d401cae55648b74c5e8df'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'participant'
@@ -3783,6 +3837,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: '1f4d6287a5ec45758e9274cca09bc99b'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'number'
@@ -3817,6 +3872,7 @@ declare global {
                     {
                         table: 'sys_choice'
                         id: '203ea5992f1e4121b55d4497128366a5'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'status'
@@ -4311,6 +4367,7 @@ declare global {
                     {
                         table: 'sys_choice'
                         id: '2a0b6018cd8a4fb786d17d58356bd473'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_registration'
                             element: 'status'
@@ -4595,6 +4652,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: '30aab48b92644bb49d69a9cbe7612bb4'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'upi_id'
@@ -4898,6 +4956,7 @@ declare global {
                     {
                         table: 'sys_number'
                         id: '365ae3a4ac004f72999b45df5a1e99b9'
+                        deleted: true
                         key: {
                             category: 'x_2327324_konnect_registration'
                             prefix: 'REG'
@@ -5145,6 +5204,7 @@ declare global {
                     {
                         table: 'sys_db_object'
                         id: '3a6454fb910a468fb5045e63c638448b'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_registration'
                         }
@@ -5251,6 +5311,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: '3b535ca3f39346fe9fede2b80bc72cea'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'NULL'
@@ -5300,6 +5361,7 @@ declare global {
                     {
                         table: 'sys_choice_set'
                         id: '3bc8b2cdb2a64dee85c3a7c8df4c22e0'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'status'
@@ -5515,6 +5577,7 @@ declare global {
                     {
                         table: 'sys_ui_page'
                         id: '3e964297855f418282e0367e8419b6ab'
+                        deleted: true
                         key: {
                             endpoint: 'x_2327324_konnect_participant_portal.do'
                         }
@@ -5743,6 +5806,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: '415e994a08274f5596b23a75b74600b8'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_registration'
                             element: 'NULL'
@@ -5899,6 +5963,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: '43e97777725d49cba7e9dc4008b6784d'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'bank_account_number'
@@ -5995,6 +6060,7 @@ declare global {
                     {
                         table: 'sys_db_object'
                         id: '45c19174a1044f7997003c60b57858ee'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                         }
@@ -6131,6 +6197,7 @@ declare global {
                     {
                         table: 'ua_table_licensing_config'
                         id: '4718867f8ecf4db3aa0cdff9349efaaa'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                         }
@@ -6167,6 +6234,7 @@ declare global {
                     {
                         table: 'sp_page'
                         id: '474f53f3fca3464cb50f64be69210071'
+                        deleted: true
                         key: {
                             id: 'x_2327324_konnect-register'
                         }
@@ -6333,6 +6401,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: '4b5f8bad2b6d4dadbe2a9ee351063bc0'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'reserved_amount'
@@ -6470,6 +6539,7 @@ declare global {
                     {
                         table: 'sys_choice'
                         id: '4e072d81e3874af1a2d8db5779146907'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'status'
@@ -7039,6 +7109,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: '57c32767012c4afb99c9b7f727beb99a'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'payout_reference'
@@ -7135,6 +7206,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: '5ad0fdc1aee14be3a702e7f8dc3cf0f8'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'payout_date'
@@ -7308,6 +7380,7 @@ declare global {
                     {
                         table: 'sys_choice'
                         id: '5d6c9b27a8d643449923c87b71cd9d3d'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'status'
@@ -7319,6 +7392,7 @@ declare global {
                     {
                         table: 'sys_choice'
                         id: '5dd47b3f8d2547d993c8494221dd87e1'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_registration'
                             element: 'status'
@@ -7536,6 +7610,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: '609da7f626184ee691500b1527891f5f'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'reserved_amount'
@@ -7805,6 +7880,7 @@ declare global {
                     {
                         table: 'ua_table_licensing_config'
                         id: '63c3a9e202fe405abf1f03def1fe4f19'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_registration'
                         }
@@ -8145,6 +8221,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: '68db855e08fb49b7af7e3f562af28345'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_registration'
                             element: 'number'
@@ -8416,6 +8493,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: '6c564f9af1484accbf2513c28852fb9e'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'number'
@@ -8504,6 +8582,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: '6ddc52b5a50d4c66af1433a4a3587d54'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'bank_account_holder'
@@ -9054,6 +9133,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: '752f360e92e24b0bb3654114b43d27ab'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'requested_amount'
@@ -9070,6 +9150,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: '75cb266533ba4f1c8e747b57bbe2c943'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_registration'
                             element: 'number'
@@ -9428,6 +9509,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: '7bc5da5811cf42ce8022a5c4a10c1c47'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_registration'
                             element: 'payment_reference'
@@ -9668,6 +9750,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: '803ce76b4f0e4e32ba593ae76a852093'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'payout_date'
@@ -9709,6 +9792,7 @@ declare global {
                     {
                         table: 'sys_ui_page'
                         id: '809e2c7dae8c41da8056e5eddf22f612'
+                        deleted: true
                         key: {
                             endpoint: 'x_2327324_konnect_vendor_workspace.do'
                         }
@@ -10117,6 +10201,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: '87c7c5e634b14368a50ce72f0ffc3bf1'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'bank_account_number'
@@ -10134,6 +10219,7 @@ declare global {
                     {
                         table: 'sys_ui_page'
                         id: '87ff5aaef0044a8cb498b8b66d4dc4ba'
+                        deleted: true
                         key: {
                             endpoint: 'x_2327324_konnect_register.do'
                         }
@@ -10303,6 +10389,7 @@ declare global {
                     {
                         table: 'sys_choice'
                         id: '8abfe3c668cd4f35b859df8782683aae'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_registration'
                             element: 'status'
@@ -10403,6 +10490,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: '8c086de3f4c34cadb59e079355078131'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_registration'
                             element: 'status'
@@ -10595,6 +10683,7 @@ declare global {
                     {
                         table: 'sys_ui_page'
                         id: '8eb668d4332c45fd8584c74e47071afd'
+                        deleted: true
                         key: {
                             endpoint: 'x_2327324_konnect_financer_workspace.do'
                         }
@@ -11415,6 +11504,7 @@ declare global {
                     {
                         table: 'sys_choice'
                         id: '9a717e334147475f9ac2fb55d23aeb96'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_registration'
                             element: 'status'
@@ -11524,6 +11614,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: '9b39ad26817e48c3886cb7aed21931ce'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_registration'
                             element: 'requested_initial_amount'
@@ -12037,6 +12128,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: 'a18e5db8b1304765b83accaa4dbfb721'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'payout_reference'
@@ -12471,6 +12563,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: 'a80954ff513049f3b0910f2b2a72166f'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_registration'
                             element: 'verification_notes'
@@ -12825,6 +12918,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: 'ada13affb1434a1fb80a243e12fbe786'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_registration'
                             element: 'NULL'
@@ -12855,6 +12949,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: 'af3a75b179374b8fbf9030b13e82b9d6'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'notes'
@@ -12919,6 +13014,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: 'b088fa31c2dc408ea53f787778983cac'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'financer_decision_by'
@@ -13341,6 +13437,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: 'b6ad99455ed541509bcb8c023c6027ab'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'bank_ifsc'
@@ -13397,6 +13494,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: 'b72a021e0ada40feb1a0dd7367ddbdad'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_registration'
                             element: 'status'
@@ -13873,6 +13971,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: 'bf40073f0e324672bfbe89fcfe18d452'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_registration'
                             element: 'payment_reference'
@@ -14187,6 +14286,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: 'c2e006cb04f44c2db3a453c7a4caf218'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'event'
@@ -14312,6 +14412,7 @@ declare global {
                     {
                         table: 'sys_choice'
                         id: 'c670ea5a075b424c813a53fce849dc4d'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'status'
@@ -14853,6 +14954,7 @@ declare global {
                     {
                         table: 'sys_ui_page'
                         id: 'cdfe558a45f047908df91ce94b40eeba'
+                        deleted: true
                         key: {
                             endpoint: 'x_2327324_konnect_organizer_dashboard.do'
                         }
@@ -14896,6 +14998,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: 'ce59d1359e2946cea7eff6c2c39d091d'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'upi_id'
@@ -15002,6 +15105,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: 'd14a5cd64b5947f2b0da4dcfde00230c'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'event'
@@ -15055,6 +15159,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: 'd1e5de043ad6424cb8df1749519c2a41'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'notes'
@@ -15186,6 +15291,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: 'd42064fd5ee741149ecaa734068590ad'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'wallet'
@@ -15325,6 +15431,7 @@ declare global {
                     {
                         table: 'sys_choice_set'
                         id: 'd64f5422ad1f4ed0a5eedb527761c3e3'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_registration'
                             element: 'status'
@@ -15364,6 +15471,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: 'd6ca270d7edf46e899db6b639582de1f'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_registration'
                             element: 'requested_initial_amount'
@@ -15426,6 +15534,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: 'd74e1270434945c4b4ebcbcf281ecf56'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'NULL'
@@ -15453,6 +15562,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: 'd7ab84162331482d98b645d165820b72'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_registration'
                             element: 'participant'
@@ -15702,6 +15812,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: 'dbd01d3161e047b1ba05848e7fdeae39'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'wallet'
@@ -15823,6 +15934,7 @@ declare global {
                     {
                         table: 'sys_number'
                         id: 'dd53b2311a29484e872b246fd4786874'
+                        deleted: true
                         key: {
                             category: 'x_2327324_konnect_refund_request'
                             prefix: 'REF'
@@ -16108,6 +16220,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: 'e28b7cc7433e438db0053384527620de'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'participant'
@@ -16268,6 +16381,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: 'e493856df18f49efa7dc10ed571c8d84'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'bank_ifsc'
@@ -16373,6 +16487,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: 'e71654cf00ce463b8267eded4b117c4f'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_registration'
                             element: 'verification_notes'
@@ -16509,6 +16624,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: 'e9f55cf9153a49ca95f132f5616f6139'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_registration'
                             element: 'event'
@@ -16649,6 +16765,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: 'ebbbf449218d4fb788d8981e7def911a'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'requested_amount'
@@ -16692,6 +16809,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: 'eceb20e77dcc48d180af2855ce94ff1a'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'status'
@@ -16934,6 +17052,7 @@ declare global {
                     {
                         table: 'sys_choice'
                         id: 'f1915dbeba454a9c80cdf9f27d661627'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'status'
