@@ -161,24 +161,41 @@ KonnectFestOrganizerAPI.prototype = Object.extendsObject(global.AbstractAjaxProc
         var eventId = partGr.getValue('event');
         var email = (partGr.getValue('email') || '').trim().toLowerCase();
         var userSysId = partGr.getValue('sys_user');
-        var tempPassword = '';
+        var tempPassword = 'KF@' + Math.floor(100000 + Math.random() * 900000);
 
-        if (!userSysId && email) {
+        if (email) {
             var uGr = new GlideRecord('sys_user');
-            uGr.addQuery('email', email);
-            uGr.query();
-            if (uGr.next()) {
-                userSysId = uGr.getUniqueValue();
+            if (userSysId && uGr.get(userSysId)) {
+                if (st !== 'active') {
+                    uGr.setValue('user_password', tempPassword);
+                    uGr.setValue('password_needs_reset', false);
+                    uGr.update();
+                } else {
+                    tempPassword = 'Use your existing KonnectFest password';
+                }
             } else {
-                tempPassword = 'KF@' + Math.floor(100000 + Math.random() * 900000);
-                uGr.initialize();
-                uGr.setValue('user_name', email);
-                uGr.setValue('email', email);
-                uGr.setValue('first_name', partGr.getValue('name') || 'Participant');
-                uGr.setValue('user_password', tempPassword);
-                uGr.setValue('password_needs_reset', true);
-                uGr.setValue('active', true);
-                userSysId = uGr.insert();
+                uGr.addQuery('email', email);
+                uGr.query();
+                if (uGr.next()) {
+                    userSysId = uGr.getUniqueValue();
+                    if (st !== 'active') {
+                        uGr.setValue('user_password', tempPassword);
+                        uGr.setValue('password_needs_reset', false);
+                        uGr.update();
+                    } else {
+                        tempPassword = 'Use your existing KonnectFest password';
+                    }
+                } else {
+                    uGr.initialize();
+                    uGr.setValue('user_name', email);
+                    uGr.setValue('email', email);
+                    uGr.setValue('first_name', partGr.getValue('name') || 'Participant');
+                    uGr.setValue('user_password', tempPassword);
+                    uGr.setValue('password_needs_reset', false);
+                    uGr.setValue('time_zone', 'Asia/Calcutta');
+                    uGr.setValue('active', true);
+                    userSysId = uGr.insert();
+                }
             }
             if (userSysId) {
                 var roleGr = new GlideRecord('sys_user_role');
@@ -196,6 +213,20 @@ KonnectFestOrganizerAPI.prototype = Object.extendsObject(global.AbstractAjaxProc
                         hrGr.insert();
                     }
                 }
+                var prefGr = new GlideRecord('sys_user_preference');
+                prefGr.addQuery('user', userSysId);
+                prefGr.addQuery('name', 'my_home_navigation_page');
+                prefGr.query();
+                if (!prefGr.next()) {
+                    prefGr.initialize();
+                    prefGr.setValue('user', userSysId);
+                    prefGr.setValue('name', 'my_home_navigation_page');
+                    prefGr.setValue('type', 'string');
+                }
+                prefGr.setValue('value', '/x/2327324/konnectfest-participant/home');
+                if (prefGr.isNewRecord()) prefGr.insert();
+                else prefGr.update();
+
                 partGr.setValue('sys_user', userSysId);
             }
         }
