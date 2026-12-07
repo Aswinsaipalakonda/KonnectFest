@@ -283,10 +283,12 @@ declare global {
                     app_list_org_pendp: {
                         table: 'sys_ux_applicability_m2m_list'
                         id: 'af9f7da143264f09aee1f45994cbca5e'
+                        deleted: true
                     }
                     app_list_org_pendv: {
                         table: 'sys_ux_applicability_m2m_list'
                         id: '326526c427a048bc954dd2a1fc913716'
+                        deleted: true
                     }
                     app_list_org_ref: {
                         table: 'sys_ux_applicability_m2m_list'
@@ -300,6 +302,7 @@ declare global {
                     app_list_org_stalls: {
                         table: 'sys_ux_applicability_m2m_list'
                         id: '2d8ff7ef874d43c48ae562e685a8de31'
+                        deleted: true
                     }
                     app_list_org_tx: {
                         table: 'sys_ux_applicability_m2m_list'
@@ -737,10 +740,12 @@ declare global {
                     list_org_pending_part: {
                         table: 'sys_ux_list'
                         id: '4e2919b5345f400eb81ccc2c100ae21c'
+                        deleted: true
                     }
                     list_org_pending_vendors: {
                         table: 'sys_ux_list'
                         id: 'b02243544243454e99381d98af9f644b'
+                        deleted: true
                     }
                     list_org_refunds: {
                         table: 'sys_ux_list'
@@ -754,6 +759,7 @@ declare global {
                     list_org_stalls: {
                         table: 'sys_ux_list'
                         id: '5747a98a007943918c8caa15e46b7aa0'
+                        deleted: true
                     }
                     list_org_transactions: {
                         table: 'sys_ux_list'
@@ -1519,6 +1525,10 @@ declare global {
                     ua_org_close_event: {
                         table: 'sys_ui_action'
                         id: 'f5aa0fc6a4644419a12a11a610517894'
+                    }
+                    ua_org_import_participants: {
+                        table: 'sys_ui_action'
+                        id: '738a4ea358614702bc040358dcf7041e'
                     }
                     ua_org_init_wallet: {
                         table: 'sys_ui_action'
@@ -3410,6 +3420,19 @@ declare global {
                             name: 'x_495021_konnect_vendor'
                             element: 'status'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: '15984fb1184c4fb296467a88163c6d0c'
+                        key: {
+                            sys_ui_action: '738a4ea358614702bc040358dcf7041e'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
                         }
                     },
                     {
