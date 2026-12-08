@@ -11,7 +11,7 @@ export const notifRegistrationApproved = Record({
         name: 'KonnectFest - Registration Approved & Access PIN',
         collection: 'x_2327324_konnect_participant',
         category: '03cd510fc3658610c1a4be2bb00131c8',
-        active: true,
+        active: false,
         action_insert: false,
         action_update: true,
         condition: 'statusCHANGESTOactive^ORstatusCHANGESTOverified',
