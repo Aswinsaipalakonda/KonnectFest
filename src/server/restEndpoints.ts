@@ -3176,7 +3176,6 @@ export function handleVendorMenuGet(request: any, response: any) {
         const vendorSysId = getQueryParam(request, 'vendor_sys_id')
         const venGr = new GlideRecord('x_2327324_konnect_vendor')
         let items: any[] = []
-        let hasSavedCatalog = false
         if (vendorSysId && venGr.get(vendorSysId)) {
             const catalogStr = venGr.getValue('menu_catalog_json')
             if (catalogStr !== null && catalogStr !== undefined && catalogStr !== '') {
@@ -3184,21 +3183,9 @@ export function handleVendorMenuGet(request: any, response: any) {
                     const parsed = JSON.parse(catalogStr)
                     if (Array.isArray(parsed)) {
                         items = parsed
-                        hasSavedCatalog = true
                     }
                 } catch (e) {}
             }
-        }
-        if (!hasSavedCatalog) {
-            // Default rich catalog for initial POS setup only (when menu_catalog_json is empty)
-            items = [
-                { id: 'item_1', name: 'Veg Supreme Burger', price: 120, category: 'Food', icon: '🍔' },
-                { id: 'item_2', name: 'Cheese Burst Pizza (Slice)', price: 150, category: 'Food', icon: '🍕' },
-                { id: 'item_3', name: 'Cold Brew Coffee', price: 90, category: 'Beverages', icon: '☕' },
-                { id: 'item_4', name: 'Crispy Fries with Dip', price: 80, category: 'Sides', icon: '🍟' },
-                { id: 'item_5', name: 'Fresh Fruit Mocktail', price: 110, category: 'Beverages', icon: '🍹' },
-                { id: 'item_6', name: 'Festival Commemorative Tee', price: 350, category: 'Merchandise', icon: '👕' },
-            ]
         }
         response.setStatus(200)
         response.setBody({ success: true, items })
