@@ -2710,16 +2710,73 @@ export function handleParticipantDashboard(request: any, response: any) {
 export function handleConfirmPurchase(request: any, response: any) {
     try {
         const body = request.body.data || {}
-        const transactionSysId = body.transaction_sys_id
-        const participantSysId = body.participant_sys_id
+        let transactionSysId = body.transaction_sys_id || ''
+        let participantSysId = body.participant_sys_id || ''
+        const qrToken = (body.qr_token || '').trim()
+
+        let txEventSysId = ''
+        if (!transactionSysId && qrToken) {
+            const txLookup = new GlideRecord('x_2327324_konnect_purchase_tx')
+            txLookup.addQuery('qr_token', qrToken)
+            txLookup.query()
+            if (txLookup.next()) {
+                transactionSysId = txLookup.getUniqueValue()
+                txEventSysId = txLookup.getValue('event') || ''
+            }
+        } else if (transactionSysId) {
+            const txLookup = new GlideRecord('x_2327324_konnect_purchase_tx')
+            if (txLookup.get(transactionSysId)) {
+                txEventSysId = txLookup.getValue('event') || ''
+            }
+        }
+
+        if (!participantSysId) {
+            const uid = gs.getUserID()
+            const partGr = new GlideRecord('x_2327324_konnect_participant')
+            partGr.addQuery('sys_user', uid)
+            if (txEventSysId) {
+                partGr.addQuery('event', txEventSysId)
+            }
+            partGr.orderByDesc('sys_created_on')
+            partGr.query()
+            if (partGr.next()) {
+                participantSysId = partGr.getUniqueValue()
+            } else {
+                const walGr = new GlideRecord('x_2327324_konnect_wallet')
+                walGr.addQuery('participant.sys_user', uid)
+                walGr.addQuery('status', 'active')
+                if (txEventSysId) {
+                    walGr.addQuery('event', txEventSysId)
+                }
+                walGr.orderByDesc('sys_created_on')
+                walGr.query()
+                if (walGr.next()) {
+                    participantSysId = walGr.getValue('participant') || ''
+                }
+            }
+        }
 
         if (!transactionSysId || !participantSysId) {
             response.setStatus(400)
-            response.setBody({ success: false, message: 'Transaction ID and Participant ID are required.' })
+            response.setBody({
+                success: false,
+                message: !transactionSysId
+                    ? 'Invalid or unknown QR transaction.'
+                    : 'No active participant profile found for your account.',
+            })
             return
         }
 
-        const result = KonnectFestWalletService.confirmPurchaseTransaction(transactionSysId, participantSysId)
+        const result: any = KonnectFestWalletService.confirmPurchaseTransaction(transactionSysId, participantSysId)
+        if (result.success) {
+            result.newBalance = result.availableBalance
+            if (result.couponSysId) {
+                const coupGr = new GlideRecord('x_2327324_konnect_digital_coupon')
+                if (coupGr.get(result.couponSysId)) {
+                    result.couponCode = coupGr.getValue('coupon_id') || result.couponSysId
+                }
+            }
+        }
 
         response.setStatus(result.success ? 200 : 422)
         response.setBody(result)
