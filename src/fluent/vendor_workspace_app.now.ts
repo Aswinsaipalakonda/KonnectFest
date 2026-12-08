@@ -65,7 +65,7 @@ export const vendorListMenuConfig = UxListMenuConfig({
                     table: 'x_2327324_konnect_vendor_stall',
                     active: true,
                     order: 100,
-                    columns: 'number,name,vendor,event,active',
+                    columns: 'stall_code,stall_name,vendor,event,location_notes',
                     applicabilities: [{ $id: Now.ID['app_list_ven_stall'], applicability: vendorWorkspaceApplicability, active: true, order: 100 }],
                 },
             ],
