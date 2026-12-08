@@ -528,7 +528,7 @@ export const w_part_8 = Record({
     data: {
         canvas: 'd6fb86aeb4044875baf1a7c6a23fbba2',
         component: '2b1c080881e05dc63b917044290b233f',
-        component_props: "{\"table\":\"x_2327324_konnect_digital_coupon\",\"listTitle\":\"My Digital Coupons / Receipts\",\"columns\":\"coupon_code,vendor,item_name,value,status,issued_at\",\"fixedQuery\":\"\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
+        component_props: "{\"table\":\"x_2327324_konnect_digital_coupon\",\"listTitle\":\"My Digital Coupons / Receipts\",\"columns\":\"coupon_id,vendor,item_description,value,status,issued_at\",\"fixedQuery\":\"\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
         x: 24,
         y: 36,
         w: 24,

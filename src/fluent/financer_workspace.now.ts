@@ -125,7 +125,7 @@ export const financerListMenuConfig = UxListMenuConfig({
                     active: true,
                     order: 400,
                     condition: 'statusINactive,approved',
-                    columns: 'number,name,event,stall_category,status',
+                    columns: 'number,name,event,category,status',
                     applicabilities: [{ $id: Now.ID['app_list_fin_vend'], applicability: financerWorkspaceApplicability, active: true, order: 100 }],
                 },
             ],

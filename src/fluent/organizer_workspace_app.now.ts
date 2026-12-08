@@ -153,7 +153,7 @@ export const organizerListMenuConfig = UxListMenuConfig({
                     active: true,
                     order: 200,
                     roles: 'x_2327324_konnect.organizer_admin',
-                    columns: 'coupon_code,participant,vendor,item_name,value,status,issued_at',
+                    columns: 'coupon_id,participant,vendor,item_description,value,status,issued_at',
                     applicabilities: [{ $id: Now.ID['app_list_org_coup'], applicability: organizerWorkspaceApplicability, active: true, order: 100 }],
                 },
                 {

@@ -100,7 +100,7 @@ export const participantListMenuConfig = UxListMenuConfig({
                     order: 100,
                     roles: 'x_2327324_konnect.participant',
                     condition: 'participant.sys_user=javascript:gs.getUserID()',
-                    columns: 'coupon_code,vendor,item_name,value,status,issued_at',
+                    columns: 'coupon_id,vendor,item_description,value,status,issued_at',
                     applicabilities: [{ $id: Now.ID['app_list_part_coup'], applicability: participantWorkspaceApplicability, active: true, order: 100 }],
                 },
             ],
