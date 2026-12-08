@@ -3114,53 +3114,79 @@ export function handleParticipantChangePassword(request: any, response: any) {
 /**
  * 7. VENDOR: Point-of-Sale (POS) Menu Catalog Management
  */
-export function handleVendorMenu(request: any, response: any) {
+export function handleVendorMenuGet(request: any, response: any) {
     try {
-        const method = request.httpMethod || 'GET'
-        if (method === 'GET') {
-            const vendorSysId = getQueryParam(request, 'vendor_sys_id')
-            const venGr = new GlideRecord('x_2327324_konnect_vendor')
-            let items: any[] = []
-            if (vendorSysId && venGr.get(vendorSysId)) {
-                const catalogStr = venGr.getValue('menu_catalog_json')
-                if (catalogStr) {
-                    try { items = JSON.parse(catalogStr); } catch(e) {}
-                }
+        const vendorSysId = getQueryParam(request, 'vendor_sys_id')
+        const venGr = new GlideRecord('x_2327324_konnect_vendor')
+        let items: any[] = []
+        let hasSavedCatalog = false
+        if (vendorSysId && venGr.get(vendorSysId)) {
+            const catalogStr = venGr.getValue('menu_catalog_json')
+            if (catalogStr !== null && catalogStr !== undefined && catalogStr !== '') {
+                try {
+                    const parsed = JSON.parse(catalogStr)
+                    if (Array.isArray(parsed)) {
+                        items = parsed
+                        hasSavedCatalog = true
+                    }
+                } catch (e) {}
             }
-            if (items.length === 0) {
-                // Default rich catalog for instant POS capability
-                items = [
-                    { id: 'item_1', name: 'Veg Supreme Burger', price: 120, category: 'Food', icon: '🍔' },
-                    { id: 'item_2', name: 'Cheese Burst Pizza (Slice)', price: 150, category: 'Food', icon: '🍕' },
-                    { id: 'item_3', name: 'Cold Brew Coffee', price: 90, category: 'Beverages', icon: '☕' },
-                    { id: 'item_4', name: 'Crispy Fries with Dip', price: 80, category: 'Sides', icon: '🍟' },
-                    { id: 'item_5', name: 'Fresh Fruit Mocktail', price: 110, category: 'Beverages', icon: '🍹' },
-                    { id: 'item_6', name: 'Festival Commemorative Tee', price: 350, category: 'Merchandise', icon: '👕' }
-                ]
-            }
-            response.setStatus(200)
-            response.setBody({ success: true, items })
-            return
         }
-
-        if (method === 'POST') {
-            const body = request.body.data || {}
-            const vendorSysId = body.vendor_sys_id
-            const items = body.items || []
-
-            const venGr = new GlideRecord('x_2327324_konnect_vendor')
-            if (vendorSysId && venGr.get(vendorSysId)) {
-                venGr.setValue('menu_catalog_json', JSON.stringify(items))
-                venGr.update()
-            }
-            response.setStatus(200)
-            response.setBody({ success: true, message: 'POS Menu items saved successfully!', items })
-            return
+        if (!hasSavedCatalog) {
+            // Default rich catalog for initial POS setup only (when menu_catalog_json is empty)
+            items = [
+                { id: 'item_1', name: 'Veg Supreme Burger', price: 120, category: 'Food', icon: '🍔' },
+                { id: 'item_2', name: 'Cheese Burst Pizza (Slice)', price: 150, category: 'Food', icon: '🍕' },
+                { id: 'item_3', name: 'Cold Brew Coffee', price: 90, category: 'Beverages', icon: '☕' },
+                { id: 'item_4', name: 'Crispy Fries with Dip', price: 80, category: 'Sides', icon: '🍟' },
+                { id: 'item_5', name: 'Fresh Fruit Mocktail', price: 110, category: 'Beverages', icon: '🍹' },
+                { id: 'item_6', name: 'Festival Commemorative Tee', price: 350, category: 'Merchandise', icon: '👕' },
+            ]
         }
-    } catch(e: any) {
+        response.setStatus(200)
+        response.setBody({ success: true, items })
+    } catch (e: any) {
         response.setStatus(500)
         response.setBody({ success: false, message: e.message || 'Menu error' })
     }
+}
+
+export function handleVendorMenuSave(request: any, response: any) {
+    try {
+        const body = (request.body && request.body.data) ? request.body.data : {}
+        const vendorSysId = body.vendor_sys_id
+        const items = Array.isArray(body.items) ? body.items : []
+
+        if (!vendorSysId) {
+            response.setStatus(400)
+            response.setBody({ success: false, message: 'vendor_sys_id is required.' })
+            return
+        }
+
+        const venGr = new GlideRecord('x_2327324_konnect_vendor')
+        if (!venGr.get(vendorSysId)) {
+            response.setStatus(404)
+            response.setBody({ success: false, message: 'Vendor not found.' })
+            return
+        }
+
+        venGr.setValue('menu_catalog_json', JSON.stringify(items))
+        venGr.update()
+        response.setStatus(200)
+        response.setBody({ success: true, message: 'POS Menu items saved successfully!', items })
+    } catch (e: any) {
+        response.setStatus(500)
+        response.setBody({ success: false, message: e.message || 'Menu error' })
+    }
+}
+
+export function handleVendorMenu(request: any, response: any) {
+    const bodyData = request.body && request.body.data ? request.body.data : null
+    if (bodyData && (bodyData.vendor_sys_id || Array.isArray(bodyData.items))) {
+        handleVendorMenuSave(request, response)
+        return
+    }
+    handleVendorMenuGet(request, response)
 }
 
 /**

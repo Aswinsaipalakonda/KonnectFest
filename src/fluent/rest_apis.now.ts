@@ -12,7 +12,8 @@ import {
     handleTopUpRequest,
     handleVendorDashboard,
     handleVendorCreateQR,
-    handleVendorMenu,
+    handleVendorMenuGet,
+    handleVendorMenuSave,
     handleVendorPosGenerateQR,
     handleVendorAnalytics,
     handleGetQRDetails,
@@ -305,7 +306,7 @@ export const konnectfestApi = RestApi({
             authorization: false,
             internalRole: false,
             enforceAcl: [],
-            script: handleVendorMenu,
+            script: handleVendorMenuGet,
             shortDescription: 'Fetch vendor POS selling items catalog',
         },
         {
@@ -318,7 +319,7 @@ export const konnectfestApi = RestApi({
             authorization: false,
             internalRole: false,
             enforceAcl: [],
-            script: handleVendorMenu,
+            script: handleVendorMenuSave,
             shortDescription: 'Save vendor POS selling items catalog',
         },
         {
