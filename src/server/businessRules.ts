@@ -139,21 +139,21 @@ export function guardPurchaseTxState(current: GlideRecord, previous: GlideRecord
     const prevStatus = previous ? previous.getValue('status') : ''
     const nextStatus = current.getValue('status')
 
-    // Block re-completing an already completed transaction (idempotency)
-    if (prevStatus === 'completed' && nextStatus === 'completed') {
+    // Block re-completing an already succeeded transaction (idempotency)
+    if (prevStatus === 'success' && nextStatus === 'success') {
         gs.addErrorMessage('Duplicate redemption blocked: This QR transaction has already been redeemed.')
         current.setAbortAction(true)
         return
     }
 
-    // Check QR expiry when transitioning to completed
-    if (prevStatus !== 'completed' && nextStatus === 'completed') {
+    // Check QR expiry when transitioning to success
+    if (prevStatus !== 'success' && nextStatus === 'success') {
         const expStr = current.getValue('qr_expires_at')
         if (expStr) {
             const expTime = new GlideDateTime(expStr).getNumericValue()
             const nowTime = new GlideDateTime().getNumericValue()
             if (nowTime > expTime) {
-                gs.addErrorMessage('QR token has expired. Please ask the vendor to generate a fresh 120s QR.')
+                gs.addErrorMessage('QR token has expired. Please ask the vendor to generate a fresh QR.')
                 current.setAbortAction(true)
                 return
             }

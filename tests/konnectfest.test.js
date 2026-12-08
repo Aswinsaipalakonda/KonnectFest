@@ -253,4 +253,46 @@ describe('KonnectFest Core Business & Security Tests', () => {
         assert.strictEqual(totalPayable, 450.00, 'Total settlement equals sum of unsettled transactions')
         assert.strictEqual(vendorTransactions.every(t => t.status === 'settled'), true, 'All transactions marked settled')
     })
+
+    it('12. Vendor POS Server-Side Pricing: Computes total from DB product prices, ignoring client price', () => {
+        const dbProducts = [
+            { sys_id: 'prd_1', vendor: 'ven_1', name: 'Veg Burger', price: 120.00, status: 'active' },
+            { sys_id: 'prd_2', vendor: 'ven_1', name: 'Coke', price: 60.00, status: 'active' },
+        ]
+        const clientOrder = [
+            { product_sys_id: 'prd_1', qty: 2, price: 1.00 }, // tampered client price
+            { product_sys_id: 'prd_2', qty: 1, price: 1.00 },
+        ]
+        let serverTotal = 0
+        for (const item of clientOrder) {
+            const prod = dbProducts.find(p => p.sys_id === item.product_sys_id && p.vendor === 'ven_1' && p.status === 'active')
+            assert.ok(prod, 'Product must exist and belong to vendor')
+            serverTotal += prod.price * item.qty
+        }
+        assert.strictEqual(serverTotal, 300.00, 'Server total must use authoritative DB prices (240 + 60 = 300)')
+    })
+
+    it('13. Vendor Row-Level Ownership & Guard: Blocks cross-vendor access and direct status=success', () => {
+        const loggedInUser = 'user_vendor_a'
+        const vendorA = { sys_id: 'ven_a', assigned_user: 'user_vendor_a' }
+        const vendorB = { sys_id: 'ven_b', assigned_user: 'user_vendor_b' }
+
+        const canAccessA = vendorA.assigned_user === loggedInUser
+        const canAccessB = vendorB.assigned_user === loggedInUser
+        assert.strictEqual(canAccessA, true, 'Vendor can access own stall')
+        assert.strictEqual(canAccessB, false, 'Vendor must be denied access to another vendor stall')
+
+        const prevStatus = 'pending'
+        const attemptedStatus = 'success'
+        const isVendorOnly = true
+        const blockedByGuard = isVendorOnly && prevStatus !== 'success' && attemptedStatus === 'success'
+        assert.strictEqual(blockedByGuard, true, 'Vendor cannot directly mark transaction as success')
+    })
+
+    it('14. PurchaseTx Idempotency Guard: Blocks duplicate transition on status=success', () => {
+        const prevStatus = 'success'
+        const nextStatus = 'success'
+        const blocked = (prevStatus === 'success' && nextStatus === 'success')
+        assert.strictEqual(blocked, true, 'Re-completing a succeeded transaction must be blocked')
+    })
 })

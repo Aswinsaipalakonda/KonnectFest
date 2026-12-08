@@ -2506,7 +2506,7 @@ export function handleVendorCreateQR(request: any, response: any) {
             120
         )
 
-        const instanceUrl = gs.getProperty('glide.servlet.uri') || 'https://dev495021.service-now.com/'
+        const instanceUrl = gs.getProperty('glide.servlet.uri') || ''
         const base = instanceUrl.endsWith('/') ? instanceUrl : `${instanceUrl}/`
         const confirmUrl = result.qrToken
             ? `${base}x_2327324_konnect_participant_portal.do?qr_token=${encodeURIComponent(result.qrToken)}`

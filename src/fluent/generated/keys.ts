@@ -162,13 +162,53 @@ declare global {
                         table: 'sys_security_acl'
                         id: '3bb1e435cef64fb39b8db3cdeec9fae5'
                     }
+                    acl_vendor_coupon_scoped_read: {
+                        table: 'sys_security_acl'
+                        id: 'def4f9131b0c4d68bde3bb764450b2df'
+                    }
                     acl_vendor_ledger_read: {
                         table: 'sys_security_acl'
                         id: 'bf4fd395e3614b4590acafe2a90b512d'
                     }
+                    acl_vendor_ledger_scoped_read: {
+                        table: 'sys_security_acl'
+                        id: 'da026b73ab5944fe92dadc19521988f7'
+                    }
+                    acl_vendor_product_create: {
+                        table: 'sys_security_acl'
+                        id: 'f7f8d875d8a94f8492c2b8ce690a687a'
+                    }
+                    acl_vendor_product_delete: {
+                        table: 'sys_security_acl'
+                        id: '0112df29564f4490905e86c6f2760614'
+                    }
+                    acl_vendor_product_read: {
+                        table: 'sys_security_acl'
+                        id: '802e0e45a83a43318b215ea30251bfe9'
+                    }
+                    acl_vendor_product_write: {
+                        table: 'sys_security_acl'
+                        id: 'cdc814bde8fe4f44b9bda8c6d3e408ab'
+                    }
+                    acl_vendor_purchase_tx_scoped_read: {
+                        table: 'sys_security_acl'
+                        id: '8021051b0511434bb46e102ff5cea8cb'
+                    }
                     acl_vendor_read: {
                         table: 'sys_security_acl'
                         id: '40938b81de304b9b8e015b09b264fb06'
+                    }
+                    acl_vendor_scoped_read: {
+                        table: 'sys_security_acl'
+                        id: '3f236e26555f44e68fafa1ae5ec3f418'
+                    }
+                    acl_vendor_settlement_scoped_read: {
+                        table: 'sys_security_acl'
+                        id: 'e04cc565ede545c7a219898380c19d5c'
+                    }
+                    acl_vendor_stall_scoped_read: {
+                        table: 'sys_security_acl'
+                        id: 'ac31b5b8755b4ba39aaab152a2c61a37'
                     }
                     acl_vendor_write: {
                         table: 'sys_security_acl'
@@ -517,6 +557,10 @@ declare global {
                     br_vendor_isolate_tx: {
                         table: 'sys_script'
                         id: '9bb620acc46f4dafa879e67ceaa12af0'
+                    }
+                    br_purchase_tx_vendor_guard: {
+                        table: 'sys_script'
+                        id: 'd039d7f2d2f64ee097b16e64f7a4df15'
                     }
                     br_vendor_ledger_immutable: {
                         table: 'sys_script'
@@ -1176,6 +1220,10 @@ declare global {
                         table: 'par_dashboard_widget'
                         id: 'e054782a14d44c77915297649f39bdd7'
                     }
+                    prop_vendor_qr_expiry_seconds: {
+                        table: 'sys_properties'
+                        id: '13315038a1db4672b117632b12512db2'
+                    }
                     rep_event_summary_bar: {
                         table: 'sys_report'
                         id: '316e29b0fe13474a8e84a6c126383abf'
@@ -1372,6 +1420,10 @@ declare global {
                         table: 'sys_script_include'
                         id: '3e09c2fd1edc4a97a666e37e56f90620'
                     }
+                    si_vendor_service: {
+                        table: 'sys_script_include'
+                        id: '64bf62cdb72747a8a27a30fa12c70d93'
+                    }
                     si_wallet_helper: {
                         table: 'sys_script_include'
                         id: '859213d74d034a4bb4e0d17b6eae808c'
@@ -1441,6 +1493,14 @@ declare global {
                     src_server_vendorRules_ts: {
                         table: 'sys_module'
                         id: '0bec2f34b7824505af2a594a3baef6e5'
+                    }
+                    src_server_vendor_vendorBusinessRules_ts: {
+                        table: 'sys_module'
+                        id: 'e0202b4543214be1a60700cf0de84c06'
+                    }
+                    src_server_vendor_vendorService_ts: {
+                        table: 'sys_module'
+                        id: '5a1c89beebd942b19ed0cac60ef3eb38'
                     }
                     src_server_walletService_ts: {
                         table: 'sys_module'
@@ -2200,6 +2260,19 @@ declare global {
                             value: 'rejected'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '048903476f89401b8ba5153b8d14e4bf'
+                        key: {
+                            sys_security_acl: 'ac31b5b8755b4ba39aaab152a2c61a37'
+                            sys_user_role: {
+                                id: '754a6cdbfd7e4ce9b4882601c4b20bd8'
+                                key: {
+                                    name: 'x_2327324_konnect.financer'
+                                }
+                            }
                         }
                     },
                     {
@@ -3123,6 +3196,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '109f4ae48e2248439faecb21600f5260'
+                        key: {
+                            sys_security_acl: '802e0e45a83a43318b215ea30251bfe9'
+                            sys_user_role: {
+                                id: 'fd005092a2ad4397945afc0fa039ae69'
+                                key: {
+                                    name: 'x_2327324_konnect.vendor'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '10c34fc2c1b348ca9b4112a05c97d90c'
                         deleted: true
@@ -3296,6 +3382,17 @@ declare global {
                     },
                     {
                         table: 'sys_choice'
+                        id: '12e0c662e8154f4bb59c7a0150e74c95'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'category'
+                            value: 'meals'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
                         id: '12ea759cb4bd41f296ae4b131fbead0f'
                         key: {
                             name: 'x_2327324_konnect_payment'
@@ -3377,6 +3474,15 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_settlement'
                             element: 'net_payable_amount'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '1432da3a3b03425c8f047d8052acb9d1'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'status'
                             language: 'en'
                         }
                     },
@@ -3470,6 +3576,14 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_payment'
                             element: 'type'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '168dc17ef78447138e0fff24b8f74b72'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'price'
                         }
                     },
                     {
@@ -3669,6 +3783,14 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_vendor_ledger'
                             element: 'purchase_transaction'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '1af27f09008d4d3b88892ac092de3087'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'status'
                         }
                     },
                     {
@@ -4556,6 +4678,15 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_documentation'
+                        id: '2c8d350e63df43e68f09a896bec3003d'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'price'
+                            language: 'en'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '2cbc2173ac05413d9e5d5a16d3862750'
                         deleted: true
@@ -4565,6 +4696,19 @@ declare global {
                                 id: '51c600322aa745de84343a97579b83da'
                                 key: {
                                     name: 'x_495021_konnect.vendor'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '2ccb9dbf393a4775a21708a655d8e5d0'
+                        key: {
+                            sys_security_acl: '0112df29564f4490905e86c6f2760614'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
                                 }
                             }
                         }
@@ -4815,6 +4959,17 @@ declare global {
                             }
                             element: 'item_name'
                             position: '7'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '324f95e4aa7b491d8f6fc965b011814a'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'category'
+                            value: 'beverages'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -5079,6 +5234,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '3610f938050a45e9afcda75f860ae98a'
+                        key: {
+                            sys_security_acl: 'ac31b5b8755b4ba39aaab152a2c61a37'
+                            sys_user_role: {
+                                id: 'fd005092a2ad4397945afc0fa039ae69'
+                                key: {
+                                    name: 'x_2327324_konnect.vendor'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '361265f7909443079e4407d3e3374547'
                         key: {
@@ -5337,6 +5505,15 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_vendor'
                             element: 'event'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '3a1ff5affe7544a7948ab3b30175f103'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'NULL'
                             language: 'en'
                         }
                     },
@@ -6113,6 +6290,15 @@ declare global {
                     },
                     {
                         table: 'sys_documentation'
+                        id: '429e60f6ade6479b9fe48c78dc3bba40'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'number'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
                         id: '42b777b197754b6c849de9d4eb4d9ff8'
                         deleted: true
                         key: {
@@ -6146,6 +6332,19 @@ declare global {
                             user: 'NULL'
                             group: 'NULL'
                             role: '754a6cdbfd7e4ce9b4882601c4b20bd8'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '4385b5315ae74dc881d9930ceebd9de5'
+                        key: {
+                            sys_security_acl: 'cdc814bde8fe4f44b9bda8c6d3e408ab'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -6601,6 +6800,14 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'reserved_amount'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '4ba7af7482ca479e8f88eb8f40737fc9'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'description'
                         }
                     },
                     {
@@ -7063,6 +7270,14 @@ declare global {
                             name: 'x_2327324_konnect_participant_imp'
                             element: 'NULL'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_number'
+                        id: '52902888255f4155a54ebaee1bb13d0c'
+                        key: {
+                            category: 'x_2327324_konnect_vendor_product'
+                            prefix: 'PRD'
                         }
                     },
                     {
@@ -7747,6 +7962,17 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: '5e5b255add6d4854809cea8609794a28'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'category'
+                            value: 'merchandise'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '5e79b713fcb047fca6914ae3f9c89dda'
                         deleted: true
@@ -7892,6 +8118,15 @@ declare global {
                         id: '603bd31fe98a49439e15675049e41968'
                         key: {
                             name: 'x_2327324_konnect_vendor_ledger'
+                            element: 'event'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '6069a37cb18d4848b15915c9772d1a8e'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
                             element: 'event'
                             language: 'en'
                         }
@@ -8135,6 +8370,17 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_wallet_ledger'
                             element: 'event'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '62818be9be044c078ab813118dbd5346'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'status'
+                            value: 'inactive'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -8517,6 +8763,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '68bb3541eea54d679448746cc07c30ea'
+                        key: {
+                            sys_security_acl: '802e0e45a83a43318b215ea30251bfe9'
+                            sys_user_role: {
+                                id: '754a6cdbfd7e4ce9b4882601c4b20bd8'
+                                key: {
+                                    name: 'x_2327324_konnect.financer'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '68db855e08fb49b7af7e3f562af28345'
                         deleted: true
@@ -8580,6 +8839,19 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_wallet_ledger'
                             element: 'entry_type'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '69dd87039c434b15b058fddd9c8012de'
+                        key: {
+                            sys_security_acl: '8021051b0511434bb46e102ff5cea8cb'
+                            sys_user_role: {
+                                id: 'fd005092a2ad4397945afc0fa039ae69'
+                                key: {
+                                    name: 'x_2327324_konnect.vendor'
+                                }
+                            }
                         }
                     },
                     {
@@ -8857,6 +9129,14 @@ declare global {
                                     name: 'x_2327324_konnect.organizer_admin'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '6dab7499c83040bb89d3fa62e410ee07'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'number'
                         }
                     },
                     {
@@ -9471,6 +9751,15 @@ declare global {
                     },
                     {
                         table: 'sys_documentation'
+                        id: '7553f344aa3a419ab50acce3053e6721'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'description'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
                         id: '75cb266533ba4f1c8e747b57bbe2c943'
                         deleted: true
                         key: {
@@ -9870,6 +10159,17 @@ declare global {
                                 }
                             }
                             sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '7c4e6aeb840a4ae1b06c10b4ee0d61eb'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'category'
+                            value: 'other'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -10343,6 +10643,14 @@ declare global {
                     },
                     {
                         table: 'sys_dictionary'
+                        id: '843d136181ed461e89ac51a955364998'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
                         id: '8453eef10d3f444bb28cf599b00c5887'
                         key: {
                             name: 'x_2327324_konnect_purchase_tx'
@@ -10623,6 +10931,14 @@ declare global {
                             name: 'x_495021_konnect_registration'
                             element: 'status'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '88c63b0bd19a4ddf9c825ae00d61cb03'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'vendor'
                         }
                     },
                     {
@@ -11064,6 +11380,17 @@ declare global {
                             name: 'x_2327324_konnect_payment'
                             element: 'wallet_credit_status'
                             value: 'credited'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '8edb4c0da8cb4ff1a77f3b052a3857ff'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'category'
+                            value: 'services'
                             language: 'en'
                             dependent_value: 'NULL'
                         }
@@ -11854,6 +12181,14 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_event'
                             element: 'state'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '998bfb7958d64d9d8318f7eacb808068'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'name'
                         }
                     },
                     {
@@ -13033,6 +13368,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: 'a89ff38418cf4476b2da9c4d6cbad078'
+                        key: {
+                            sys_security_acl: '802e0e45a83a43318b215ea30251bfe9'
+                            sys_user_role: {
+                                id: 'fc4c27ceff30432496a08f49e7313bee'
+                                key: {
+                                    name: 'x_2327324_konnect.participant'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'a8a4d6ac6900459cace78abf85b47149'
                         key: {
@@ -13374,6 +13722,38 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: 'add18d2142924e449297f50038bd7177'
+                        key: {
+                            sys_security_acl: 'da026b73ab5944fe92dadc19521988f7'
+                            sys_user_role: {
+                                id: 'fd005092a2ad4397945afc0fa039ae69'
+                                key: {
+                                    name: 'x_2327324_konnect.vendor'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'adff1f9876da4bd792f864589654c01d'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'category'
+                            value: 'games'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice_set'
+                        id: 'ae37ae3d9383442783f39cf1a63a638b'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'category'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'ae424b9ce2aa4df8b338afd66dbbce64'
                         deleted: true
@@ -13561,6 +13941,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice_set'
+                        id: 'b174e76c6c534bb4aafb95dc6cb285db'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'status'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'b19307d894af4a3c954e522c3f97bed5'
                         deleted: true
@@ -13654,12 +14042,30 @@ declare global {
                         }
                     },
                     {
+                        table: 'ua_table_licensing_config'
+                        id: 'b2e576c9244f4888bb09508eed2987e6'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'b311c1ff09c04202ad1703ce05b98b4b'
                         deleted: true
                         key: {
                             name: 'x_495021_konnect_participant'
                             element: 'college_organization'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'b345008bec78430c9ebdc3c603101fc2'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'category'
+                            value: 'snacks'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -13898,6 +14304,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: 'b64f88b9e1364d3ea47f9631897f6396'
+                        key: {
+                            sys_security_acl: 'e04cc565ede545c7a219898380c19d5c'
+                            sys_user_role: {
+                                id: 'fd005092a2ad4397945afc0fa039ae69'
+                                key: {
+                                    name: 'x_2327324_konnect.vendor'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'b656f9c076db458687325be9efdc77d0'
                         deleted: true
@@ -14129,6 +14548,19 @@ declare global {
                             name: 'x_495021_konnect_wallet_ledger'
                             element: 'amount'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: 'b9deadf587bc4130b4cd302bd85d9ce0'
+                        key: {
+                            sys_security_acl: 'def4f9131b0c4d68bde3bb764450b2df'
+                            sys_user_role: {
+                                id: 'fd005092a2ad4397945afc0fa039ae69'
+                                key: {
+                                    name: 'x_2327324_konnect.vendor'
+                                }
+                            }
                         }
                     },
                     {
@@ -14686,6 +15118,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: 'c212bc5a17354ffba35a3bdf6480a6ad'
+                        key: {
+                            sys_security_acl: 'f7f8d875d8a94f8492c2b8ce690a687a'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'c220ec6647854d839a0159964b3f86c4'
                         deleted: true
@@ -14803,6 +15248,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: 'c34b62870e5f43a48fad680f313055ec'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'sort_order'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: 'c3f1b30739cc477ba17e918944bf94de'
                         deleted: true
@@ -14812,6 +15265,14 @@ declare global {
                             value: 'pending'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'c44e0903996547d38ed38de3a17e90ae'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'event'
                         }
                     },
                     {
@@ -15061,6 +15522,15 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_participant'
                             element: 'reset_otp'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'c88030caa37841349a5beff63f868579'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'category'
+                            language: 'en'
                         }
                     },
                     {
@@ -16097,6 +16567,17 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: 'd7b68cfa53ad4c6ea5e4fc29ae8b191c'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'status'
+                            value: 'active'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'd7b8ffde3bcf4fcb9ac92bf2c29d6601'
                         deleted: true
@@ -16238,11 +16719,27 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_documentation'
+                        id: 'd9ddd35cffc0461095fda0e8bd7954a1'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'name'
+                            language: 'en'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'd9f3d82ae41643d8a7c392da2922b5ad'
                         key: {
                             name: 'x_2327324_konnect_wallet'
                             element: 'initial_amount'
+                        }
+                    },
+                    {
+                        table: 'sys_db_object'
+                        id: 'da37f78e960746a9bb93ae32c3b84b2d'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
                         }
                     },
                     {
@@ -16382,6 +16879,19 @@ declare global {
                         deleted: true
                         key: {
                             endpoint: 'x_495021_konnect_vendor_workspace.do'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: 'dc8e0704dd6947319e761cb701aeecac'
+                        key: {
+                            sys_security_acl: '802e0e45a83a43318b215ea30251bfe9'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -16833,6 +17343,19 @@ declare global {
                     },
                     {
                         table: 'sys_security_acl_role'
+                        id: 'e3164d1260644648b797abe40c54175d'
+                        key: {
+                            sys_security_acl: 'ac31b5b8755b4ba39aaab152a2c61a37'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
                         id: 'e33876a2b7c24072ade13ecd345d4cc0'
                         key: {
                             sys_security_acl: '28b4e44512e74f1aa19a8b9e7e9793a1'
@@ -16915,6 +17438,14 @@ declare global {
                             name: 'x_2327324_konnect_refund_request'
                             element: 'bank_ifsc'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'e4982a4b5d084857b36751be04fa4a71'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'category'
                         }
                     },
                     {
@@ -17511,6 +18042,19 @@ declare global {
                     },
                     {
                         table: 'sys_security_acl_role'
+                        id: 'ef656bedbb1f429299779418dac9911b'
+                        key: {
+                            sys_security_acl: 'f7f8d875d8a94f8492c2b8ce690a687a'
+                            sys_user_role: {
+                                id: 'fd005092a2ad4397945afc0fa039ae69'
+                                key: {
+                                    name: 'x_2327324_konnect.vendor'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
                         id: 'ef6b7dbd30f04453b53f713c20a982ac'
                         deleted: true
                         key: {
@@ -17578,6 +18122,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: 'f07070e3bf034001a98f1831bdcabd19'
+                        key: {
+                            sys_security_acl: '3f236e26555f44e68fafa1ae5ec3f418'
+                            sys_user_role: {
+                                id: 'fd005092a2ad4397945afc0fa039ae69'
+                                key: {
+                                    name: 'x_2327324_konnect.vendor'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'f09b769f825842dabf3181812ed8d312'
                         deleted: true
@@ -17593,6 +18150,19 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_audit_log'
                             element: 'timestamp'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: 'f107a212df1c4ea68af5e9025bf43528'
+                        key: {
+                            sys_security_acl: 'cdc814bde8fe4f44b9bda8c6d3e408ab'
+                            sys_user_role: {
+                                id: 'fd005092a2ad4397945afc0fa039ae69'
+                                key: {
+                                    name: 'x_2327324_konnect.vendor'
+                                }
+                            }
                         }
                     },
                     {
@@ -17918,6 +18488,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: 'f674799287f44756a2d18fbe502333b6'
+                        key: {
+                            sys_security_acl: '0112df29564f4490905e86c6f2760614'
+                            sys_user_role: {
+                                id: 'fd005092a2ad4397945afc0fa039ae69'
+                                key: {
+                                    name: 'x_2327324_konnect.vendor'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'f786d83f622440a096ccd52b0623f57c'
                         key: {
@@ -18117,6 +18700,15 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_documentation'
+                        id: 'fa0082a78b474899a9534f4c0e9a1bd6'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'vendor'
+                            language: 'en'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: 'f9f90bee317e49a589d97f468f45f80b'
                         key: {
@@ -18158,6 +18750,15 @@ declare global {
                             }
                             element: 'event'
                             position: '4'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'fa491aa5f7a1470ea7332d30e09eef73'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'sort_order'
+                            language: 'en'
                         }
                     },
                     {
@@ -18246,6 +18847,14 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_participant_imp'
                             element: 'u_name'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'fb0728f841684137b7423a21bf78b271'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'image_url'
                         }
                     },
                     {
@@ -18346,6 +18955,15 @@ declare global {
                                     name: 'x_495021_konnect.financer'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'fca2c6c849264ea2b2721e1c065cdafe'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'image_url'
+                            language: 'en'
                         }
                     },
                     {

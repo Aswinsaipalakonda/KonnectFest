@@ -22,8 +22,10 @@ export class KonnectFestQRService {
         vendorSysId: string,
         itemDescription: string,
         amount: number,
-        expirySeconds: number = 120
+        expirySeconds?: number
     ): QRGenerationResult {
+        const configuredExpiry = parseInt(gs.getProperty('x_2327324_konnect.qr_expiry_seconds', '60') || '60', 10)
+        const ttlSeconds = expirySeconds && expirySeconds > 0 ? expirySeconds : (configuredExpiry > 0 ? configuredExpiry : 60)
         if (amount <= 0) {
             return { success: false, message: 'Purchase amount must be greater than zero.' }
         }
@@ -52,9 +54,9 @@ export class KonnectFestQRService {
         const randomSeed = `${new GlideDateTime().getNumericValue()}_${Math.random()}_${vendorSysId}`
         const qrToken = `KF_QR_${Math.random().toString(36).substring(2, 12)}_${new GlideDateTime().getNumericValue()}`
 
-        // Calculate expiry (default 60 seconds)
+        // Calculate expiry (configurable, MVP default 60 seconds)
         const expGdt = new GlideDateTime()
-        expGdt.addSeconds(expirySeconds)
+        expGdt.addSeconds(ttlSeconds)
 
         const txGr = new GlideRecord('x_2327324_konnect_purchase_tx')
         txGr.initialize()
