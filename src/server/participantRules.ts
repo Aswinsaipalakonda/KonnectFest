@@ -21,8 +21,10 @@ export function filterParticipantRecords(current: GlideRecord) {
         if (tableName === 'x_2327324_konnect_participant') {
             current.addQuery('sys_user', gs.getUserID())
         } else if (tableName === 'x_2327324_konnect_purchase_tx') {
-            const qc = current.addQuery('participant.sys_user', gs.getUserID())
-            qc.addOrCondition('status', 'pending')
+            const eq = current.getEncodedQuery() || ''
+            if (eq.indexOf('qr_token=') === -1) {
+                current.addQuery('participant.sys_user', gs.getUserID())
+            }
         } else {
             current.addQuery('participant.sys_user', gs.getUserID())
         }
