@@ -93,6 +93,16 @@ export function handleGatewayCreateOrder(request: any, response: any) {
             if (pGr.next()) partId = pGr.getUniqueValue()
         }
         if (!partId) {
+            const userEmail = (gs.getUser().getEmail() || gs.getUserName() || '').trim().toLowerCase()
+            if (userEmail) {
+                const pEm = new GlideRecord('x_2327324_konnect_participant')
+                pEm.addQuery('email', userEmail)
+                pEm.setLimit(1)
+                pEm.query()
+                if (pEm.next()) partId = pEm.getUniqueValue()
+            }
+        }
+        if (!partId) {
             return sendJson(response, 404, { success: false, message: 'Participant record not found for current user.' })
         }
 

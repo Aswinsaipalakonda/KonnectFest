@@ -89,6 +89,18 @@ export const brParticipantIsolateRefund = BusinessRule({
     description: 'Restricts participants to viewing only their own refund requests',
 })
 
+export const brParticipantIsolatePurchaseTx = BusinessRule({
+    $id: Now.ID['br_part_isolate_purchasetx'],
+    name: 'KonnectFest_Participant_IsolatePurchaseTx',
+    table: 'x_2327324_konnect_purchase_tx',
+    when: 'before',
+    action: ['query'],
+    script: filterParticipantRecords,
+    order: 10,
+    active: true,
+    description: 'Restricts participants to viewing only their own completed purchases (plus active pending QRs for Scan & Pay)',
+})
+
 export const brParticipantReserveRefund = BusinessRule({
     $id: Now.ID['br_part_reserve_refund'],
     name: 'KonnectFest_Refund_ReserveBalanceOnInsert',

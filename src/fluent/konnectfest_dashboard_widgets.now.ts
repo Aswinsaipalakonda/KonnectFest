@@ -514,7 +514,7 @@ export const w_part_7 = Record({
     data: {
         canvas: 'd6fb86aeb4044875baf1a7c6a23fbba2',
         component: '2b1c080881e05dc63b917044290b233f',
-        component_props: "{\"table\":\"x_2327324_konnect_purchase_tx\",\"listTitle\":\"Recent Purchase Transactions\",\"columns\":\"transaction_id,vendor,item_description,amount,status,confirmed_at\",\"fixedQuery\":\"\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
+        component_props: "{\"table\":\"x_2327324_konnect_purchase_tx\",\"listTitle\":\"Recent Purchase Transactions\",\"columns\":\"transaction_id,vendor,item_description,amount,status,confirmed_at\",\"fixedQuery\":\"status!=pending\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
         x: 0,
         y: 36,
         w: 24,

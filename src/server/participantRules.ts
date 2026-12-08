@@ -20,6 +20,9 @@ export function filterParticipantRecords(current: GlideRecord) {
         const tableName = current.getTableName()
         if (tableName === 'x_2327324_konnect_participant') {
             current.addQuery('sys_user', gs.getUserID())
+        } else if (tableName === 'x_2327324_konnect_purchase_tx') {
+            const qc = current.addQuery('participant.sys_user', gs.getUserID())
+            qc.addOrCondition('status', 'pending')
         } else {
             current.addQuery('participant.sys_user', gs.getUserID())
         }
