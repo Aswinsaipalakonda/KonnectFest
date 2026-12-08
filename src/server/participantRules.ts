@@ -22,7 +22,7 @@ export function filterParticipantRecords(current: GlideRecord) {
             current.addQuery('sys_user', gs.getUserID())
         } else if (tableName === 'x_2327324_konnect_purchase_tx') {
             const eq = current.getEncodedQuery() || ''
-            if (eq.indexOf('qr_token=') === -1) {
+            if (eq.indexOf('qr_token=') === -1 && eq.indexOf('sys_id=') === -1) {
                 current.addQuery('participant.sys_user', gs.getUserID())
             }
         } else {
