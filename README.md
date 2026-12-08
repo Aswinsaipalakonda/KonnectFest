@@ -4,12 +4,22 @@ KonnectFest is a native ServiceNow scoped application (`x_2327324_konnect`) buil
 
 ---
 
-## 🎯 Key Capabilities
+## 🎯 Key Capabilities & Recent Updates
 
-- **Event-Scoped Digital Wallets**: Participant wallets isolated per event with prefilled UPI funding (`upi://pay`), bulk CSV/Import Set allocation, and automated credential onboarding.
-- **Native UPI Gateway & Webhook**: Self-hosted ServiceNow checkout (`/x_2327324_konnect_gateway_pay.do`) and Scripted REST APIs (`/api/x_2327324_konnect/konnectfest/gateway/*`) with UTR validation and webhook support.
-- **Vendor POS & 120-Second Dynamic QR**: Vendors manage selling items and generate single-use, 120-second dynamic QR codes at `/x_2327324_konnect_vendor_pos.do`.
-- **Participant Scan & Consent**: Participants scan the vendor QR, verify item and amount on their mobile device, and confirm with atomic server-side validation.
+- **Event-Scoped Digital Wallets**: Participant wallets isolated per event with prefilled UPI funding (`upi://pay`), bulk CSV/Import Set allocation, and automated email credential onboarding.
+- **Native UPI Payment Gateway & Webhook**:
+  - Self-hosted ServiceNow checkout UI Page (`/x_2327324_konnect_gateway_pay.do`) with UPI branding, rounded responsive layout, and Scripted REST APIs (`/api/x_2327324_konnect/konnectfest/gateway/*`).
+  - Enforces Indian PSP UPI ID format validation, 12-digit numeric UTR validation, and duplicate UTR protection against captured payments.
+  - Webhook endpoint (`POST /api/x_2327324_konnect/konnectfest/gateway/webhook`) for idempotent `payment.captured` / `payment.failed` processing.
+- **Vendor POS & 120-Second Dynamic QR (`/x_2327324_konnect_vendor_pos.do`)**:
+  - Vendors manage selling items (Add, Edit, Remove) and generate single-use, 120-second dynamic QR codes for cart totals.
+  - Dynamically renders the active event's uploaded logo (from the Organizer's Event record) with a clean rounded UI.
+- **Participant Scan & Consent**: Participants scan the vendor QR, verify item and amount on their mobile device, and confirm with atomic server-side validation (`qr_token` + logged-in participant resolution).
+- **Bulk Vendor & Participant Onboarding**:
+  - Supports System Import Sets / Load Data via CSV datasets (including `docs/vendors_import.csv` for 10-vendor onboarding).
+- **Strict Role & Row-Level Isolation**:
+  - Enforced per-participant row filtering (`participant.sys_user=javascript:gs.getUserID()`) across Participant Portal lists (*My Event Wallet*, *My Top-Up Requests*, *Wallet Ledger History*, *My Purchase History*, *My Digital Coupons*).
+  - Workspace applicability & ACLs prevent cross-role dashboard access when switching links.
 - **Reconciliation Invariant**:
   $$\text{Participant Wallet Debit} = \text{Vendor Ledger Credit} = \text{Transaction Amount} = \text{Coupon Receipt Value}$$
 - **Post-Event Unused Balance Refund & Vendor Settlement**: Controlled refund requests, vendor ledger tracking, and payout settlement workflows.
@@ -22,6 +32,7 @@ KonnectFest is a native ServiceNow scoped application (`x_2327324_konnect`) buil
 - **Application Scope**: `x_2327324_konnect`
 - **SDK**: ServiceNow Fluent SDK v4.14.3 (`@servicenow/sdk`, `@servicenow/glide`)
 - **Runtime**: Native ServiceNow Platform (Next Experience Workspaces, Script Includes, Scripted REST APIs, UI Pages, Business Rules, and Row-Level ACLs)
+- **Codebase Knowledge Graph**: Graphify (`graphify-out/`) mapping application metadata, APIs, workspaces, and relationships.
 - **Currency**: INR (₹)
 - **Timezone**: Asia/Kolkata (`IST`)
 
