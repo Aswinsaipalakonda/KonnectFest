@@ -33,11 +33,32 @@ function creditWalletFromPayment(payGr: GlideRecord, paymentId: string, signatur
 
     const walGr = new GlideRecord('x_2327324_konnect_wallet')
     walGr.addQuery('participant', partId)
-    walGr.addQuery('event', eventId)
+    if (eventId) walGr.addQuery('event', eventId)
     walGr.setLimit(1)
     walGr.query()
     if (!walGr.next()) {
-        return { success: false, message: 'Participant wallet not found.' }
+        // Fallback: check any wallet for this participant, or auto-provision one for newly added users
+        const walAny = new GlideRecord('x_2327324_konnect_wallet')
+        walAny.addQuery('participant', partId)
+        walAny.setLimit(1)
+        walAny.query()
+        if (walAny.next()) {
+            walGr.get(walAny.getUniqueValue())
+        } else {
+            walGr.initialize()
+            walGr.setValue('participant', partId)
+            if (eventId) walGr.setValue('event', eventId)
+            walGr.setValue('initial_amount', 0)
+            walGr.setValue('available_balance', 0)
+            walGr.setValue('reserved_balance', 0)
+            walGr.setValue('total_spent', 0)
+            walGr.setValue('total_refunded', 0)
+            walGr.setValue('status', 'active')
+            const newWalId = walGr.insert()
+            if (!newWalId || !walGr.get(newWalId)) {
+                return { success: false, message: 'Unable to provision event wallet.' }
+            }
+        }
     }
 
     const currentBal = parseFloat(walGr.getValue('available_balance') || '0')
