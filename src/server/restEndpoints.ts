@@ -2742,12 +2742,18 @@ export function handleConfirmPurchase(request: any, response: any) {
             if (partGr.next()) {
                 participantSysId = partGr.getUniqueValue()
             } else {
+                const partAny = new GlideRecord('x_2327324_konnect_participant')
+                partAny.addQuery('sys_user', uid)
+                partAny.orderByDesc('sys_created_on')
+                partAny.query()
+                if (partAny.next()) {
+                    participantSysId = partAny.getUniqueValue()
+                }
+            }
+            if (!participantSysId) {
                 const walGr = new GlideRecord('x_2327324_konnect_wallet')
                 walGr.addQuery('participant.sys_user', uid)
                 walGr.addQuery('status', 'active')
-                if (txEventSysId) {
-                    walGr.addQuery('event', txEventSysId)
-                }
                 walGr.orderByDesc('sys_created_on')
                 walGr.query()
                 if (walGr.next()) {

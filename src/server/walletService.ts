@@ -281,17 +281,24 @@ export class KonnectFestWalletService {
             }
         }
 
-        // Query Participant Wallet
+        // Query Participant Wallet (exact event match first, fallback to active wallet for participant)
         const walletGr = new GlideRecord('x_2327324_konnect_wallet')
         walletGr.addQuery('participant', participantSysId)
-        walletGr.addQuery('event', eventSysId)
+        if (eventSysId) walletGr.addQuery('event', eventSysId)
         walletGr.query()
 
         if (!walletGr.next()) {
-            txGr.setValue('status', 'rejected')
-            txGr.setValue('rejection_reason', 'Participant wallet not found for this event.')
-            txGr.update()
-            return { success: false, message: 'Active event wallet not found.' }
+            const walletFallback = new GlideRecord('x_2327324_konnect_wallet')
+            walletFallback.addQuery('participant', participantSysId)
+            walletFallback.addQuery('status', 'active')
+            walletFallback.setLimit(1)
+            walletFallback.query()
+            if (!walletFallback.next() || !walletGr.get(walletFallback.getUniqueValue())) {
+                txGr.setValue('status', 'rejected')
+                txGr.setValue('rejection_reason', 'Participant wallet not found for this event.')
+                txGr.update()
+                return { success: false, message: 'Active event wallet not found.' }
+            }
         }
 
         const walletStatus = walletGr.getValue('status')
