@@ -1,0 +1,11 @@
+name,stall_number,category,event,status,upi_id,bank_account,bank_ifsc,menu_catalog_json
+Spice Route Foods,1,food_beverage,KonnectFest 2026,active,spiceroutefoods@okaxis,100000000001,HDFC0001001,"[{""id"":""item_1"",""name"":""Masala dosa"",""price"":80,""category"":""Food"",""icon"":""🥞""}]"
+Cool Cup Corner,2,food_beverage,KonnectFest 2026,active,coolcupcorner@okaxis,100000000002,HDFC0001002,"[{""id"":""item_1"",""name"":""Fresh lime soda"",""price"":40,""category"":""Beverages"",""icon"":""🍋""}]"
+Sweet Treat Studio,3,food_beverage,KonnectFest 2026,active,sweettreatstudio@okaxis,100000000003,HDFC0001003,"[{""id"":""item_1"",""name"":""Chocolate brownies"",""price"":90,""category"":""Snacks"",""icon"":""🍫""}]"
+Green Bowl Kitchen,4,food_beverage,KonnectFest 2026,active,greenbowlkitchen@okaxis,100000000004,HDFC0001004,"[{""id"":""item_1"",""name"":""Paneer salad bowls"",""price"":140,""category"":""Food"",""icon"":""🥗""}]"
+Smoky Grill House,5,food_beverage,KonnectFest 2026,active,smokygrillhouse@okaxis,100000000005,HDFC0001005,"[{""id"":""item_1"",""name"":""Grilled chicken wraps"",""price"":150,""category"":""Food"",""icon"":""🌯""}]"
+Pop & Crunch,6,food_beverage,KonnectFest 2026,active,popandcrunch@okaxis,100000000006,HDFC0001006,"[{""id"":""item_1"",""name"":""Caramel popcorn"",""price"":60,""category"":""Snacks"",""icon"":""🍿""}]"
+Chaat Junction,7,food_beverage,KonnectFest 2026,active,chaatjunction@okaxis,100000000007,HDFC0001007,"[{""id"":""item_1"",""name"":""Pani puri"",""price"":50,""category"":""Snacks"",""icon"":""🥣""}]"
+Brew Bean Café,8,food_beverage,KonnectFest 2026,active,brewbeancafe@okaxis,100000000008,HDFC0001008,"[{""id"":""item_1"",""name"":""Cold coffee"",""price"":90,""category"":""Beverages"",""icon"":""☕""}]"
+The Noodle Cart,9,food_beverage,KonnectFest 2026,active,thenoodlecart@okaxis,100000000009,HDFC0001009,"[{""id"":""item_1"",""name"":""Veg hakka noodles"",""price"":110,""category"":""Food"",""icon"":""🍜""}]"
+Frosty Bites,10,food_beverage,KonnectFest 2026,active,frostybites@okaxis,100000000010,HDFC0001010,"[{""id"":""item_1"",""name"":""Mango kulfi"",""price"":60,""category"":""Snacks"",""icon"":""🍦""}]"
