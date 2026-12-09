@@ -34,6 +34,15 @@ export const aclEventCreate = Acl({
     description: 'Allow Organizer/Admin to create events',
 })
 
+export const aclEventDelete = Acl({
+    $id: Now.ID['acl_event_delete'],
+    type: 'record',
+    table: 'x_2327324_konnect_event',
+    operation: 'delete',
+    roles: [roleOrganizerAdmin],
+    description: 'Allow Organizer/Admin to delete events',
+})
+
 // 2. PARTICIPANT ACLS
 export const aclParticipantRead = Acl({
     $id: Now.ID['acl_participant_read'],

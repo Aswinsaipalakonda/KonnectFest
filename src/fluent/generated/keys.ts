@@ -21,6 +21,10 @@ declare global {
                         table: 'sys_security_acl'
                         id: '0eb2ae9b5f754cb3ae919e13f86471ab'
                     }
+                    acl_event_delete: {
+                        table: 'sys_security_acl'
+                        id: 'f3b07531ca4a42829939e678b17015f1'
+                    }
                     acl_event_read: {
                         table: 'sys_security_acl'
                         id: '3b247cbdaac94eb8ab8645505b435875'
@@ -15959,6 +15963,19 @@ declare global {
                             value: 'pending'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: 'c43c99edbc274a85bb91e39f0dcc0434'
+                        key: {
+                            sys_security_acl: 'f3b07531ca4a42829939e678b17015f1'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
                         }
                     },
                     {
