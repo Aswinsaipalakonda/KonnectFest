@@ -2715,6 +2715,24 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_user_role_contains'
+                        id: '090a3cfe0464421a915409a15387536c'
+                        key: {
+                            role: {
+                                id: 'fc4c27ceff30432496a08f49e7313bee'
+                                key: {
+                                    name: 'x_2327324_konnect.participant'
+                                }
+                            }
+                            contains: {
+                                id: '3792c7e6db0a430892cdd511be414c6d'
+                                key: {
+                                    name: 'snc_internal'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '090d72727bf4498982df2585bec202ed'
                         key: {
