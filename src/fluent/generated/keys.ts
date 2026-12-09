@@ -567,6 +567,10 @@ declare global {
                         table: 'sys_script'
                         id: 'd039d7f2d2f64ee097b16e64f7a4df15'
                     }
+                    br_vendor_auto_provision: {
+                        table: 'sys_script'
+                        id: '8064f82d72394f47834198dfa379cec0'
+                    }
                     br_vendor_isolate_ledger: {
                         table: 'sys_script'
                         id: '9c95c9acdde74a99a807ea05b545d705'
@@ -4912,6 +4916,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: '2cadeb0a6da6479aa369c46e7dc12cd4'
+                        key: {
+                            name: 'x_2327324_konnect_vendor'
+                            element: 'access_password'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '2cbc2173ac05413d9e5d5a16d3862750'
                         deleted: true
@@ -8957,6 +8969,24 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_user_role_contains'
+                        id: '655a2a34328d490881f5207d569aa612'
+                        key: {
+                            role: {
+                                id: 'fc4c27ceff30432496a08f49e7313bee'
+                                key: {
+                                    name: 'x_2327324_konnect.participant'
+                                }
+                            }
+                            contains: {
+                                id: '1a504ae9430c4ba8aaf5fa5ac1f6e6e0'
+                                key: {
+                                    name: 'canvas_user'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '65effacc67fa4f85a284bbc14116f892'
                         deleted: true
@@ -10274,6 +10304,15 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_wallet'
                             element: 'NULL'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '7757905d2bbf407fb7166fcf506af7d7'
+                        key: {
+                            name: 'x_2327324_konnect_vendor'
+                            element: 'email'
                             language: 'en'
                         }
                     },
@@ -13409,6 +13448,14 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_digital_coupon'
                             element: 'vendor'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'a1ec35555acd44408711f3c6608fa2a6'
+                        key: {
+                            name: 'x_2327324_konnect_vendor'
+                            element: 'email'
                         }
                     },
                     {
@@ -16846,6 +16893,15 @@ declare global {
                                     name: 'x_2327324_konnect.organizer_admin'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'd2e56f67b7f344bcb8b1281245b734b5'
+                        key: {
+                            name: 'x_2327324_konnect_vendor'
+                            element: 'access_password'
+                            language: 'en'
                         }
                     },
                     {

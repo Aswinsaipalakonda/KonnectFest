@@ -104,6 +104,8 @@ export const x_2327324_konnect_vendor = Table({
     schema: {
         number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true, default: 'javascript:global.getNextObjNumberPadded();' }),
         name: StringColumn({ label: 'Vendor / Brand Name', maxLength: 100, mandatory: true }),
+        email: StringColumn({ label: 'Vendor Email', maxLength: 100 }),
+        access_password: StringColumn({ label: 'Vendor Access PIN / Password', maxLength: 64 }),
         stall_number: StringColumn({ label: 'Assigned Stall Number', maxLength: 50 }),
         category: StringColumn({
             label: 'Category',

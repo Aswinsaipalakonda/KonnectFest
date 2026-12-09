@@ -86,3 +86,85 @@ export function guardVendorPurchaseTx(current: GlideRecord, previous?: GlideReco
         }
     }
 }
+
+/**
+ * Automatically creates/links a sys_user with x_2327324_konnect.vendor + snc_internal roles
+ * and generates an access_password when a Vendor is inserted or activated with an email.
+ */
+export function provisionVendorOnActivation(current: GlideRecord) {
+    if (current.getValue('status') !== 'active') return
+    const email = (current.getValue('email') || '').trim().toLowerCase()
+    if (!email || current.getValue('assigned_user')) return
+
+    let userSysId = ''
+    let tempPassword = (current.getValue('access_password') || '').trim()
+    if (!tempPassword) {
+        tempPassword = 'Kf@' + Math.floor(100000 + Math.random() * 900000)
+    }
+
+    const uGr = new GlideRecord('sys_user')
+    uGr.addQuery('user_name', email)
+    uGr.query()
+    if (uGr.next()) {
+        userSysId = uGr.getUniqueValue()
+        tempPassword = 'Use your existing KonnectFest password'
+    } else {
+        const uByEmail = new GlideRecord('sys_user')
+        uByEmail.addQuery('email', email)
+        uByEmail.query()
+        if (uByEmail.next()) {
+            userSysId = uByEmail.getUniqueValue()
+            tempPassword = 'Use your existing KonnectFest password'
+        } else {
+            const newU = new GlideRecord('sys_user')
+            newU.initialize()
+            newU.setValue('user_name', email)
+            newU.setValue('email', email)
+            newU.setValue('first_name', current.getValue('name') || 'Vendor')
+            newU.user_password.setDisplayValue(tempPassword)
+            newU.setValue('password_needs_reset', false)
+            newU.setValue('time_zone', 'Asia/Calcutta')
+            newU.setValue('active', true)
+            userSysId = newU.insert()
+        }
+    }
+
+    if (userSysId) {
+        const roleNames = ['x_2327324_konnect.vendor', 'snc_internal']
+        for (let i = 0; i < roleNames.length; i++) {
+            const rGr = new GlideRecord('sys_user_role')
+            rGr.addQuery('name', roleNames[i])
+            rGr.query()
+            if (rGr.next()) {
+                const hrGr = new GlideRecord('sys_user_has_role')
+                hrGr.addQuery('user', userSysId)
+                hrGr.addQuery('role', rGr.getUniqueValue())
+                hrGr.query()
+                if (!hrGr.next()) {
+                    hrGr.initialize()
+                    hrGr.setValue('user', userSysId)
+                    hrGr.setValue('role', rGr.getUniqueValue())
+                    hrGr.insert()
+                }
+            }
+        }
+        const prefGr = new GlideRecord('sys_user_preference')
+        prefGr.addQuery('user', userSysId)
+        prefGr.addQuery('name', 'my_home_navigation_page')
+        prefGr.query()
+        if (!prefGr.next()) {
+            prefGr.initialize()
+            prefGr.setValue('user', userSysId)
+            prefGr.setValue('name', 'my_home_navigation_page')
+            prefGr.setValue('type', 'string')
+        }
+        prefGr.setValue('value', '/x/2327324/konnectfest-vendor/home')
+        if (prefGr.isNewRecord()) prefGr.insert()
+        else prefGr.update()
+
+        current.setValue('assigned_user', userSysId)
+        if (!current.getValue('access_password')) {
+            current.setValue('access_password', tempPassword)
+        }
+    }
+}
