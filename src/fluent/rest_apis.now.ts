@@ -37,6 +37,7 @@ import {
     handleGatewayVerifyCheckout,
     handleGatewayWebhook,
 } from '../server/gatewayService'
+import { handleAiInsights } from '../server/aiInsightsService'
 
 export const konnectfestApi = RestApi({
     $id: Now.ID['rest_konnectfest'],
@@ -495,6 +496,19 @@ export const konnectfestApi = RestApi({
             enforceAcl: [],
             script: handleGatewayWebhook,
             shortDescription: 'Payment Gateway webhook receiver for payment.captured and payment.failed',
+        },
+        {
+            $id: Now.ID['route_ai_insights'],
+            name: 'AiCommerceInsights',
+            method: 'GET',
+            path: '/ai/insights',
+            active: true,
+            authentication: true,
+            authorization: false,
+            internalRole: false,
+            enforceAcl: [],
+            script: handleAiInsights,
+            shortDescription: 'AI Commerce Insights for Organizer, Financer, Vendor, and Participant scopes',
         },
     ],
 })

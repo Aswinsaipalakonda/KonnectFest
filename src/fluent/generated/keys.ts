@@ -130,6 +130,10 @@ declare global {
                         table: 'sys_security_acl'
                         id: '5759d8e7ba194631be7166f52ff95ac0'
                     }
+                    acl_uipage_ai_insights: {
+                        table: 'sys_security_acl'
+                        id: '6c7bcec0c86c4629b66ad8b58bedc3e1'
+                    }
                     acl_uipage_finance: {
                         table: 'sys_security_acl'
                         id: 'd38fd5b66b08405f98f70b965e4e1c1d'
@@ -700,6 +704,10 @@ declare global {
                         id: 'd39ac8e603104dfd927429e824d2afb4'
                         deleted: true
                     }
+                    da_org_vendor_resend_email: {
+                        table: 'sys_declarative_action_assignment'
+                        id: 'aea9bf188ea24546acff0d903d0abe89'
+                    }
                     da_org_vendor_send_all_emails: {
                         table: 'sys_declarative_action_assignment'
                         id: 'b4abb2d12e5a41669a5fce104e9c4a66'
@@ -940,6 +948,10 @@ declare global {
                     menu_konnectfest: {
                         table: 'sys_app_application'
                         id: '20e21853e8f040dbbe61872653a586b2'
+                    }
+                    mod_ai_insights: {
+                        table: 'sys_app_module'
+                        id: 'b069a7db2d35473a97363ff034beac34'
                     }
                     mod_allocation_history: {
                         table: 'sys_app_module'
@@ -1347,6 +1359,10 @@ declare global {
                         table: 'sys_ws_definition'
                         id: 'a6baecc1f732452eb008d40224a9b9dc'
                     }
+                    route_ai_insights: {
+                        table: 'sys_ws_operation'
+                        id: '385e96674fe345a4995d19121f760a82'
+                    }
                     route_confirm_purchase: {
                         table: 'sys_ws_operation'
                         id: 'eaef220399cd45cb94e5e8e537d6f51e'
@@ -1540,6 +1556,10 @@ declare global {
                         table: 'sp_widget'
                         id: '1bde0f1669c8481bbdf73853b01f0639'
                         deleted: true
+                    }
+                    src_server_aiInsightsService_ts: {
+                        table: 'sys_module'
+                        id: 'd098656cbe354a9fb51f28e354f3d113'
                     }
                     src_server_businessRules_ts: {
                         table: 'sys_module'
@@ -7232,6 +7252,13 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_page'
+                        id: '4c51b07fcdeb4b718aba86ec092e3e5d'
+                        key: {
+                            endpoint: 'x_2327324_konnect_ai_insights.do'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: '4c74826d2dbb48029100fea2efb9e0ae'
                         key: {
@@ -8232,6 +8259,19 @@ declare global {
                             value: 'paid'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '5d097b7802944b87ac5abeb1db25bfd4'
+                        key: {
+                            sys_security_acl: '6c7bcec0c86c4629b66ad8b58bedc3e1'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -18043,6 +18083,19 @@ declare global {
                             name: 'x_2327324_konnect_wallet'
                             element: 'initial_amount'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: 'e21ce3c54b3048f985adb8b4addef7b9'
+                        key: {
+                            sys_security_acl: '6c7bcec0c86c4629b66ad8b58bedc3e1'
+                            sys_user_role: {
+                                id: '754a6cdbfd7e4ce9b4882601c4b20bd8'
+                                key: {
+                                    name: 'x_2327324_konnect.financer'
+                                }
+                            }
                         }
                     },
                     {
