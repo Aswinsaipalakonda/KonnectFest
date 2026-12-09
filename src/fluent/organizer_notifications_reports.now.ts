@@ -27,13 +27,14 @@ export const notifVendorAuthorized = Record({
         name: 'KonnectFest - Vendor Authorized & Stall Active',
         collection: 'x_2327324_konnect_vendor',
         category: '03cd510fc3658610c1a4be2bb00131c8',
-        action_insert: false,
+        action_insert: true,
         action_update: true,
         active: true,
         condition: 'statusCHANGESTOactive',
         recipient_fields: 'email',
         subject: 'KonnectFest Vendor Authorized: ${name} (Stall ${stall_number})',
-        message_html: '<p>Hello ${name},</p><p>Your vendor account for <strong>${event.name}</strong> (Stall: <strong>${stall_number}</strong>) is now <strong>Active</strong>. You may now generate 60-second purchase QR codes in the Vendor Terminal.</p>',
+        message_html:
+            '<h3>Welcome to KonnectFest, ${name}!</h3><p>Your vendor stall for <strong>${event.name}</strong> (Stall: <strong>${stall_number}</strong>) is now <strong>Active</strong>.</p><p style="margin:16px 0;"><a href="https://sya-nov-1768-0008.lab.service-now.com/x/2327324/konnectfest-vendor/home" style="display:inline-block;padding:10px 18px;background:#0f766e;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600;margin-right:10px;">Open Vendor Workspace</a> <a href="https://sya-nov-1768-0008.lab.service-now.com/x_2327324_konnect_vendor_pos.do" style="display:inline-block;padding:10px 18px;background:#1d4ed8;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600;">Open Vendor POS</a></p><p>You can now manage selling items and generate 120-second dynamic purchase QR codes.</p>',
     },
 })
 

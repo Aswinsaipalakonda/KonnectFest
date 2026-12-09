@@ -3835,6 +3835,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: '1a13661c4c114ed69563809b40c6ff66'
+                        key: {
+                            name: 'x_2327324_konnect_wallet_ledger'
+                            element: 'u_payer_upi_id'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '1a29d5a064c94edcb1ddf9bd1e18da4e'
                         key: {
@@ -15477,6 +15485,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: 'bf1613e5d41443dbbf17acc9f5ef5bae'
+                        key: {
+                            name: 'x_2327324_konnect_wallet_ledger'
+                            element: 'u_transaction_ref_id'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'bf40073f0e324672bfbe89fcfe18d452'
                         deleted: true
@@ -17890,6 +17906,15 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_documentation'
+                        id: 'e29a77227634480bba87ca6e47d4ff7e'
+                        key: {
+                            name: 'x_2327324_konnect_wallet_ledger'
+                            element: 'u_transaction_ref_id'
+                            language: 'en'
+                        }
+                    },
+                    {
                         table: 'sys_ui_form_section'
                         id: 'e2d16685a4ec41c289e3782b23337513'
                         key: {
@@ -18516,6 +18541,13 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_page'
+                        id: 'ed28332a1a58492b8a5b2fe7aac5a96d'
+                        key: {
+                            endpoint: 'x_2327324_konnect_portal_login.do'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'ed6ab08505c243ed90b4748099fecbcb'
                         key: {
@@ -18956,6 +18988,15 @@ declare global {
                             }
                             element: 'participant'
                             position: '11'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'f33214efbab343608a65572fb782c69c'
+                        key: {
+                            name: 'x_2327324_konnect_wallet_ledger'
+                            element: 'u_payer_upi_id'
+                            language: 'en'
                         }
                     },
                     {
