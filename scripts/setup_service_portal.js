@@ -91,12 +91,12 @@ const HEADER_CSS = `
 .kf-brand { display: flex; align-items: center; gap: 10px; color: #fff !important; font-weight: 700; font-size: 18px; text-decoration: none !important; }
 .kf-brand-badge { background: #62d84e; color: #032d42; width: 32px; height: 32px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; }
 .kf-links { display: flex; align-items: center; gap: 8px; }
-.kf-link { color: #d8e6ed !important; padding: 7px 12px; border-radius: 8px; font-size: 14px; font-weight: 500; text-decoration: none !important; transition: background 0.15s, color 0.15s; }
-.kf-link:hover, .kf-link:focus { background: rgba(98,216,78,0.16); color: #62d84e !important; }
-.kf-user-box { display: flex; align-items: center; gap: 12px; margin-left: auto; }
-.kf-user-name { font-size: 13px; color: #ffffff !important; font-weight: 600; text-decoration: none !important; padding: 6px 10px; border-radius: 8px; background: rgba(255,255,255,0.08); }
-.kf-user-name:hover { background: rgba(98,216,78,0.2); color: #62d84e !important; }
-.kf-logout { font-size: 12px; color: #62d84e !important; text-decoration: none !important; padding: 5px 10px; border: 1px solid rgba(98,216,78,0.45); border-radius: 6px; font-weight: 600; }
+.kf-link { color: #d8e6ed !important; padding: 7px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600; text-decoration: none !important; transition: background 0.18s, color 0.18s, transform 0.18s; }
+.kf-link:hover, .kf-link:focus { background: rgba(98,216,78,0.18); color: #62d84e !important; transform: translateY(-1px); }
+.kf-user-box { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.kf-user-name { font-size: 13px; color: #ffffff !important; font-weight: 600; text-decoration: none !important; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,0.1); transition: background 0.18s, color 0.18s; }
+.kf-user-name:hover { background: rgba(98,216,78,0.22); color: #62d84e !important; }
+.kf-logout { font-size: 12px; color: #62d84e !important; text-decoration: none !important; padding: 6px 14px; border: 1px solid rgba(98,216,78,0.55); border-radius: 999px; font-weight: 600; transition: background 0.18s; }
 .kf-logout:hover { background: rgba(98,216,78,0.15); }
 .kf-burger { display: none; background: transparent; border: 1px solid rgba(255,255,255,0.25); color: #fff; border-radius: 6px; padding: 4px 10px; font-size: 18px; }
 @media (max-width: 767px) {
@@ -149,9 +149,14 @@ const HOME_HTML = `
     <div class="kf-card" id="kf-wallet-card">
       <div class="kf-card-head">
         <div class="kf-card-title"><i class="fa fa-credit-card"></i> My Wallet</div>
-        <span class="kf-badge" ng-class="{'kf-badge-green': data.walletStatus === 'active', 'kf-badge-amber': data.walletStatus !== 'active'}">
-          ● {{data.walletStatusLabel}}
-        </span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" class="kf-icon-btn" ng-click="c.refreshBalance()" title="Refresh Balance" aria-label="Refresh Balance">
+            <i class="fa fa-refresh" ng-class="{'fa-spin': c.refreshing}"></i>
+          </button>
+          <span class="kf-badge" ng-class="{'kf-badge-green': data.walletStatus === 'active', 'kf-badge-amber': data.walletStatus !== 'active'}">
+            ● {{data.walletStatusLabel}}
+          </span>
+        </div>
       </div>
       <div class="kf-balance-wrap" id="kf-balance">
         <div class="kf-balance-val">₹{{data.availableBalanceFormatted}}</div>
@@ -179,7 +184,12 @@ const HOME_HTML = `
         </div>
         <div class="kf-kv">
           <span class="kf-k">Wallet ID</span>
-          <span class="kf-v">{{data.walletNumber}}</span>
+          <span class="kf-v" style="display:flex;align-items:center;gap:8px;">
+            {{data.walletNumber}}
+            <button type="button" class="kf-copy-btn" ng-click="c.copyWalletId()" title="Copy Wallet ID">
+              <i class="fa" ng-class="{'fa-check': c.copied, 'fa-copy': !c.copied}"></i> {{c.copied ? 'Copied' : 'Copy'}}
+            </button>
+          </span>
         </div>
         <div class="kf-kv">
           <span class="kf-k">Status</span>
@@ -268,32 +278,37 @@ const HOME_HTML = `
 `;
 
 const HOME_CSS = `
-.kf-wrap { max-width: 1140px; margin: 0 auto; padding: 20px 16px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a; }
-.kf-hero { background: linear-gradient(120deg, #032d42 0%, #074463 70%, #0a5275 100%); border: 1px solid #032d42; border-radius: 14px; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; color: #fff; }
+.kf-wrap { max-width: 1140px; margin: 0 auto; padding: 22px 16px 44px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #032d42; }
+.kf-hero { background: linear-gradient(125deg, #ffffff 0%, #eef5f8 58%, #e9f9e6 100%); border: 1px solid #d5e1e8; border-left: 5px solid #62d84e; border-radius: 18px; padding: 22px 26px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; box-shadow: 0 6px 20px rgba(3,45,66,0.05); }
 .kf-hero-left { display: flex; align-items: center; gap: 16px; }
-.kf-hero-logo img { width: 52px; height: 52px; object-fit: contain; border-radius: 10px; background: #fff; padding: 4px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
-.kf-hero-icon { width: 52px; height: 52px; border-radius: 12px; background: #62d84e; color: #032d42; display: flex; align-items: center; justify-content: center; font-size: 24px; }
-.kf-hero-title { margin: 0; font-size: 24px; font-weight: 800; color: #ffffff; }
-.kf-hero-sub { margin: 2px 0 0; font-size: 14px; color: #b6e9ad; font-weight: 600; }
-.kf-tour-replay { background: rgba(255,255,255,0.12); border: 1px solid rgba(98,216,78,0.6); color: #62d84e; border-radius: 8px; padding: 7px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
-.kf-tour-replay:hover { background: rgba(98,216,78,0.2); }
-.kf-alert { background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; padding: 14px 16px; border-radius: 12px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
-.kf-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; margin-bottom: 20px; }
-.kf-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px 22px; box-shadow: 0 4px 14px rgba(15,23,42,0.04); }
+.kf-hero-logo img { width: 54px; height: 54px; object-fit: contain; border-radius: 14px; background: #fff; padding: 5px; border: 1px solid #e2e8f0; box-shadow: 0 4px 10px rgba(3,45,66,0.08); }
+.kf-hero-icon { width: 54px; height: 54px; border-radius: 14px; background: #032d42; color: #62d84e; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+.kf-hero-title { margin: 0; font-size: 24px; font-weight: 800; color: #032d42; letter-spacing: -0.02em; }
+.kf-hero-sub { margin: 3px 0 0; font-size: 13.5px; color: #476270; font-weight: 600; }
+.kf-tour-replay { background: #032d42; border: 1px solid #032d42; color: #62d84e; border-radius: 999px; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; transition: transform 0.18s, box-shadow 0.18s; }
+.kf-tour-replay:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(3,45,66,0.18); }
+.kf-alert { background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; padding: 14px 16px; border-radius: 14px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+.kf-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; margin-bottom: 20px; }
+.kf-card { background: #fff; border: 1px solid #dce5eb; border-radius: 18px; padding: 22px 24px; box-shadow: 0 4px 16px rgba(3,45,66,0.04); transition: transform 0.2s, box-shadow 0.2s; }
+.kf-card:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(3,45,66,0.08); }
 .kf-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-.kf-card-title { font-size: 17px; font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 8px; }
-.kf-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
-.kf-badge-green { background: #dcfce7; color: #166534; }
+.kf-card-title { font-size: 17px; font-weight: 700; color: #032d42; display: flex; align-items: center; gap: 8px; }
+.kf-icon-btn { background: #f1f5f7; border: 1px solid #dce5eb; color: #032d42; width: 32px; height: 32px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.15s; }
+.kf-icon-btn:hover { background: #e2ecf1; }
+.kf-copy-btn { background: #f1f5f7; border: 1px solid #dce5eb; color: #032d42; border-radius: 999px; padding: 3px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: background 0.15s; }
+.kf-copy-btn:hover { background: #e9f9e6; border-color: #62d84e; }
+.kf-badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.kf-badge-green { background: #e7f9e3; color: #166534; border: 1px solid #bcefb2; }
 .kf-badge-amber { background: #fef3c7; color: #92400e; }
-.kf-balance-wrap { margin-bottom: 18px; display: inline-block; padding: 4px 8px; border-radius: 8px; }
-.kf-balance-val { font-size: 34px; font-weight: 800; color: #0f172a; line-height: 1.1; }
-.kf-balance-lbl { font-size: 13px; color: #64748b; margin-top: 4px; }
+.kf-balance-wrap { margin-bottom: 20px; display: inline-block; padding: 6px 10px; border-radius: 12px; }
+.kf-balance-val { font-size: 36px; font-weight: 800; color: #032d42; line-height: 1.1; letter-spacing: -0.02em; }
+.kf-balance-lbl { font-size: 13px; color: #5b727f; margin-top: 4px; font-weight: 500; }
 .kf-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.kf-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none !important; cursor: pointer; border: 1px solid transparent; transition: all 0.15s; }
-.kf-btn-primary { background: #032d42; color: #fff !important; }
-.kf-btn-primary:hover, .kf-btn-primary:focus { background: #064463; color: #62d84e !important; }
+.kf-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; text-decoration: none !important; cursor: pointer; border: 1.5px solid transparent; transition: transform 0.18s, box-shadow 0.18s, background 0.18s, color 0.18s; }
+.kf-btn-primary { background: #032d42; color: #fff !important; box-shadow: 0 4px 12px rgba(3,45,66,0.18); }
+.kf-btn-primary:hover, .kf-btn-primary:focus { background: #054260; color: #62d84e !important; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(3,45,66,0.24); }
 .kf-btn-outline { background: #fff; color: #032d42 !important; border-color: #cbd5e1; }
-.kf-btn-outline:hover, .kf-btn-outline:focus { background: #f8fafc; border-color: #032d42; color: #032d42 !important; }
+.kf-btn-outline:hover, .kf-btn-outline:focus { background: #f3faf2; border-color: #62d84e; color: #032d42 !important; transform: translateY(-1px); }
 .kf-btn-sm { padding: 8px 16px; font-size: 13px; }
 .kf-kv-list { display: flex; flex-direction: column; gap: 12px; }
 .kf-kv { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9; }
@@ -445,9 +460,29 @@ const HOME_SERVER = `
 const HOME_CLIENT = `
 function($scope, $timeout) {
   var c = this;
-  c.tourPhase = 'welcome'; // Shows every time participant opens/logs into portal
+  var tourKey = 'kf_tour_seen_' + ((c.data && c.data.userEmail) || 'participant');
+  c.tourPhase = sessionStorage.getItem(tourKey) ? 'done' : 'welcome'; // 1 time per login session
   c.stepIndex = 0;
   c.calloutStyle = {};
+  c.refreshing = false;
+  c.copied = false;
+
+  c.refreshBalance = function() {
+    c.refreshing = true;
+    c.server.update().then(function() {
+      c.refreshing = false;
+    }, function() {
+      c.refreshing = false;
+    });
+  };
+
+  c.copyWalletId = function() {
+    if (navigator.clipboard && c.data && c.data.walletNumber) {
+      navigator.clipboard.writeText(c.data.walletNumber);
+      c.copied = true;
+      $timeout(function() { c.copied = false; }, 1800);
+    }
+  };
 
   c.steps = [
     { id: 'kf-balance', title: 'Available Balance', desc: 'Your live KonnectFest digital coupon balance updates automatically after every top-up or purchase.' },
@@ -485,6 +520,7 @@ function($scope, $timeout) {
   };
 
   c.skipTour = function() {
+    sessionStorage.setItem(tourKey, '1');
     c.tourPhase = 'done';
     clearRings();
   };
