@@ -89,8 +89,8 @@ function creditWalletFromPayment(payGr: GlideRecord, paymentId: string, signatur
     const refVal = utrRef || payGr.getValue('utr_reference') || paymentId
     const upiVal = payerUpi || 'N/A'
     ledGr.setValue('notes', 'UPI ID: ' + upiVal + ' | Ref: ' + refVal)
-    ledGr.setValue('payer_upi_id', upiVal)
-    ledGr.setValue('transaction_ref_id', refVal)
+    ledGr.setValue('u_payer_upi_id', upiVal)
+    ledGr.setValue('u_transaction_ref_id', refVal)
     ledGr.insert()
 
     return {
