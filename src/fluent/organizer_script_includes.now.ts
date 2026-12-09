@@ -226,8 +226,6 @@ KonnectFestOrganizerAPI.prototype = Object.extendsObject(global.AbstractAjaxProc
                 prefGr.setValue('value', '/x/2327324/konnectfest-participant/home');
                 if (prefGr.isNewRecord()) prefGr.insert();
                 else prefGr.update();
-
-                partGr.setValue('sys_user', userSysId);
             }
         }
 
@@ -257,8 +255,23 @@ KonnectFestOrganizerAPI.prototype = Object.extendsObject(global.AbstractAjaxProc
             }
         }
 
+        // Re-fetch a clean GlideRecord to ensure status='active' persists reliably
+        var updPartGr = new GlideRecord('x_2327324_konnect_participant');
+        if (!updPartGr.get(partId)) {
+            return { success: false, message: 'Participant record could not be reloaded for activation.' };
+        }
+        if (userSysId) {
+            updPartGr.setValue('sys_user', userSysId);
+        }
+        if (tempPassword && tempPassword !== 'Use your existing KonnectFest password') {
+            updPartGr.setValue('access_password', tempPassword);
+        }
+        updPartGr.setValue('status', 'active');
+        var updated = updPartGr.update();
+        if (!updated) {
+            return { success: false, message: 'Failed to update participant status to active.' };
+        }
         partGr.setValue('status', 'active');
-        partGr.update();
 
         gs.eventQueue('x_2327324_konnect.wallet.activated', walGr, partId, tempPassword || 'Use existing password');
 

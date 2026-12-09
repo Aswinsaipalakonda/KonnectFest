@@ -3177,14 +3177,206 @@ export function handleParticipantChangePassword(request: any, response: any) {
 /**
  * 7. VENDOR: Point-of-Sale (POS) Menu Catalog Management
  */
+function resolveActiveVendorForUser(requestedVendorSysId?: string): any {
+    const userId = gs.getUserID()
+    const isOrgOrAdmin = gs.hasRole('x_2327324_konnect.organizer_admin') || gs.hasRole('admin')
+    const venGr = new GlideRecord('x_2327324_konnect_vendor')
+
+    if (requestedVendorSysId && isOrgOrAdmin) {
+        if (venGr.get(requestedVendorSysId)) return venGr
+        return null
+    }
+
+    if (requestedVendorSysId) {
+        if (venGr.get(requestedVendorSysId) && venGr.getValue('assigned_user') === userId) {
+            return venGr
+        }
+    }
+
+    venGr.addQuery('assigned_user', userId)
+    venGr.addQuery('status', 'active')
+    venGr.orderByDesc('sys_created_on')
+    venGr.query()
+    if (venGr.next()) return venGr
+
+    if (isOrgOrAdmin) {
+        const fallback = new GlideRecord('x_2327324_konnect_vendor')
+        fallback.addQuery('status', 'active')
+        fallback.orderByDesc('sys_created_on')
+        fallback.query()
+        if (fallback.next()) return fallback
+    }
+
+    return null
+}
+
+function findEventLogoAttachmentId(eventSysId: string): string {
+    if (!eventSysId) return ''
+    const attGr = new GlideRecord('sys_attachment')
+    attGr.addQuery('table_name', 'x_2327324_konnect_event')
+    attGr.addQuery('table_sys_id', eventSysId)
+    attGr.orderByDesc('sys_created_on')
+    attGr.query()
+    while (attGr.next()) {
+        const ct = String(attGr.getValue('content_type') || '').toLowerCase()
+        if (ct.indexOf('image/') === 0) {
+            return attGr.getUniqueValue()
+        }
+    }
+    return ''
+}
+
+export function handleVendorContext(request: any, response: any) {
+    try {
+        const requestedVendorSysId = getQueryParam(request, 'vendor_sys_id')
+        const venGr = resolveActiveVendorForUser(requestedVendorSysId)
+        if (!venGr) {
+            response.setStatus(404)
+            response.setBody({ success: false, message: 'No active vendor stall assigned to your user account.' })
+            return
+        }
+
+        const vendorSysId = venGr.getUniqueValue()
+        const eventSysId = venGr.getValue('event') || ''
+        let eventName = ''
+        let eventState = ''
+        if (eventSysId) {
+            const evGr = new GlideRecord('x_2327324_konnect_event')
+            if (evGr.get(eventSysId)) {
+                eventName = evGr.getValue('name') || ''
+                eventState = evGr.getValue('state') || ''
+            }
+        }
+
+        let stallCode = venGr.getValue('stall_number') || ''
+        let stallName = venGr.getValue('name') || ''
+        const stallGr = new GlideRecord('x_2327324_konnect_vendor_stall')
+        stallGr.addQuery('vendor', vendorSysId)
+        stallGr.orderByDesc('sys_created_on')
+        stallGr.query()
+        if (stallGr.next()) {
+            stallCode = stallGr.getValue('stall_code') || stallCode
+            stallName = stallGr.getValue('stall_name') || stallName
+        }
+
+        const logoAttId = findEventLogoAttachmentId(eventSysId)
+        const eventLogoUrl = logoAttId
+            ? `/api/x_2327324_konnect/konnectfest/vendor/event-logo?event_sys_id=${encodeURIComponent(eventSysId)}&t=${encodeURIComponent(logoAttId)}`
+            : ''
+        const qrExpirySeconds = parseInt(gs.getProperty('x_2327324_konnect.qr_expiry_seconds', '120') || '120', 10)
+
+        response.setStatus(200)
+        response.setBody({
+            success: true,
+            vendor: {
+                sys_id: vendorSysId,
+                number: venGr.getValue('number') || '',
+                name: venGr.getValue('name') || '',
+                stall_number: stallCode,
+                stall_name: stallName,
+                category: venGr.getDisplayValue('category') || '',
+                status: venGr.getValue('status') || '',
+            },
+            event: {
+                sys_id: eventSysId,
+                name: eventName,
+                state: eventState,
+                logo_url: eventLogoUrl,
+            },
+            qrExpirySeconds: qrExpirySeconds > 0 ? qrExpirySeconds : 120,
+        })
+    } catch (e: any) {
+        response.setStatus(500)
+        response.setBody({ success: false, message: e.message || 'Error loading vendor context' })
+    }
+}
+
+export function handleVendorEventLogo(request: any, response: any) {
+    try {
+        const eventSysId = getQueryParam(request, 'event_sys_id')
+        if (!eventSysId) {
+            response.setStatus(400)
+            response.setBody({ success: false, message: 'event_sys_id is required.' })
+            return
+        }
+
+        const attId = findEventLogoAttachmentId(eventSysId)
+        if (attId) {
+            const scopedAtt = new ScopedGlideSysAttachment()
+            const wrote = scopedAtt.writeAttachmentToResponse(attId, response)
+            if (wrote) return
+        }
+
+        response.setStatus(404)
+        response.setBody({ success: false, message: 'No event logo attachment found.' })
+    } catch (e: any) {
+        response.setStatus(500)
+        response.setBody({ success: false, message: e.message || 'Error retrieving event logo' })
+    }
+}
+
+export function handleVendorTxStatus(request: any, response: any) {
+    try {
+        const txSysId = getQueryParam(request, 'tx_sys_id')
+        const requestedVendorSysId = getQueryParam(request, 'vendor_sys_id')
+        const venGr = resolveActiveVendorForUser(requestedVendorSysId)
+        if (!venGr) {
+            response.setStatus(403)
+            response.setBody({ success: false, message: 'Vendor stall not found for current user.' })
+            return
+        }
+
+        const txGr = new GlideRecord('x_2327324_konnect_purchase_tx')
+        if (!txSysId || !txGr.get(txSysId)) {
+            response.setStatus(404)
+            response.setBody({ success: false, message: 'Transaction not found.' })
+            return
+        }
+
+        const isOrgOrAdmin = gs.hasRole('x_2327324_konnect.organizer_admin') || gs.hasRole('admin')
+        if (!isOrgOrAdmin && txGr.getValue('vendor') !== venGr.getUniqueValue()) {
+            response.setStatus(403)
+            response.setBody({ success: false, message: 'Access denied for this transaction.' })
+            return
+        }
+
+        let st = txGr.getValue('status') || ''
+        const expStr = txGr.getValue('qr_expires_at') || ''
+        if (st === 'pending' && expStr) {
+            const expGdt = new GlideDateTime(expStr)
+            if (new GlideDateTime().after(expGdt)) {
+                txGr.setValue('status', 'expired')
+                txGr.setValue('rejection_reason', 'QR token expired before participant confirmation')
+                txGr.update()
+                st = 'expired'
+            }
+        }
+
+        response.setStatus(200)
+        response.setBody({
+            success: true,
+            sys_id: txGr.getUniqueValue(),
+            transaction_id: txGr.getValue('transaction_id') || '',
+            status: st,
+            amount: parseFloat(txGr.getValue('amount') || '0'),
+            participant_name: txGr.getDisplayValue('participant') || '-',
+            confirmed_at: txGr.getValue('confirmed_at') || '',
+            rejection_reason: txGr.getValue('rejection_reason') || '',
+        })
+    } catch (e: any) {
+        response.setStatus(500)
+        response.setBody({ success: false, message: e.message || 'Error checking transaction status' })
+    }
+}
+
 export function handleVendorMenuGet(request: any, response: any) {
     try {
         const vendorSysId = getQueryParam(request, 'vendor_sys_id')
-        const venGr = new GlideRecord('x_2327324_konnect_vendor')
+        const venGr = resolveActiveVendorForUser(vendorSysId)
         let items: any[] = []
-        if (vendorSysId && venGr.get(vendorSysId)) {
+        if (venGr) {
             const catalogStr = venGr.getValue('menu_catalog_json')
-            if (catalogStr !== null && catalogStr !== undefined && catalogStr !== '') {
+            if (catalogStr && String(catalogStr).trim() !== '') {
                 try {
                     const parsed = JSON.parse(catalogStr)
                     if (Array.isArray(parsed)) {
@@ -3197,36 +3389,40 @@ export function handleVendorMenuGet(request: any, response: any) {
         response.setBody({ success: true, items })
     } catch (e: any) {
         response.setStatus(500)
-        response.setBody({ success: false, message: e.message || 'Menu error' })
+        response.setBody({ success: false, message: e.message || 'Menu fetch error' })
     }
 }
 
 export function handleVendorMenuSave(request: any, response: any) {
     try {
-        const body = (request.body && request.body.data) ? request.body.data : {}
-        const vendorSysId = body.vendor_sys_id
+        let body = request && request.body ? request.body.data : {}
+        if (typeof body === 'string') {
+            try { body = JSON.parse(body) } catch (_e) { body = {} }
+        }
+        body = body || {}
+        const vendorSysId = body.vendor_sys_id || getQueryParam(request, 'vendor_sys_id')
         const items = Array.isArray(body.items) ? body.items : []
 
-        if (!vendorSysId) {
-            response.setStatus(400)
-            response.setBody({ success: false, message: 'vendor_sys_id is required.' })
-            return
-        }
-
-        const venGr = new GlideRecord('x_2327324_konnect_vendor')
-        if (!venGr.get(vendorSysId)) {
+        const venGr = resolveActiveVendorForUser(vendorSysId)
+        if (!venGr) {
             response.setStatus(404)
-            response.setBody({ success: false, message: 'Vendor not found.' })
+            response.setBody({ success: false, message: 'No active vendor stall found for current user.' })
             return
         }
 
         venGr.setValue('menu_catalog_json', JSON.stringify(items))
-        venGr.update()
+        const updatedId = venGr.update()
+        if (!updatedId) {
+            response.setStatus(500)
+            response.setBody({ success: false, message: 'Failed to save POS menu catalog.' })
+            return
+        }
+
         response.setStatus(200)
         response.setBody({ success: true, message: 'POS Menu items saved successfully!', items })
     } catch (e: any) {
         response.setStatus(500)
-        response.setBody({ success: false, message: e.message || 'Menu error' })
+        response.setBody({ success: false, message: e.message || 'Menu save error' })
     }
 }
 
@@ -3379,7 +3575,7 @@ export function handleBulkAllocateWallets(request: any, response: any) {
         if (targetParticipantId) {
             pGr.addQuery('sys_id', targetParticipantId)
         } else {
-            pGr.addQuery('status', 'verified')
+            pGr.addQuery('status', 'IN', 'pending_wallet,verified')
         }
         pGr.query()
 
@@ -3387,7 +3583,7 @@ export function handleBulkAllocateWallets(request: any, response: any) {
         while (pGr.next()) {
             const partId = pGr.getUniqueValue()
             const st = pGr.getValue('status')
-            if (st !== 'verified' && !targetParticipantId) continue
+            if (st !== 'pending_wallet' && st !== 'verified' && !targetParticipantId) continue
 
             // Find event from registration if needed
             let evId = eventSysId
@@ -3417,13 +3613,17 @@ export function handleBulkAllocateWallets(request: any, response: any) {
                 wGr.insert()
             }
 
-            // 2. Ensure access_password is set and activate participant (fires Welcome Email Notification)
-            if (!pGr.getValue('access_password')) {
-                pGr.setValue('access_password', String(Math.floor(100000 + Math.random() * 900000)))
+            // 2. Ensure access_password is set, activate participant, and queue single credential email
+            let accessPwd = pGr.getValue('access_password') || ''
+            if (!accessPwd) {
+                accessPwd = 'Kf@' + String(Math.floor(100000 + Math.random() * 900000))
+                pGr.setValue('access_password', accessPwd)
             }
             pGr.setValue('status', 'active')
-            pGr.update()
-            count++
+            if (pGr.update()) {
+                gs.eventQueue('x_2327324_konnect.wallet.activated', wGr, partId, accessPwd)
+                count++
+            }
         }
 
         response.setStatus(200)

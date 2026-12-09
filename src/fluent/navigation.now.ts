@@ -54,6 +54,20 @@ export const modVendorWorkspace = Record({
     },
 })
 
+export const modVendorPos = Record({
+    $id: Now.ID['mod_vendor_pos'],
+    table: 'sys_app_module',
+    data: {
+        title: 'Vendor POS',
+        application: konnectfestMenu,
+        link_type: 'DIRECT',
+        query: 'x_2327324_konnect_vendor_pos.do',
+        active: true,
+        order: 310,
+        roles: ['x_2327324_konnect.vendor', 'x_2327324_konnect.organizer_admin'],
+    },
+})
+
 export const modParticipantPortal = Record({
     $id: Now.ID['mod_participant_portal'],
     table: 'sys_app_module',

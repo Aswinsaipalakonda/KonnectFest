@@ -146,6 +146,10 @@ declare global {
                         table: 'sys_security_acl'
                         id: 'baf573d8bdc8491eb72595db40451341'
                     }
+                    acl_uipage_vendor_pos: {
+                        table: 'sys_security_acl'
+                        id: '7d699f38b22e4b359988c7bc7f94a1e4'
+                    }
                     acl_ux_route_financer_ws: {
                         table: 'sys_security_acl'
                         id: 'd58d4c031e72447cb09e3f656eaa32a7'
@@ -276,6 +280,10 @@ declare global {
                         table: 'sys_ux_applicability_m2m_list'
                         id: '6de3cdbbef4c41e18c1c5b7e36c88779'
                     }
+                    app_list_fin_vend: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: 'd9ad225164fd4c0cb7289f68e7900dc1'
+                    }
                     app_list_fin_vled: {
                         table: 'sys_ux_applicability_m2m_list'
                         id: '619bd17a402a47168e6fdec859178291'
@@ -401,6 +409,7 @@ declare global {
                     app_list_ven_coup: {
                         table: 'sys_ux_applicability_m2m_list'
                         id: 'd4b248ef4e0f4cb38a2c3d4028b36c4e'
+                        deleted: true
                     }
                     app_list_ven_fail: {
                         table: 'sys_ux_applicability_m2m_list'
@@ -542,6 +551,10 @@ declare global {
                         table: 'sys_script'
                         id: '9aa92247a3bf4e8a8791e8859bf73795'
                     }
+                    br_purchase_tx_vendor_guard: {
+                        table: 'sys_script'
+                        id: 'd039d7f2d2f64ee097b16e64f7a4df15'
+                    }
                     br_vendor_isolate_ledger: {
                         table: 'sys_script'
                         id: '9c95c9acdde74a99a807ea05b545d705'
@@ -557,10 +570,6 @@ declare global {
                     br_vendor_isolate_tx: {
                         table: 'sys_script'
                         id: '9bb620acc46f4dafa879e67ceaa12af0'
-                    }
-                    br_purchase_tx_vendor_guard: {
-                        table: 'sys_script'
-                        id: 'd039d7f2d2f64ee097b16e64f7a4df15'
                     }
                     br_vendor_ledger_immutable: {
                         table: 'sys_script'
@@ -741,6 +750,10 @@ declare global {
                         table: 'sys_ux_list'
                         id: '56f94a576d044535b55f587a6ffefe00'
                     }
+                    list_fin_vendors_settle: {
+                        table: 'sys_ux_list'
+                        id: '524c30a21e664be48ffc2a647c803ec7'
+                    }
                     list_fin_vledger_unsettled: {
                         table: 'sys_ux_list'
                         id: '71dfc64bff05414e9cf0d978851dd33f'
@@ -862,6 +875,7 @@ declare global {
                     list_ven_coupons: {
                         table: 'sys_ux_list'
                         id: '44c56293120f4ad38cdee8944eeb45d4'
+                        deleted: true
                     }
                     list_ven_failed_tx: {
                         table: 'sys_ux_list'
@@ -970,6 +984,10 @@ declare global {
                     mod_vendor_ledger: {
                         table: 'sys_app_module'
                         id: 'eadef2d9c0214da6acd3d003a9d8f68c'
+                    }
+                    mod_vendor_pos: {
+                        table: 'sys_app_module'
+                        id: 'f339eb48e67244d68d60bdd45896fac7'
                     }
                     mod_vendor_workspace: {
                         table: 'sys_app_module'
@@ -1115,6 +1133,7 @@ declare global {
                     par_w_fin_9: {
                         table: 'par_dashboard_widget'
                         id: '4caa8fe0213b4b6aa3abbafeadf455a4'
+                        deleted: true
                     }
                     par_w_org_1: {
                         table: 'par_dashboard_widget'
@@ -1300,6 +1319,18 @@ declare global {
                         table: 'sys_ws_operation'
                         id: '05cb55e455bf4b8b95a0f8dd4b82324d'
                     }
+                    route_gateway_create_order: {
+                        table: 'sys_ws_operation'
+                        id: '4d065540f0e8452aa4b3a1f122f8cd33'
+                    }
+                    route_gateway_verify: {
+                        table: 'sys_ws_operation'
+                        id: '87fc72a71b804f29940c2bafaf2f15bc'
+                    }
+                    route_gateway_webhook: {
+                        table: 'sys_ws_operation'
+                        id: '6ecf176393924383852131297f272cbd'
+                    }
                     route_get_qr_details: {
                         table: 'sys_ws_operation'
                         id: '2aeab9345cc54f4b9b1dc329e91ef24d'
@@ -1376,6 +1407,10 @@ declare global {
                         table: 'sys_ws_operation'
                         id: 'f9027d4b8b7948048b16307f93030e54'
                     }
+                    route_vendor_context: {
+                        table: 'sys_ws_operation'
+                        id: '1f52921b628e4c7c9f3806d6fadcee2c'
+                    }
                     route_vendor_create_qr: {
                         table: 'sys_ws_operation'
                         id: '1236dda6f5964a22b4796493309caf57'
@@ -1383,6 +1418,10 @@ declare global {
                     route_vendor_dashboard: {
                         table: 'sys_ws_operation'
                         id: '7a1cb88b04ea48d68bffeff3f87e630b'
+                    }
+                    route_vendor_event_logo: {
+                        table: 'sys_ws_operation'
+                        id: '4384ffb9fbda4f30ad5cc40926e1a1d1'
                     }
                     route_vendor_menu_get: {
                         table: 'sys_ws_operation'
@@ -1395,6 +1434,10 @@ declare global {
                     route_vendor_pos_qr: {
                         table: 'sys_ws_operation'
                         id: 'd5c7807a379c46788da636c235099a26'
+                    }
+                    route_vendor_tx_status: {
+                        table: 'sys_ws_operation'
+                        id: 'b11ba297eaaf4ce9b1fee0e9d4f5ea4b'
                     }
                     route_verify_payment: {
                         table: 'sys_ws_operation'
@@ -1466,6 +1509,10 @@ declare global {
                         table: 'sys_module'
                         id: '3f7702f6655a449a8f813a78bd423b46'
                     }
+                    src_server_gatewayService_ts: {
+                        table: 'sys_module'
+                        id: '026e8c27318b499a97ae337e59196508'
+                    }
                     src_server_participantRules_ts: {
                         table: 'sys_module'
                         id: 'a30b8a52f00842c0a733a7d9c388f355'
@@ -1490,10 +1537,6 @@ declare global {
                         table: 'sys_module'
                         id: '40eb512e3e2748de9426d6c7da4d4739'
                     }
-                    src_server_vendorRules_ts: {
-                        table: 'sys_module'
-                        id: '0bec2f34b7824505af2a594a3baef6e5'
-                    }
                     src_server_vendor_vendorBusinessRules_ts: {
                         table: 'sys_module'
                         id: 'e0202b4543214be1a60700cf0de84c06'
@@ -1501,6 +1544,10 @@ declare global {
                     src_server_vendor_vendorService_ts: {
                         table: 'sys_module'
                         id: '5a1c89beebd942b19ed0cac60ef3eb38'
+                    }
+                    src_server_vendorRules_ts: {
+                        table: 'sys_module'
+                        id: '0bec2f34b7824505af2a594a3baef6e5'
                     }
                     src_server_walletService_ts: {
                         table: 'sys_module'
@@ -2210,6 +2257,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '035611e1d01e4e12ac8b863e9f9a9274'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b7610ab61f1548138245509b969dcee6'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 120s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '14'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '036937934e6e4cf9840d685b2fdb8371'
                         deleted: true
@@ -2249,6 +2318,13 @@ declare global {
                             name: 'x_495021_konnect_registration'
                             element: 'event'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_page'
+                        id: '03de5aaa2a9940c2bfa0481a6f88a6e4'
+                        key: {
+                            endpoint: 'x_2327324_konnect_vendor_pos.do'
                         }
                     },
                     {
@@ -2566,6 +2642,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '08860ceb87ec4566a8864df86927a796'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b7610ab61f1548138245509b969dcee6'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 120s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'rejection_reason'
+                            position: '13'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '0886e3dc39274a1c8182ffdd1087fe3d'
                         key: {
@@ -2832,6 +2930,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '0b6c3b6f1a5749fa8eb2f3dd02e20746'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '27b86b5ec25048a992a7cc5fa77edf45'
@@ -2937,6 +3036,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '0d0afced474b4d1f88ba508f16745f73'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '27b86b5ec25048a992a7cc5fa77edf45'
@@ -3221,6 +3321,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '10db05b9e5174e028c165735f0a1fc5b'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '27b86b5ec25048a992a7cc5fa77edf45'
@@ -3544,6 +3645,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '15dee18ad9a64c59b65bae2c5b84d722'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '27b86b5ec25048a992a7cc5fa77edf45'
@@ -3568,6 +3670,28 @@ declare global {
                         id: '15e772c336e4431f85e33eb9071a4b6b'
                         key: {
                             name: 'x_2327324_konnect_vendor'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '15f7086f8edb4911bb6523ec9769c279'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b7610ab61f1548138245509b969dcee6'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 120s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'vendor'
+                            position: '4'
                         }
                     },
                     {
@@ -4249,6 +4373,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '2320fc18e45042f0b3d60fbe9cb50fac'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b7610ab61f1548138245509b969dcee6'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 120s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'status'
+                            position: '8'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '2321dc08e1b74c6eb8df6ee3f9c6b892'
                         deleted: true
@@ -4323,6 +4469,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '24c57eb65c274ac1a82372aedbaad726'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '27b86b5ec25048a992a7cc5fa77edf45'
@@ -4490,6 +4637,7 @@ declare global {
                     {
                         table: 'sys_ui_section'
                         id: '27b86b5ec25048a992a7cc5fa77edf45'
+                        deleted: true
                         key: {
                             name: 'x_2327324_konnect_purchase_tx'
                             caption: 'POS Purchase & 60s QR Details'
@@ -4585,6 +4733,28 @@ declare global {
                             value: 'rejected'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '2a15e65517134e5b835c6dfd7b7ba358'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b7610ab61f1548138245509b969dcee6'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 120s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'number'
+                            position: '1'
                         }
                     },
                     {
@@ -4793,6 +4963,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '2e707571138e4c9e9000bda5ca6a30ed'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b7610ab61f1548138245509b969dcee6'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 120s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'event'
+                            position: '3'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '2e7e1212486945f7926bda2b6943c1d2'
                         key: {
@@ -4839,6 +5031,14 @@ declare global {
                             }
                             element: 'name'
                             position: '2'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '2f74977a35224777ba74a2ec0891bcab'
+                        key: {
+                            name: 'x_2327324_konnect_payment'
+                            element: 'gateway_status'
                         }
                     },
                     {
@@ -4927,6 +5127,17 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: '324f95e4aa7b491d8f6fc965b011814a'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'category'
+                            value: 'beverages'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '3257267539c74bfb8d800e396c1a1db9'
                         key: {
@@ -4959,17 +5170,6 @@ declare global {
                             }
                             element: 'item_name'
                             position: '7'
-                        }
-                    },
-                    {
-                        table: 'sys_choice'
-                        id: '324f95e4aa7b491d8f6fc965b011814a'
-                        key: {
-                            name: 'x_2327324_konnect_vendor_product'
-                            element: 'category'
-                            value: 'beverages'
-                            language: 'en'
-                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -5459,6 +5659,28 @@ declare global {
                         id: '387d31c23b4d4d3fa9da10cb4f6542dd'
                         key: {
                             name: 'x_2327324_konnect_digital_coupon'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '38bd9ba4de9c455099df7bed0afe07a9'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b7610ab61f1548138245509b969dcee6'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 120s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'item_description'
+                            position: '5'
                         }
                     },
                     {
@@ -6232,8 +6454,22 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '427000248d5d449e87544dfea6bbb5e0'
+                        key: {
+                            sys_security_acl: '7d699f38b22e4b359988c7bc7f94a1e4'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: '42892722453f487c9eec5ae67e013bbb'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '27b86b5ec25048a992a7cc5fa77edf45'
@@ -6267,6 +6503,15 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_documentation'
+                        id: '429e60f6ade6479b9fe48c78dc3bba40'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'number'
+                            language: 'en'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: '42a4c87b109044eebd6cdf4b50dd950d'
                         key: {
@@ -6286,15 +6531,6 @@ declare global {
                             }
                             element: 'category'
                             position: '3'
-                        }
-                    },
-                    {
-                        table: 'sys_documentation'
-                        id: '429e60f6ade6479b9fe48c78dc3bba40'
-                        key: {
-                            name: 'x_2327324_konnect_vendor_product'
-                            element: 'number'
-                            language: 'en'
                         }
                     },
                     {
@@ -6325,16 +6561,6 @@ declare global {
                         }
                     },
                     {
-                        table: 'par_dashboard_permission'
-                        id: '43d7da399a134a93a9df2cddb60ff4c7'
-                        key: {
-                            dashboard: '155225d700a146af81444ee081623374'
-                            user: 'NULL'
-                            group: 'NULL'
-                            role: '754a6cdbfd7e4ce9b4882601c4b20bd8'
-                        }
-                    },
-                    {
                         table: 'sys_security_acl_role'
                         id: '4385b5315ae74dc881d9930ceebd9de5'
                         key: {
@@ -6345,6 +6571,16 @@ declare global {
                                     name: 'x_2327324_konnect.organizer_admin'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'par_dashboard_permission'
+                        id: '43d7da399a134a93a9df2cddb60ff4c7'
+                        key: {
+                            dashboard: '155225d700a146af81444ee081623374'
+                            user: 'NULL'
+                            group: 'NULL'
+                            role: '754a6cdbfd7e4ce9b4882601c4b20bd8'
                         }
                     },
                     {
@@ -6372,6 +6608,28 @@ declare global {
                             name: 'x_2327324_konnect_settlement'
                             element: 'vendor'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '445200d84d714594883bcd6146f3e154'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b7610ab61f1548138245509b969dcee6'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 120s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'confirmed_at'
+                            position: '12'
                         }
                     },
                     {
@@ -6420,6 +6678,28 @@ declare global {
                                     name: 'x_2327324_konnect.financer'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '459d35122f104bb89baca3cde6a318eb'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b7610ab61f1548138245509b969dcee6'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 120s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'qr_token'
+                            position: '9'
                         }
                     },
                     {
@@ -6675,6 +6955,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '4939fc2f7d984e7fa434ad84fcf30b18'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '27b86b5ec25048a992a7cc5fa77edf45'
@@ -7188,6 +7469,17 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: '51bca5df73574e1e8942294b4ed69846'
+                        key: {
+                            name: 'x_2327324_konnect_payment'
+                            element: 'gateway_status'
+                            value: 'initiated'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_user_role'
                         id: '51c600322aa745de84343a97579b83da'
                         deleted: true
@@ -7242,6 +7534,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_number'
+                        id: '52902888255f4155a54ebaee1bb13d0c'
+                        key: {
+                            category: 'x_2327324_konnect_vendor_product'
+                            prefix: 'PRD'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: '52a3d6b1dfff41fa9f559a76af7ff92a'
                         key: {
@@ -7270,14 +7570,6 @@ declare global {
                             name: 'x_2327324_konnect_participant_imp'
                             element: 'NULL'
                             language: 'en'
-                        }
-                    },
-                    {
-                        table: 'sys_number'
-                        id: '52902888255f4155a54ebaee1bb13d0c'
-                        key: {
-                            category: 'x_2327324_konnect_vendor_product'
-                            prefix: 'PRD'
                         }
                     },
                     {
@@ -7432,6 +7724,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice_set'
+                        id: '551a171771194e0f8d10a315954b9622'
+                        key: {
+                            name: 'x_2327324_konnect_payment'
+                            element: 'gateway_status'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '5564e353ff7548a78f50af12cb4f3fef'
                         deleted: true
@@ -7469,6 +7769,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '55f0d56076544533ba00d173b689a71b'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '27b86b5ec25048a992a7cc5fa77edf45'
@@ -7720,6 +8021,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '5bbf8f2b66d6450085b52120f3f674d0'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b7610ab61f1548138245509b969dcee6'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 120s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'qr_expires_at'
+                            position: '10'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '5bc55eade7f9458587a4a317595a8d07'
                         deleted: true
@@ -7841,6 +8164,19 @@ declare global {
                             }
                             element: 'status'
                             position: '8'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '5d57606fad9b4e30a85409bc9e8d5ec4'
+                        key: {
+                            sys_security_acl: '7d699f38b22e4b359988c7bc7f94a1e4'
+                            sys_user_role: {
+                                id: 'fd005092a2ad4397945afc0fa039ae69'
+                                key: {
+                                    name: 'x_2327324_konnect.vendor'
+                                }
+                            }
                         }
                     },
                     {
@@ -8232,6 +8568,17 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_payment'
                             element: 'wallet_credit_timestamp'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '6140d0bfe72248b8b7db0db56bab28d8'
+                        key: {
+                            name: 'x_2327324_konnect_payment'
+                            element: 'status'
+                            value: 'captured'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -9993,6 +10340,15 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_documentation'
+                        id: '79e45a6c19a34d2488f3091d0ad21b0e'
+                        key: {
+                            name: 'x_2327324_konnect_payment'
+                            element: 'gateway_order_id'
+                            language: 'en'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '79e745ca164f4344a184383c507ead0f'
                         key: {
@@ -10030,6 +10386,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '7a46e2081c134e37b1601ca51cbaafda'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '27b86b5ec25048a992a7cc5fa77edf45'
@@ -10090,6 +10447,39 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_audit_log'
                             element: 'number'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: '7ad504dbf9a246b1b72a7ce597422ca4'
+                        key: {
+                            sys_ui_form: {
+                                id: '22d5a35ec3174aa690908c6708e40a01'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: 'b7610ab61f1548138245509b969dcee6'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 120s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
                         }
                     },
                     {
@@ -10988,6 +11378,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '897c962713c54eb99cdba59eadce7fb5'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '27b86b5ec25048a992a7cc5fa77edf45'
@@ -11094,6 +11485,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '8b71c5264add41cea29f96ee964ed75b'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '27b86b5ec25048a992a7cc5fa77edf45'
@@ -12286,6 +12678,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '9aa6695d6b78455da0cbfc84bbddfc61'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b7610ab61f1548138245509b969dcee6'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 120s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '7'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '9ad1c828b3794073bc97724f92315417'
                         deleted: true
@@ -12802,6 +13216,15 @@ declare global {
                     },
                     {
                         table: 'sys_documentation'
+                        id: '9fe78f5cf3624e0cb67b790ca426984b'
+                        key: {
+                            name: 'x_2327324_konnect_payment'
+                            element: 'gateway_status'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
                         id: '9feb5b9122b64adf825baa8e91c4e6e5'
                         deleted: true
                         key: {
@@ -12991,6 +13414,14 @@ declare global {
                     },
                     {
                         table: 'sys_dictionary'
+                        id: 'a32d2e8828b945fa825f40c5762d452c'
+                        key: {
+                            name: 'x_2327324_konnect_payment'
+                            element: 'gateway_order_id'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
                         id: 'a37c7a87ebfa42de898c7ac59645f0c3'
                         key: {
                             name: 'x_2327324_konnect_payment'
@@ -13011,6 +13442,28 @@ declare global {
                         id: 'a3915357c0874fa39d2ffe64da64ae81'
                         key: {
                             name: 'x_2327324_konnect_vendor_stall'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'a3efdca5f0e84be8a7fe9edf0dc8a9b3'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b7610ab61f1548138245509b969dcee6'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 120s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'participant'
+                            position: '11'
                         }
                     },
                     {
@@ -13132,6 +13585,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: 'a5a8ae0203e645b6b487f5b0ab45bc6c'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '27b86b5ec25048a992a7cc5fa77edf45'
@@ -13185,6 +13639,28 @@ declare global {
                             }
                             element: 'reviewed_by'
                             position: '13'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'a64eb7ba94c94676869c802a71e78d94'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b7610ab61f1548138245509b969dcee6'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 120s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'transaction_id'
+                            position: '2'
                         }
                     },
                     {
@@ -13282,6 +13758,28 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_refund_request'
                             element: 'status'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'a755873ec64e4b3f901eba6559e0d7d5'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b7610ab61f1548138245509b969dcee6'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 120s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'amount'
+                            position: '6'
                         }
                     },
                     {
@@ -13713,6 +14211,15 @@ declare global {
                     },
                     {
                         table: 'sys_documentation'
+                        id: 'ad910192ecf64dffbc7b243e6f41077a'
+                        key: {
+                            name: 'x_2327324_konnect_payment'
+                            element: 'gateway_payment_id'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
                         id: 'ada13affb1434a1fb80a243e12fbe786'
                         deleted: true
                         key: {
@@ -13893,6 +14400,17 @@ declare global {
                                     name: 'x_2327324_konnect.vendor'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'b10571f2bac84f5a81ddbbbfa1ed2fc1'
+                        key: {
+                            name: 'x_2327324_konnect_payment'
+                            element: 'status'
+                            value: 'failed'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -14410,6 +14928,21 @@ declare global {
                             value: 'closed'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: 'b7610ab61f1548138245509b969dcee6'
+                        key: {
+                            name: 'x_2327324_konnect_purchase_tx'
+                            caption: 'POS Purchase & 120s QR Details'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
                         }
                     },
                     {
@@ -15131,6 +15664,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: 'c21e721ed241496786cc87e456dcdd2e'
+                        key: {
+                            name: 'x_2327324_konnect_payment'
+                            element: 'gateway_payment_id'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'c220ec6647854d839a0159964b3f86c4'
                         deleted: true
@@ -15253,6 +15794,28 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_vendor_product'
                             element: 'sort_order'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'c3e7da3bbb964bfb92a715d2222436c8'
+                        key: {
+                            sys_ui_section: {
+                                id: 'b7610ab61f1548138245509b969dcee6'
+                                key: {
+                                    name: 'x_2327324_konnect_purchase_tx'
+                                    caption: 'POS Purchase & 120s QR Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
                         }
                     },
                     {
@@ -15456,6 +16019,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: 'c7b1bb4a873e4f90888741b7aac1e7fe'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '27b86b5ec25048a992a7cc5fa77edf45'
@@ -15757,6 +16321,15 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_event'
                             element: 'upi_id'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'cbb7b223848e48239fb58029e7599d35'
+                        key: {
+                            name: 'x_2327324_konnect_payment'
+                            element: 'gateway_signature'
+                            language: 'en'
                         }
                     },
                     {
@@ -18095,6 +18668,17 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: 'efe8b5a4424c4e31b377f1139dcb16aa'
+                        key: {
+                            name: 'x_2327324_konnect_payment'
+                            element: 'gateway_status'
+                            value: 'captured'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'eff14823d7c84b4dbdf01a4f2be5a7a2'
                         deleted: true
@@ -18304,6 +18888,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: 'f325b7733c044ed59f725a0a9a5a8842'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '27b86b5ec25048a992a7cc5fa77edf45'
@@ -18501,6 +19086,17 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: 'f6a462046df844348d53d060d99f4a95'
+                        key: {
+                            name: 'x_2327324_konnect_payment'
+                            element: 'gateway_status'
+                            value: 'failed'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'f786d83f622440a096ccd52b0623f57c'
                         key: {
@@ -18546,6 +19142,14 @@ declare global {
                             }
                             element: '.end_split'
                             position: '10'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'f849a8ca9ef8420bb3b09212e47ce31f'
+                        key: {
+                            name: 'x_2327324_konnect_payment'
+                            element: 'gateway_signature'
                         }
                     },
                     {
@@ -18700,15 +19304,6 @@ declare global {
                         }
                     },
                     {
-                        table: 'sys_documentation'
-                        id: 'fa0082a78b474899a9534f4c0e9a1bd6'
-                        key: {
-                            name: 'x_2327324_konnect_vendor_product'
-                            element: 'vendor'
-                            language: 'en'
-                        }
-                    },
-                    {
                         table: 'sys_ui_element'
                         id: 'f9f90bee317e49a589d97f468f45f80b'
                         key: {
@@ -18728,6 +19323,15 @@ declare global {
                             }
                             element: 'event'
                             position: '8'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'fa0082a78b474899a9534f4c0e9a1bd6'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'vendor'
+                            language: 'en'
                         }
                     },
                     {
@@ -18822,6 +19426,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: 'fb01a49d47964bc8b0141c7968d0c328'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '27b86b5ec25048a992a7cc5fa77edf45'
@@ -18843,10 +19448,10 @@ declare global {
                     },
                     {
                         table: 'sys_dictionary'
-                        id: 'fb274672adf447daa02b1d4664d454bd'
+                        id: 'fb0728f841684137b7423a21bf78b271'
                         key: {
-                            name: 'x_2327324_konnect_participant_imp'
-                            element: 'u_name'
+                            name: 'x_2327324_konnect_vendor_product'
+                            element: 'image_url'
                         }
                     },
                     {
@@ -18855,6 +19460,14 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_vendor_product'
                             element: 'image_url'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'fb274672adf447daa02b1d4664d454bd'
+                        key: {
+                            name: 'x_2327324_konnect_participant_imp'
+                            element: 'u_name'
                         }
                     },
                     {
@@ -18897,6 +19510,7 @@ declare global {
                     {
                         table: 'sys_ui_form_section'
                         id: 'fbef861ad31a434eb1ea7927c14b0356'
+                        deleted: true
                         key: {
                             sys_ui_form: {
                                 id: '22d5a35ec3174aa690908c6708e40a01'

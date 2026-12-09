@@ -10,7 +10,7 @@ export const formPurchaseTxVendor = Form({
     view: default_view,
     sections: [
         {
-            caption: 'POS Purchase & 60s QR Details',
+            caption: 'POS Purchase & 120s QR Details',
             content: [
                 {
                     layout: 'two-column',
@@ -98,13 +98,13 @@ export const uaVendorGenerateQR = UiAction({
     $id: Now.ID['ua_ven_generate_qr'],
     table: 'x_2327324_konnect_purchase_tx',
     actionName: 'generate_purchase_qr',
-    name: 'Generate 60s Purchase QR',
+    name: 'Generate 120s Purchase QR',
     active: true,
     showInsert: true,
     showUpdate: true,
     order: 100,
     roles: [roleVendor, roleOrganizerAdmin],
-    hint: 'Create a short-lived 60-second opaque QR token for participant scan & confirmation',
+    hint: 'Create a short-lived 120-second opaque QR token for participant scan & confirmation',
     condition: "current.isNewRecord() || !current.qr_token",
     form: { showButton: true, style: 'primary' },
     workspace: { isConfigurableWorkspace: true, showFormButtonV2: true },

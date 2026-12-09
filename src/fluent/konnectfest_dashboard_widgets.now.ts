@@ -240,7 +240,7 @@ export const w_org_8 = Record({
     data: {
         canvas: '7f33a22495944c4d8de3f4f6c3a927d7',
         component: '2b1c080881e05dc63b917044290b233f',
-        component_props: "{\"table\":\"x_2327324_konnect_participant\",\"listTitle\":\"Wallet Allocation Queue\",\"columns\":\"number,name,email,event,status\",\"fixedQuery\":\"status=verified\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
+        component_props: "{\"table\":\"x_2327324_konnect_participant\",\"listTitle\":\"Wallet Allocation Queue\",\"columns\":\"number,name,email,event,status\",\"fixedQuery\":\"statusINpending_wallet,verified\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
         x: 0,
         y: 36,
         w: 24,
@@ -407,7 +407,7 @@ export const perm_ven_1 = Record({
         dashboard: '96cf49dd5fe740f2afdac69503d05f64',
         role: 'fd005092a2ad4397945afc0fa039ae69',
         can_read: true,
-        can_write: true,
+        can_write: false,
         can_share: false,
     },
 })

@@ -315,3 +315,12 @@ export const aclUiPageVendor = Acl({
     roles: [roleVendor, roleOrganizerAdmin],
     description: 'Allow Vendors and Organizers to access Vendor POS Terminal',
 })
+
+export const aclUiPageVendorPos = Acl({
+    $id: Now.ID['acl_uipage_vendor_pos'],
+    type: 'ui_page',
+    name: 'x_2327324_konnect_vendor_pos',
+    operation: 'read',
+    roles: [roleVendor, roleOrganizerAdmin],
+    description: 'Allow Vendors and Organizers to access Vendor POS UI Page',
+})

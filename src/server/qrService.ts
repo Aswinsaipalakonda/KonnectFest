@@ -4,6 +4,7 @@ export interface QRGenerationResult {
     success: boolean
     message: string
     transactionSysId?: string
+    transactionId?: string
     qrToken?: string
     expiresAt?: string
     amount?: number
@@ -58,9 +59,10 @@ export class KonnectFestQRService {
         const expGdt = new GlideDateTime()
         expGdt.addSeconds(ttlSeconds)
 
+        const txId = `TXN-${new GlideDateTime().getNumericValue()}`
         const txGr = new GlideRecord('x_2327324_konnect_purchase_tx')
         txGr.initialize()
-        txGr.setValue('transaction_id', `TXN-${new GlideDateTime().getNumericValue()}`)
+        txGr.setValue('transaction_id', txId)
         txGr.setValue('event', eventSysId)
         txGr.setValue('vendor', vendorSysId)
         txGr.setValue('item_description', itemDescription)
@@ -74,6 +76,7 @@ export class KonnectFestQRService {
             success: true,
             message: 'Purchase transaction created and QR token generated.',
             transactionSysId: txSysId,
+            transactionId: txId,
             qrToken: qrToken,
             expiresAt: expGdt.getValue(),
             amount: amount,

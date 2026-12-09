@@ -18,7 +18,7 @@ export const notifRegistrationApproved = Record({
         recipient_fields: 'email',
         subject: 'Welcome to KonnectFest! Your Account & Digital Wallet Are Active',
         message_html:
-            '<h3>Welcome to KonnectFest, ${full_name}!</h3><p>Your event registration payment has been verified by Finance. Your participant portal and digital wallet (initialized at ₹0.00) are now active.</p><p><strong>Login Email:</strong> ${email}<br/><strong>Access PIN:</strong> ${access_password}</p><p>You can now log in to top up digital coupons and make cashless QR purchases at any festival stall.</p>',
+            '<h3>Welcome to KonnectFest, ${name}!</h3><p>Your event registration payment has been verified by Finance. Your participant portal and digital wallet (initialized at ₹0.00) are now active.</p><p><strong>Login Email:</strong> ${email}<br/><strong>Access PIN:</strong> ${access_password}</p><p>You can now log in to top up digital coupons and make cashless QR purchases at any festival stall.</p>',
         type: 'email',
         send_self: true,
     },

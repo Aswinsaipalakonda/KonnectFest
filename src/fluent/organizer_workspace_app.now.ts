@@ -78,7 +78,7 @@ export const organizerListMenuConfig = UxListMenuConfig({
                     active: true,
                     order: 200,
                     roles: 'x_2327324_konnect.organizer_admin',
-                    condition: 'status=pending_wallet',
+                    condition: 'statusINpending_wallet,verified',
                     columns: 'number,name,email,event,status,sys_created_on',
                     applicabilities: [{ $id: Now.ID['app_list_org_walq'], applicability: organizerWorkspaceApplicability, active: true, order: 100 }],
                 },

@@ -76,7 +76,7 @@
     "w": 24,
     "h": 24,
     "component_id": "2b1c080881e05dc63b917044290b233f",
-    "component_props": "{\"table\":\"x_2327324_konnect_participant\",\"listTitle\":\"Wallet Allocation Queue\",\"columns\":\"number,name,email,event,status\",\"fixedQuery\":\"status=verified\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
+    "component_props": "{\"table\":\"x_2327324_konnect_participant\",\"listTitle\":\"Wallet Allocation Queue\",\"columns\":\"number,name,email,event,status\",\"fixedQuery\":\"statusINpending_wallet,verified\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
     "can_edit": true
   },
   {
