@@ -181,7 +181,7 @@ export const uaOrganizerSendVendorEmails = UiAction({
     order: 150,
     roles: [roleOrganizerAdmin],
     hint: 'Provision Vendor login credentials and send Workspace/POS login link to vendor email',
-    condition: "current.email != ''",
+    condition: "gs.hasRole('x_2327324_konnect.organizer_admin')",
     form: { showButton: true, style: 'primary' },
     list: { showButton: true, showListChoice: true, style: 'primary' },
     workspace: { isConfigurableWorkspace: true, showFormButtonV2: true },
