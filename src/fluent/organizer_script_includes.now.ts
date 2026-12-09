@@ -226,7 +226,7 @@ KonnectFestOrganizerAPI.prototype = Object.extendsObject(global.AbstractAjaxProc
                     prefGr.setValue('name', 'my_home_navigation_page');
                     prefGr.setValue('type', 'string');
                 }
-                prefGr.setValue('value', '/x/2327324/konnectfest-participant/home');
+                prefGr.setValue('value', '/konnectfest');
                 if (prefGr.isNewRecord()) prefGr.insert();
                 else prefGr.update();
             }

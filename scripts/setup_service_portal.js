@@ -1,0 +1,943 @@
+/**
+ * KonnectFest — Participant Service Portal Setup (/konnectfest)
+ * Creates/updates sp_header_footer, sp_theme, sp_widget (home, scan, history),
+ * sp_page, sp_container, sp_row, sp_column, sp_instance, and sp_portal.
+ *
+ * Usage:
+ *   $env:SN_PASS="<admin-password>"; node scripts/setup_service_portal.js
+ */
+const https = require('https');
+
+const INSTANCE = (process.env.SN_INSTANCE || 'https://sya-nov-1768-0008.lab.service-now.com').replace(/\/$/, '');
+const USERNAME = process.env.SN_USER || 'admin';
+const PASSWORD = process.env.SN_PASS || '';
+
+if (!PASSWORD) {
+    console.error('Missing SN_PASS environment variable.');
+    process.exit(1);
+}
+
+const AUTH = 'Basic ' + Buffer.from(`${USERNAME}:${PASSWORD}`).toString('base64');
+
+function req(method, path, body) {
+    return new Promise((resolve, reject) => {
+        const r = https.request(INSTANCE + path, {
+            method,
+            headers: {
+                Authorization: AUTH,
+                'Content-Type': 'application/json',
+                Accept: 'application/json',
+            },
+        }, res => {
+            let d = '';
+            res.on('data', c => (d += c));
+            res.on('end', () => {
+                try {
+                    resolve({ status: res.statusCode, body: d ? JSON.parse(d) : {} });
+                } catch {
+                    resolve({ status: res.statusCode, raw: d });
+                }
+            });
+        });
+        r.on('error', reject);
+        if (body) r.write(JSON.stringify(body));
+        r.end();
+    });
+}
+
+async function upsert(table, query, data) {
+    const q = encodeURIComponent(query);
+    const existing = await req('GET', `/api/now/table/${table}?sysparm_query=${q}&sysparm_limit=1&sysparm_fields=sys_id`);
+    const row = existing.body && existing.body.result && existing.body.result[0];
+    if (row && row.sys_id) {
+        const res = await req('PATCH', `/api/now/table/${table}/${row.sys_id}`, data);
+        if (res.status >= 400) throw new Error(`PATCH ${table} failed: ${JSON.stringify(res.body)}`);
+        return res.body.result.sys_id;
+    } else {
+        const res = await req('POST', `/api/now/table/${table}`, data);
+        if (res.status >= 400) throw new Error(`POST ${table} failed: ${JSON.stringify(res.body)}`);
+        return res.body.result.sys_id;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// 1. HEADER WIDGET / SP_HEADER_FOOTER
+// ---------------------------------------------------------------------------
+const HEADER_HTML = `
+<header class="kf-nav" role="banner">
+  <div class="kf-nav-inner">
+    <a href="/konnectfest" class="kf-brand">
+      <span class="kf-brand-badge">KF</span>
+      <span>KonnectFest</span>
+    </a>
+    <button type="button" class="kf-burger" ng-click="c.menuOpen = !c.menuOpen" aria-label="Toggle Menu">&#9776;</button>
+    <nav class="kf-links" ng-class="{'open': c.menuOpen}">
+      <a href="/konnectfest?id=konnectfest_home" class="kf-link"><i class="fa fa-home"></i> Home</a>
+      <a href="/konnectfest?id=konnectfest_scan" class="kf-link"><i class="fa fa-qrcode"></i> Scan &amp; Pay</a>
+      <a href="/konnectfest?id=konnectfest_history" class="kf-link"><i class="fa fa-exchange"></i> History</a>
+      <a href="/x_2327324_konnect_gateway_pay.do?return_url=%2Fkonnectfest" class="kf-link"><i class="fa fa-plus-circle"></i> Top-up</a>
+    </nav>
+    <div class="kf-user-box">
+      <span class="kf-user-name"><i class="fa fa-user-circle"></i> {{data.userName}}</span>
+      <a href="/logout.do" class="kf-logout" title="Sign Out">Logout</a>
+    </div>
+  </div>
+</header>
+`;
+
+const HEADER_CSS = `
+.kf-nav { background: #0f172a; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.08); position: sticky; top: 0; z-index: 100; }
+.kf-nav-inner { max-width: 1140px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.kf-brand { display: flex; align-items: center; gap: 10px; color: #fff !important; font-weight: 700; font-size: 18px; text-decoration: none !important; }
+.kf-brand-badge { background: #2563eb; color: #fff; width: 32px; height: 32px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; }
+.kf-links { display: flex; align-items: center; gap: 8px; }
+.kf-link { color: #cbd5e1 !important; padding: 7px 12px; border-radius: 8px; font-size: 14px; font-weight: 500; text-decoration: none !important; transition: background 0.15s, color 0.15s; }
+.kf-link:hover, .kf-link:focus { background: rgba(255,255,255,0.12); color: #fff !important; }
+.kf-user-box { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.kf-user-name { font-size: 13px; color: #e2e8f0; font-weight: 500; }
+.kf-logout { font-size: 12px; color: #93c5fd !important; text-decoration: none !important; padding: 5px 10px; border: 1px solid rgba(147,197,253,0.35); border-radius: 6px; }
+.kf-logout:hover { background: rgba(147,197,253,0.15); }
+.kf-burger { display: none; background: transparent; border: 1px solid rgba(255,255,255,0.25); color: #fff; border-radius: 6px; padding: 4px 10px; font-size: 18px; }
+@media (max-width: 767px) {
+  .kf-burger { display: inline-block; margin-left: auto; }
+  .kf-links { display: none; width: 100%; flex-direction: column; align-items: stretch; padding-top: 8px; }
+  .kf-links.open { display: flex; }
+  .kf-user-box { width: 100%; justify-content: space-between; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.1); }
+}
+`;
+
+const HEADER_SERVER = `
+(function() {
+  data.userName = gs.getUserDisplayName() || gs.getUserName();
+})();
+`;
+
+// ---------------------------------------------------------------------------
+// 2. HOME WIDGET (konnectfest-participant-home) — 100% Dynamic + Guided Tour
+// ---------------------------------------------------------------------------
+const HOME_HTML = `
+<div class="kf-wrap">
+  <!-- Hero Banner -->
+  <div class="kf-hero">
+    <div class="kf-hero-left">
+      <div class="kf-hero-logo" ng-if="data.eventLogoUrl">
+        <img ng-src="{{data.eventLogoUrl}}" alt="Event Logo" />
+      </div>
+      <div class="kf-hero-icon" ng-if="!data.eventLogoUrl">
+        <i class="fa fa-ticket"></i>
+      </div>
+      <div>
+        <h1 class="kf-hero-title">{{data.eventName}}</h1>
+        <p class="kf-hero-sub">Participant Portal</p>
+      </div>
+    </div>
+    <button type="button" class="kf-tour-replay" ng-click="c.startTour()" title="Portal Guide">
+      <i class="fa fa-question-circle"></i> Guide
+    </button>
+  </div>
+
+  <!-- Alert if not linked to a participant record -->
+  <div class="kf-alert" ng-if="!data.hasParticipant">
+    <i class="fa fa-info-circle"></i>
+    <span>No active participant profile found for your account ({{data.userEmail}}). Please contact the event organizer.</span>
+  </div>
+
+  <!-- Two Cards Grid: My Wallet + My Registration -->
+  <div class="kf-grid" ng-if="data.hasParticipant">
+    <!-- My Wallet Card -->
+    <div class="kf-card" id="kf-wallet-card">
+      <div class="kf-card-head">
+        <div class="kf-card-title"><i class="fa fa-credit-card"></i> My Wallet</div>
+        <span class="kf-badge" ng-class="{'kf-badge-green': data.walletStatus === 'active', 'kf-badge-amber': data.walletStatus !== 'active'}">
+          ● {{data.walletStatusLabel}}
+        </span>
+      </div>
+      <div class="kf-balance-wrap" id="kf-balance">
+        <div class="kf-balance-val">₹{{data.availableBalanceFormatted}}</div>
+        <div class="kf-balance-lbl">Available Balance</div>
+      </div>
+      <div class="kf-actions">
+        <a id="kf-topup" href="{{data.topUpUrl}}" class="kf-btn kf-btn-primary">
+          <i class="fa fa-plus-circle"></i> Top-up Wallet
+        </a>
+        <a id="kf-scanpay" href="/konnectfest?id=konnectfest_scan" class="kf-btn kf-btn-outline">
+          <i class="fa fa-qrcode"></i> Scan &amp; Pay
+        </a>
+      </div>
+    </div>
+
+    <!-- My Registration Card -->
+    <div class="kf-card">
+      <div class="kf-card-head">
+        <div class="kf-card-title"><i class="fa fa-id-card-o"></i> My Registration</div>
+      </div>
+      <div class="kf-kv-list">
+        <div class="kf-kv">
+          <span class="kf-k">Event</span>
+          <span class="kf-v">{{data.eventName}}</span>
+        </div>
+        <div class="kf-kv">
+          <span class="kf-k">Participant ID</span>
+          <span class="kf-v">{{data.participantCode}}</span>
+        </div>
+        <div class="kf-kv">
+          <span class="kf-k">Status</span>
+          <span class="kf-badge kf-badge-green">
+            <i class="fa fa-check-circle"></i> {{data.participantStatusLabel}}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Transactions Card -->
+  <div class="kf-card kf-tx-card" id="kf-history" ng-if="data.hasParticipant">
+    <div class="kf-card-head">
+      <div class="kf-card-title"><i class="fa fa-list-ul"></i> Recent Transactions</div>
+      <a href="/konnectfest?id=konnectfest_history" class="kf-view-all">View All &gt;</a>
+    </div>
+    <div class="table-responsive" ng-if="data.recentTx.length > 0">
+      <table class="table kf-table">
+        <thead>
+          <tr>
+            <th>Date &amp; Time</th>
+            <th>Vendor / Type</th>
+            <th>Items</th>
+            <th>Amount</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="tx in data.recentTx track by $index">
+            <td>{{tx.date}}</td>
+            <td><strong>{{tx.vendor}}</strong></td>
+            <td>{{tx.items}}</td>
+            <td><strong>{{tx.amountPrefix}}₹{{tx.amountFormatted}}</strong></td>
+            <td>
+              <span class="kf-badge" ng-class="{'kf-badge-green': tx.isSuccess, 'kf-badge-amber': !tx.isSuccess}">
+                {{tx.statusLabel}}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="kf-empty" ng-if="data.recentTx.length === 0">
+      No transactions yet. Top up your wallet or scan a vendor QR to get started.
+    </div>
+  </div>
+
+  <!-- Guided Tour Welcome Modal (shows on every login/visit) -->
+  <div class="kf-tour-backdrop" ng-if="c.tourPhase === 'welcome'">
+    <div class="kf-tour-modal" role="dialog" aria-modal="true">
+      <div class="kf-tour-modal-head">
+        <h3>Welcome to {{data.eventName}} Portal</h3>
+        <button type="button" class="kf-tour-x" ng-click="c.skipTour()" aria-label="Close">&times;</button>
+      </div>
+      <div class="kf-tour-illustration">
+        <div class="kf-tour-pill"><i class="fa fa-credit-card"></i> Check Balance &rarr; <i class="fa fa-plus-circle"></i> Top-up &rarr; <i class="fa fa-qrcode"></i> Scan &amp; Pay</div>
+      </div>
+      <p class="kf-tour-modal-desc">
+        Take a quick 4-step tour to see where to check your wallet balance, top up coupons, scan vendor QRs with your camera, and view your transaction history.
+      </p>
+      <div class="kf-tour-modal-foot">
+        <button type="button" class="kf-btn kf-btn-outline kf-btn-sm" ng-click="c.skipTour()">Skip tour</button>
+        <button type="button" class="kf-btn kf-btn-primary kf-btn-sm" ng-click="c.beginSteps()">Start tour</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Guided Tour Step Callout -->
+  <div class="kf-tour-spotlight" ng-if="c.tourPhase === 'step'">
+    <div class="kf-tour-callout" ng-style="c.calloutStyle">
+      <div class="kf-tour-callout-top">
+        <span class="kf-tour-count">{{c.stepIndex + 1}} / {{c.steps.length}}</span>
+        <button type="button" class="kf-tour-x" ng-click="c.skipTour()" aria-label="Close">&times;</button>
+      </div>
+      <div class="kf-tour-step-title">{{c.currentStep.title}}</div>
+      <div class="kf-tour-step-desc">{{c.currentStep.desc}}</div>
+      <div class="kf-tour-callout-foot">
+        <button type="button" class="kf-btn kf-btn-primary kf-btn-sm" ng-click="c.nextStep()">
+          {{c.stepIndex === c.steps.length - 1 ? 'Done' : 'Next'}}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+const HOME_CSS = `
+.kf-wrap { max-width: 1140px; margin: 0 auto; padding: 20px 16px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a; }
+.kf-hero { background: linear-gradient(120deg, #e0eaff 0%, #f1f5ff 60%, #e6f0ff 100%); border: 1px solid #dbeafe; border-radius: 14px; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.kf-hero-left { display: flex; align-items: center; gap: 16px; }
+.kf-hero-logo img { width: 52px; height: 52px; object-fit: contain; border-radius: 10px; background: #fff; padding: 4px; box-shadow: 0 2px 6px rgba(15,23,42,0.08); }
+.kf-hero-icon { width: 52px; height: 52px; border-radius: 12px; background: #1e3a8a; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+.kf-hero-title { margin: 0; font-size: 24px; font-weight: 800; color: #0f172a; }
+.kf-hero-sub { margin: 2px 0 0; font-size: 14px; color: #475569; font-weight: 500; }
+.kf-tour-replay { background: #fff; border: 1px solid #cbd5e1; color: #1e3a8a; border-radius: 8px; padding: 7px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.kf-tour-replay:hover { background: #eff6ff; }
+.kf-alert { background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; padding: 14px 16px; border-radius: 12px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+.kf-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; margin-bottom: 20px; }
+.kf-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px 22px; box-shadow: 0 4px 14px rgba(15,23,42,0.04); }
+.kf-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.kf-card-title { font-size: 17px; font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 8px; }
+.kf-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.kf-badge-green { background: #dcfce7; color: #166534; }
+.kf-badge-amber { background: #fef3c7; color: #92400e; }
+.kf-balance-wrap { margin-bottom: 18px; display: inline-block; padding: 4px 8px; border-radius: 8px; }
+.kf-balance-val { font-size: 34px; font-weight: 800; color: #0f172a; line-height: 1.1; }
+.kf-balance-lbl { font-size: 13px; color: #64748b; margin-top: 4px; }
+.kf-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.kf-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none !important; cursor: pointer; border: 1px solid transparent; transition: all 0.15s; }
+.kf-btn-primary { background: #0f294d; color: #fff !important; }
+.kf-btn-primary:hover { background: #1e3a8a; }
+.kf-btn-outline { background: #fff; color: #0f294d !important; border-color: #cbd5e1; }
+.kf-btn-outline:hover { background: #f8fafc; border-color: #94a3b8; }
+.kf-btn-sm { padding: 8px 16px; font-size: 13px; }
+.kf-kv-list { display: flex; flex-direction: column; gap: 12px; }
+.kf-kv { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9; }
+.kf-kv:last-child { border-bottom: none; padding-bottom: 0; }
+.kf-k { font-size: 14px; color: #64748b; }
+.kf-v { font-size: 14px; font-weight: 600; color: #0f172a; }
+.kf-view-all { font-size: 13px; font-weight: 600; color: #1d4ed8 !important; text-decoration: none !important; }
+.kf-table { margin-bottom: 0; }
+.kf-table thead th { background: #f8fafc; color: #475569; font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; border-bottom: 1px solid #e2e8f0; }
+.kf-table tbody td { font-size: 14px; vertical-align: middle; color: #1e293b; }
+.kf-empty { text-align: center; color: #64748b; padding: 24px 12px; font-size: 14px; }
+/* Guided Tour Styles */
+.kf-tour-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 9998; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.kf-tour-modal { background: #fff; border-radius: 14px; max-width: 480px; width: 100%; box-shadow: 0 24px 48px rgba(0,0,0,0.28); overflow: hidden; }
+.kf-tour-modal-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid #e2e8f0; }
+.kf-tour-modal-head h3 { margin: 0; font-size: 17px; font-weight: 700; }
+.kf-tour-x { background: transparent; border: none; font-size: 22px; line-height: 1; color: #64748b; cursor: pointer; }
+.kf-tour-illustration { background: linear-gradient(135deg, #0ea5e9 0%, #1e3a8a 100%); padding: 28px 20px; text-align: center; }
+.kf-tour-pill { display: inline-block; background: #fff; color: #0f294d; padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: 13px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+.kf-tour-modal-desc { padding: 18px 20px 8px; margin: 0; font-size: 14px; color: #334155; line-height: 1.5; }
+.kf-tour-modal-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 20px 18px; }
+.kf-tour-spotlight { position: fixed; inset: 0; background: rgba(15,23,42,0.28); z-index: 9998; pointer-events: auto; }
+.kf-tour-callout { position: fixed; background: #fff; border: 2px solid #0284c7; border-radius: 12px; padding: 14px 16px; width: 300px; max-width: calc(100vw - 24px); box-shadow: 0 16px 36px rgba(15,23,42,0.25); z-index: 9999; }
+.kf-tour-callout-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.kf-tour-count { font-size: 12px; font-weight: 700; color: #64748b; }
+.kf-tour-step-title { font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+.kf-tour-step-desc { font-size: 13px; color: #334155; line-height: 1.45; margin-bottom: 12px; }
+.kf-tour-callout-foot { display: flex; justify-content: flex-end; }
+.kf-tour-ring { outline: 3px solid #0284c7 !important; outline-offset: 4px; position: relative; z-index: 9999; background: #fff; }
+@media (max-width: 767px) {
+  .kf-grid { grid-template-columns: 1fr; }
+  .kf-actions { grid-template-columns: 1fr; }
+  .kf-hero-title { font-size: 20px; }
+  .kf-balance-val { font-size: 28px; }
+}
+`;
+
+const HOME_SERVER = `
+(function() {
+  var userId = gs.getUserID();
+  var uGr = new GlideRecord('sys_user');
+  if (uGr.get(userId)) {
+    data.userEmail = uGr.getValue('email') || uGr.getValue('user_name') || '';
+  }
+
+  var pGr = new GlideRecord('x_2327324_konnect_participant');
+  pGr.addQuery('sys_user', userId);
+  pGr.orderByDesc('sys_created_on');
+  pGr.setLimit(1);
+  pGr.query();
+
+  if (!pGr.next()) {
+    data.hasParticipant = false;
+    data.eventName = 'KonnectFest 2026';
+    return;
+  }
+
+  data.hasParticipant = true;
+  var partId = pGr.getUniqueValue();
+  var eventId = pGr.getValue('event');
+  data.participantCode = pGr.getValue('participant_id_code') || pGr.getValue('number') || '';
+  var pStatus = pGr.getValue('status') || 'active';
+  data.participantStatusLabel = pStatus.charAt(0).toUpperCase() + pStatus.slice(1).replace(/_/g, ' ');
+  data.eventName = pGr.getDisplayValue('event') || 'KonnectFest 2026';
+
+  // Dynamic Event Logo from sys_attachment
+  data.eventLogoUrl = '';
+  if (eventId) {
+    var att = new GlideRecord('sys_attachment');
+    att.addQuery('table_name', 'x_2327324_konnect_event');
+    att.addQuery('table_sys_id', eventId);
+    att.addQuery('content_type', 'STARTSWITH', 'image/');
+    att.orderByDesc('sys_created_on');
+    att.setLimit(1);
+    att.query();
+    if (att.next()) {
+      data.eventLogoUrl = '/sys_attachment.do?sys_id=' + att.getUniqueValue();
+    }
+  }
+
+  // Dynamic Wallet
+  var wGr = new GlideRecord('x_2327324_konnect_wallet');
+  wGr.addQuery('participant', partId);
+  if (eventId) wGr.addQuery('event', eventId);
+  wGr.orderByDesc('sys_created_on');
+  wGr.setLimit(1);
+  wGr.query();
+
+  var avail = 0;
+  data.walletStatus = 'active';
+  data.walletStatusLabel = 'Active';
+  if (wGr.next()) {
+    avail = parseFloat(wGr.getValue('available_balance') || '0');
+    data.walletStatus = wGr.getValue('status') || 'active';
+    data.walletStatusLabel = data.walletStatus.charAt(0).toUpperCase() + data.walletStatus.slice(1);
+  }
+  data.availableBalanceFormatted = avail.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  data.topUpUrl = '/x_2327324_konnect_gateway_pay.do?return_url=%2Fkonnectfest' + (eventId ? '&event_id=' + eventId : '');
+
+  // Recent Transactions (Purchase Tx + Top-ups merged)
+  var rows = [];
+  var txGr = new GlideRecord('x_2327324_konnect_purchase_tx');
+  txGr.addQuery('participant', partId);
+  txGr.orderByDesc('sys_created_on');
+  txGr.setLimit(5);
+  txGr.query();
+  while (txGr.next()) {
+    var amt = parseFloat(txGr.getValue('amount') || '0');
+    var st = txGr.getValue('status') || '';
+    rows.push({
+      sortKey: txGr.getValue('confirmed_at') || txGr.getValue('sys_created_on'),
+      date: txGr.getDisplayValue('confirmed_at') || txGr.getDisplayValue('sys_created_on'),
+      vendor: txGr.getDisplayValue('vendor') || 'Vendor Stall',
+      items: txGr.getValue('item_description') || 'POS Purchase',
+      amountPrefix: '-',
+      amountFormatted: amt.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+      statusLabel: st.charAt(0).toUpperCase() + st.slice(1),
+      isSuccess: (st === 'success' || st === 'completed')
+    });
+  }
+
+  var ledGr = new GlideRecord('x_2327324_konnect_wallet_ledger');
+  ledGr.addQuery('participant', partId);
+  ledGr.addQuery('entry_type', 'IN', 'top_up,initial_credit');
+  ledGr.orderByDesc('sys_created_on');
+  ledGr.setLimit(5);
+  ledGr.query();
+  while (ledGr.next()) {
+    var lAmt = parseFloat(ledGr.getValue('amount') || '0');
+    rows.push({
+      sortKey: ledGr.getValue('sys_created_on'),
+      date: ledGr.getDisplayValue('sys_created_on'),
+      vendor: 'Wallet Top-Up',
+      items: ledGr.getValue('description') || ledGr.getValue('notes') || 'UPI Coupon Credit',
+      amountPrefix: '+',
+      amountFormatted: lAmt.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+      statusLabel: 'Credited',
+      isSuccess: true
+    });
+  }
+
+  rows.sort(function(a, b) { return (b.sortKey || '').localeCompare(a.sortKey || ''); });
+  data.recentTx = rows.slice(0, 5);
+})();
+`;
+
+const HOME_CLIENT = `
+function($scope, $timeout) {
+  var c = this;
+  c.tourPhase = 'welcome'; // Shows every time participant opens/logs into portal
+  c.stepIndex = 0;
+  c.calloutStyle = {};
+
+  c.steps = [
+    { id: 'kf-balance', title: 'Available Balance', desc: 'Your live KonnectFest digital coupon balance updates automatically after every top-up or purchase.' },
+    { id: 'kf-topup', title: 'Top-up Wallet', desc: 'Click here to add digital coupons to your wallet anytime using UPI.' },
+    { id: 'kf-scanpay', title: 'Scan & Pay', desc: 'Click here to open your browser camera, scan a vendor QR code, and confirm payment.' },
+    { id: 'kf-history', title: 'Recent Transactions & History', desc: 'Track your stall purchases and wallet top-ups here, or click View All for full history.' }
+  ];
+
+  function clearRings() {
+    var els = document.querySelectorAll('.kf-tour-ring');
+    for (var i = 0; i < els.length; i++) els[i].classList.remove('kf-tour-ring');
+  }
+
+  function positionStep() {
+    clearRings();
+    var step = c.steps[c.stepIndex];
+    c.currentStep = step;
+    var el = document.getElementById(step.id);
+    if (!el) return;
+    el.classList.add('kf-tour-ring');
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    $timeout(function() {
+      var rect = el.getBoundingClientRect();
+      var top = rect.bottom + 12;
+      if (top + 160 > window.innerHeight) top = Math.max(12, rect.top - 165);
+      var left = Math.min(Math.max(12, rect.left), window.innerWidth - 316);
+      c.calloutStyle = { top: top + 'px', left: left + 'px' };
+    }, 150);
+  }
+
+  c.startTour = function() {
+    c.tourPhase = 'welcome';
+    c.stepIndex = 0;
+    clearRings();
+  };
+
+  c.skipTour = function() {
+    c.tourPhase = 'done';
+    clearRings();
+  };
+
+  c.beginSteps = function() {
+    c.tourPhase = 'step';
+    c.stepIndex = 0;
+    $timeout(positionStep, 50);
+  };
+
+  c.nextStep = function() {
+    if (c.stepIndex < c.steps.length - 1) {
+      c.stepIndex++;
+      $timeout(positionStep, 50);
+    } else {
+      c.skipTour();
+    }
+  };
+}
+`;
+
+// ---------------------------------------------------------------------------
+// 3. SCAN & PAY WIDGET (konnectfest-scan-pay) — Browser Camera Access!
+// ---------------------------------------------------------------------------
+const SCAN_HTML = `
+<div class="kf-wrap">
+  <div class="kf-scan-head">
+    <a href="/konnectfest" class="kf-back"><i class="fa fa-arrow-left"></i> Back to Home</a>
+    <h2>Scan &amp; Pay</h2>
+  </div>
+
+  <div class="kf-card kf-scan-card">
+    <div class="kf-cam-box" ng-show="!c.tx">
+      <video id="kf-cam-video" playsinline autoplay muted class="kf-video" ng-show="c.cameraActive"></video>
+      <div class="kf-cam-placeholder" ng-show="!c.cameraActive">
+        <i class="fa fa-camera"></i>
+        <p>{{c.cameraMsg || 'Click Start Camera to scan vendor QR code'}}</p>
+      </div>
+      <div class="kf-cam-controls">
+        <button type="button" class="kf-btn kf-btn-primary" ng-click="c.startCamera()" ng-if="!c.cameraActive">
+          <i class="fa fa-video-camera"></i> Allow Camera &amp; Scan QR
+        </button>
+        <button type="button" class="kf-btn kf-btn-outline" ng-click="c.stopCamera()" ng-if="c.cameraActive">
+          Stop Camera
+        </button>
+      </div>
+
+      <div class="kf-manual-box">
+        <label>Or enter QR Token manually:</label>
+        <div class="kf-manual-row">
+          <input type="text" class="form-control" ng-model="c.manualToken" placeholder="Paste QR token..." />
+          <button type="button" class="kf-btn kf-btn-primary" ng-click="c.lookupToken(c.manualToken)">Load</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="kf-alert" ng-if="c.errorMsg" style="margin-top:14px;">
+      <i class="fa fa-exclamation-triangle"></i> <span>{{c.errorMsg}}</span>
+    </div>
+
+    <!-- Purchase Confirmation Card -->
+    <div ng-if="c.tx && !c.paidSuccess" class="kf-confirm-box">
+      <h3>Confirm Purchase</h3>
+      <div class="kf-kv-list" style="margin:14px 0 18px;">
+        <div class="kf-kv"><span class="kf-k">Vendor</span><span class="kf-v">{{c.tx.vendor_name}}</span></div>
+        <div class="kf-kv"><span class="kf-k">Items</span><span class="kf-v">{{c.tx.item_description}}</span></div>
+        <div class="kf-kv"><span class="kf-k">Amount</span><span class="kf-v" style="font-size:20px;color:#0f294d;">₹{{c.tx.amount}}</span></div>
+      </div>
+      <div class="kf-actions">
+        <button type="button" class="kf-btn kf-btn-outline" ng-click="c.resetScan()">Cancel</button>
+        <button type="button" class="kf-btn kf-btn-primary" ng-click="c.confirmPay()" ng-disabled="c.paying">
+          {{c.paying ? 'Processing...' : 'Confirm & Pay ₹' + c.tx.amount}}
+        </button>
+      </div>
+    </div>
+
+    <!-- Success Receipt -->
+    <div ng-if="c.paidSuccess" class="kf-success-box">
+      <div class="kf-success-icon"><i class="fa fa-check-circle"></i></div>
+      <h3>Payment Successful!</h3>
+      <p>Paid <strong>₹{{c.tx.amount}}</strong> to <strong>{{c.tx.vendor_name}}</strong>.</p>
+      <a href="/konnectfest" class="kf-btn kf-btn-primary" style="margin-top:12px;">Back to Home</a>
+    </div>
+  </div>
+</div>
+`;
+
+const SCAN_CSS = `
+.kf-wrap { max-width: 680px; margin: 0 auto; padding: 20px 16px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+.kf-scan-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.kf-scan-head h2 { margin: 0; font-size: 22px; font-weight: 800; }
+.kf-back { color: #1d4ed8 !important; font-weight: 600; text-decoration: none !important; font-size: 14px; }
+.kf-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); }
+.kf-video { width: 100%; max-height: 340px; border-radius: 12px; background: #000; object-fit: cover; }
+.kf-cam-placeholder { background: #f1f5f9; border: 2px dashed #cbd5e1; border-radius: 12px; padding: 36px 16px; text-align: center; color: #475569; }
+.kf-cam-placeholder i { font-size: 36px; margin-bottom: 10px; color: #1e3a8a; }
+.kf-cam-controls { margin-top: 14px; display: flex; justify-content: center; }
+.kf-manual-box { margin-top: 20px; padding-top: 16px; border-top: 1px solid #e2e8f0; }
+.kf-manual-box label { font-size: 13px; font-weight: 600; color: #475569; margin-bottom: 6px; display: block; }
+.kf-manual-row { display: flex; gap: 8px; }
+.kf-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none !important; cursor: pointer; border: 1px solid transparent; }
+.kf-btn-primary { background: #0f294d; color: #fff !important; }
+.kf-btn-outline { background: #fff; color: #0f294d !important; border-color: #cbd5e1; }
+.kf-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kf-kv-list { display: flex; flex-direction: column; gap: 10px; }
+.kf-kv { display: flex; justify-content: space-between; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px; }
+.kf-k { color: #64748b; } .kf-v { font-weight: 600; }
+.kf-alert { background: #fee2e2; color: #991b1b; padding: 12px; border-radius: 10px; font-size: 13px; }
+.kf-success-box { text-align: center; padding: 20px 10px; }
+.kf-success-icon { font-size: 48px; color: #16a34a; margin-bottom: 8px; }
+`;
+
+const SCAN_CLIENT = `
+function($scope, $http, $timeout) {
+  var c = this;
+  c.cameraActive = false;
+  c.cameraMsg = 'Requesting camera permission to scan QR...';
+  c.errorMsg = '';
+  c.tx = null;
+  c.paidSuccess = false;
+  var streamRef = null;
+  var rafId = null;
+
+  c.stopCamera = function() {
+    if (rafId) cancelAnimationFrame(rafId);
+    if (streamRef) {
+      streamRef.getTracks().forEach(function(t) { t.stop(); });
+      streamRef = null;
+    }
+    c.cameraActive = false;
+  };
+
+  function extractToken(raw) {
+    if (!raw) return '';
+    var m = raw.match(/qr_token=([^&]+)/i);
+    if (m) return decodeURIComponent(m[1]);
+    return raw.trim();
+  }
+
+  function scanLoop(video) {
+    if (!c.cameraActive) return;
+    if ('BarcodeDetector' in window && video.readyState === 4) {
+      var detector = new window.BarcodeDetector({ formats: ['qr_code'] });
+      detector.detect(video).then(function(codes) {
+        if (codes && codes.length > 0 && codes[0].rawValue) {
+          var tok = extractToken(codes[0].rawValue);
+          if (tok) {
+            c.stopCamera();
+            $scope.$applyAsync(function() { c.lookupToken(tok); });
+            return;
+          }
+        }
+        rafId = requestAnimationFrame(function() { scanLoop(video); });
+      }).catch(function() {
+        rafId = requestAnimationFrame(function() { scanLoop(video); });
+      });
+    } else {
+      rafId = requestAnimationFrame(function() { scanLoop(video); });
+    }
+  }
+
+  c.startCamera = function() {
+    c.errorMsg = '';
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      c.cameraMsg = 'Camera API not supported in this browser. Please enter the QR token manually below.';
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
+      .then(function(stream) {
+        streamRef = stream;
+        $scope.$applyAsync(function() {
+          c.cameraActive = true;
+          $timeout(function() {
+            var v = document.getElementById('kf-cam-video');
+            if (v) {
+              v.srcObject = stream;
+              v.play();
+              scanLoop(v);
+            }
+          }, 100);
+        });
+      })
+      .catch(function(err) {
+        $scope.$applyAsync(function() {
+          c.cameraActive = false;
+          c.cameraMsg = 'Camera permission denied or unavailable (' + (err && err.message ? err.message : 'no camera') + '). Enter QR token manually below.';
+        });
+      });
+  };
+
+  c.lookupToken = function(raw) {
+    var tok = extractToken(raw);
+    if (!tok) return;
+    c.errorMsg = '';
+    $http.get('/api/x_2327324_konnect/konnectfest/qr/details?qr_token=' + encodeURIComponent(tok))
+      .then(function(resp) {
+        var d = resp.data && resp.data.result ? resp.data.result : resp.data;
+        if (d && d.success !== false && d.amount) {
+          c.tx = d;
+          c.tx.qr_token = tok;
+        } else {
+          c.errorMsg = (d && d.message) || 'QR code expired or not found.';
+        }
+      }, function() {
+        c.errorMsg = 'Could not verify QR token. Please try again.';
+      });
+  };
+
+  c.confirmPay = function() {
+    if (!c.tx) return;
+    c.paying = true;
+    c.errorMsg = '';
+    $http.post('/api/x_2327324_konnect/konnectfest/purchase/confirm', { qr_token: c.tx.qr_token })
+      .then(function(resp) {
+        c.paying = false;
+        var d = resp.data && resp.data.result ? resp.data.result : resp.data;
+        if (d && d.success) {
+          c.paidSuccess = true;
+        } else {
+          c.errorMsg = (d && d.message) || 'Payment failed.';
+        }
+      }, function() {
+        c.paying = false;
+        c.errorMsg = 'Server error confirming purchase.';
+      });
+  };
+
+  c.resetScan = function() {
+    c.tx = null;
+    c.paidSuccess = false;
+    c.startCamera();
+  };
+
+  // Auto-request camera access on page open
+  var qm = (window.location.search || '').match(/qr_token=([^&]+)/i);
+  if (qm) {
+    c.lookupToken(decodeURIComponent(qm[1]));
+  } else {
+    $timeout(c.startCamera, 200);
+  }
+
+  $scope.$on('$destroy', c.stopCamera);
+}
+`;
+
+// ---------------------------------------------------------------------------
+// 4. HISTORY WIDGET (konnectfest-history)
+// ---------------------------------------------------------------------------
+const HISTORY_HTML = `
+<div class="kf-wrap">
+  <div class="kf-hist-head">
+    <a href="/konnectfest" class="kf-back"><i class="fa fa-arrow-left"></i> Back to Home</a>
+    <h2>Transaction &amp; Top-Up History</h2>
+  </div>
+  <div class="kf-card">
+    <div class="kf-filter-bar">
+      <button type="button" class="kf-pill" ng-class="{'active': c.filter==='all'}" ng-click="c.filter='all'">All</button>
+      <button type="button" class="kf-pill" ng-class="{'active': c.filter==='purchase'}" ng-click="c.filter='purchase'">Purchases</button>
+      <button type="button" class="kf-pill" ng-class="{'active': c.filter==='topup'}" ng-click="c.filter='topup'">Top-Ups</button>
+    </div>
+    <div class="table-responsive" ng-if="c.filtered().length > 0">
+      <table class="table kf-table">
+        <thead>
+          <tr><th>Date &amp; Time</th><th>Vendor / Type</th><th>Items / Notes</th><th>Amount</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="tx in c.filtered() track by $index">
+            <td>{{tx.date}}</td>
+            <td><strong>{{tx.vendor}}</strong></td>
+            <td>{{tx.items}}</td>
+            <td><strong>{{tx.amountPrefix}}₹{{tx.amountFormatted}}</strong></td>
+            <td><span class="kf-badge" ng-class="{'kf-badge-green': tx.isSuccess, 'kf-badge-amber': !tx.isSuccess}">{{tx.statusLabel}}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="kf-empty" ng-if="c.filtered().length === 0">No records found.</div>
+  </div>
+</div>
+`;
+
+const HISTORY_CSS = `
+.kf-wrap { max-width: 1140px; margin: 0 auto; padding: 20px 16px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+.kf-hist-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.kf-hist-head h2 { margin: 0; font-size: 22px; font-weight: 800; }
+.kf-back { color: #1d4ed8 !important; font-weight: 600; text-decoration: none !important; font-size: 14px; }
+.kf-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.04); }
+.kf-filter-bar { display: flex; gap: 8px; margin-bottom: 14px; }
+.kf-pill { background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.kf-pill.active { background: #0f294d; color: #fff; border-color: #0f294d; }
+.kf-table thead th { background: #f8fafc; color: #475569; font-size: 12px; text-transform: uppercase; }
+.kf-badge { display: inline-flex; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.kf-badge-green { background: #dcfce7; color: #166534; }
+.kf-badge-amber { background: #fef3c7; color: #92400e; }
+.kf-empty { text-align: center; color: #64748b; padding: 24px 12px; }
+`;
+
+const HISTORY_SERVER = `
+(function() {
+  var rows = [];
+  var pGr = new GlideRecord('x_2327324_konnect_participant');
+  pGr.addQuery('sys_user', gs.getUserID());
+  pGr.orderByDesc('sys_created_on');
+  pGr.setLimit(1);
+  pGr.query();
+  if (pGr.next()) {
+    var partId = pGr.getUniqueValue();
+    var txGr = new GlideRecord('x_2327324_konnect_purchase_tx');
+    txGr.addQuery('participant', partId);
+    txGr.orderByDesc('sys_created_on');
+    txGr.setLimit(50);
+    txGr.query();
+    while (txGr.next()) {
+      var amt = parseFloat(txGr.getValue('amount') || '0');
+      var st = txGr.getValue('status') || '';
+      rows.push({
+        kind: 'purchase',
+        sortKey: txGr.getValue('confirmed_at') || txGr.getValue('sys_created_on'),
+        date: txGr.getDisplayValue('confirmed_at') || txGr.getDisplayValue('sys_created_on'),
+        vendor: txGr.getDisplayValue('vendor') || 'Vendor Stall',
+        items: txGr.getValue('item_description') || 'POS Purchase',
+        amountPrefix: '-',
+        amountFormatted: amt.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+        statusLabel: st.charAt(0).toUpperCase() + st.slice(1),
+        isSuccess: (st === 'success' || st === 'completed')
+      });
+    }
+    var ledGr = new GlideRecord('x_2327324_konnect_wallet_ledger');
+    ledGr.addQuery('participant', partId);
+    ledGr.addQuery('entry_type', 'IN', 'top_up,initial_credit');
+    ledGr.orderByDesc('sys_created_on');
+    ledGr.setLimit(50);
+    ledGr.query();
+    while (ledGr.next()) {
+      var lAmt = parseFloat(ledGr.getValue('amount') || '0');
+      rows.push({
+        kind: 'topup',
+        sortKey: ledGr.getValue('sys_created_on'),
+        date: ledGr.getDisplayValue('sys_created_on'),
+        vendor: 'Wallet Top-Up',
+        items: ledGr.getValue('description') || ledGr.getValue('notes') || 'UPI Coupon Credit',
+        amountPrefix: '+',
+        amountFormatted: lAmt.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+        statusLabel: 'Credited',
+        isSuccess: true
+      });
+    }
+    rows.sort(function(a, b) { return (b.sortKey || '').localeCompare(a.sortKey || ''); });
+  }
+  data.rows = rows;
+})();
+`;
+
+const HISTORY_CLIENT = `
+function() {
+  var c = this;
+  c.filter = 'all';
+  c.filtered = function() {
+    if (c.filter === 'all') return c.data.rows || [];
+    return (c.data.rows || []).filter(function(r) { return r.kind === c.filter; });
+  };
+}
+`;
+
+async function createPageWithWidget(pageId, title, widgetId) {
+    const pSysId = await upsert('sp_page', `id=${pageId}`, {
+        id: pageId,
+        title: title,
+        public: false,
+    });
+    const contId = await upsert('sp_container', `sp_page=${pSysId}`, {
+        sp_page: pSysId,
+        order: 1,
+        width: 'container-fluid',
+    });
+    const rowId = await upsert('sp_row', `sp_container=${contId}`, {
+        sp_container: contId,
+        order: 1,
+    });
+    const colId = await upsert('sp_column', `sp_row=${rowId}`, {
+        sp_row: rowId,
+        order: 1,
+        size: 12,
+    });
+    await upsert('sp_instance', `sp_column=${colId}^sp_widget=${widgetId}`, {
+        sp_column: colId,
+        sp_widget: widgetId,
+        order: 1,
+    });
+    return pSysId;
+}
+
+async function main() {
+    console.log('1. Creating Header & Theme...');
+    const headerId = await upsert('sp_header_footer', 'name=KonnectFest Participant Header', {
+        name: 'KonnectFest Participant Header',
+        id: 'konnectfest-header',
+        template: HEADER_HTML,
+        css: HEADER_CSS,
+        script: HEADER_SERVER,
+        client_script: 'function() { var c = this; c.menuOpen = false; }',
+    });
+
+    const themeId = await upsert('sp_theme', 'name=KonnectFest Participant Theme', {
+        name: 'KonnectFest Participant Theme',
+        header: headerId,
+        navbar_fixed: true,
+        css_variables: '$body-bg: #f4f6fb;',
+    });
+
+    console.log('2. Creating Widgets...');
+    const wHomeId = await upsert('sp_widget', 'id=konnectfest-participant-home', {
+        name: 'KonnectFest Participant Home',
+        id: 'konnectfest-participant-home',
+        template: HOME_HTML,
+        css: HOME_CSS,
+        script: HOME_SERVER,
+        client_script: HOME_CLIENT,
+    });
+
+    const wScanId = await upsert('sp_widget', 'id=konnectfest-scan-pay', {
+        name: 'KonnectFest Scan & Pay',
+        id: 'konnectfest-scan-pay',
+        template: SCAN_HTML,
+        css: SCAN_CSS,
+        script: '(function(){})();',
+        client_script: SCAN_CLIENT,
+    });
+
+    const wHistId = await upsert('sp_widget', 'id=konnectfest-history', {
+        name: 'KonnectFest Transaction History',
+        id: 'konnectfest-history',
+        template: HISTORY_HTML,
+        css: HISTORY_CSS,
+        script: HISTORY_SERVER,
+        client_script: HISTORY_CLIENT,
+    });
+
+    console.log('3. Creating Pages...');
+    const homePageId = await createPageWithWidget('konnectfest_home', 'KonnectFest Participant Home', wHomeId);
+    await createPageWithWidget('konnectfest_scan', 'KonnectFest Scan & Pay', wScanId);
+    await createPageWithWidget('konnectfest_history', 'KonnectFest History', wHistId);
+
+    console.log('4. Creating Service Portal /konnectfest...');
+    const portalId = await upsert('sp_portal', 'url_suffix=konnectfest', {
+        title: 'KonnectFest Participant Portal',
+        url_suffix: 'konnectfest',
+        homepage: homePageId,
+        theme: themeId,
+        default: false,
+    });
+
+    console.log('Service Portal ready! sys_id =', portalId, 'URL =', INSTANCE + '/konnectfest');
+}
+
+main().catch(err => {
+    console.error('Setup failed:', err);
+    process.exit(1);
+});

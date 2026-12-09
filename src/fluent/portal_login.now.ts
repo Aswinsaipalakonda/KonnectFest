@@ -43,7 +43,7 @@ export const konnectPortalLoginPage = UiPage({
       <p class="sub" id="subtitle">Signing you into your KonnectFest workspace...</p>
       <form id="loginForm" method="POST" action="/login.do">
         <input type="hidden" name="sys_action" value="sysverb_login" />
-        <input type="hidden" name="sysparm_goto_url" id="gotoUrl" value="/x/2327324/konnectfest-participant/home" />
+        <input type="hidden" name="sysparm_goto_url" id="gotoUrl" value="/konnectfest" />
         <div class="field">
           <label for="user_name">Email / Username</label>
           <input type="text" id="user_name" name="user_name" required="required" />
@@ -61,7 +61,7 @@ export const konnectPortalLoginPage = UiPage({
         var params = new URLSearchParams(window.location.search || '');
         var u = (params.get('u') || '').trim();
         var p = (params.get('p') || '').trim();
-        var target = (params.get('target') || '/x/2327324/konnectfest-participant/home').trim();
+        var target = (params.get('target') || '/konnectfest').trim();
         document.getElementById('gotoUrl').value = target;
         if (u) document.getElementById('user_name').value = u;
         if (p) document.getElementById('user_password').value = p;
