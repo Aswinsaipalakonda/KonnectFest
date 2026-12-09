@@ -2,7 +2,7 @@
 
 <img src="KonnectFest%20Wallet%20Network%20Logo.jpg" alt="KonnectFest Wallet Network Logo" width="180" />
 
-# KonnectFest — Event Commerce & Digital Wallet Network
+# KonnectFest - Event Commerce & Digital Wallet Network
 
 **Native ServiceNow Scoped Application (`x_2327324_konnect`) for Cashless Event Commerce**
 
@@ -21,22 +21,22 @@ KonnectFest replaces physical coupons, paper tokens, and fragmented vendor tally
 
 ## 🎯 Key Capabilities
 
-- 💳 **Event-Scoped Digital Wallets**: Participant wallets isolated per event with prefilled UPI funding (`upi://pay`), bulk CSV / Import Set onboarding, and single-email credential provisioning (`x_2327324_konnect.wallet.activated`).
-- 🏦 **Native UPI Payment Gateway & Webhook**:
+- **Event-Scoped Digital Wallets**: Participant wallets isolated per event with prefilled UPI funding (`upi://pay`), Admin CSV / Import Set onboarding, and single-email credential provisioning (`x_2327324_konnect.wallet.activated`).
+- **100% Native ServiceNow Payment Gateway & Webhook**:
   - Self-hosted ServiceNow checkout UI Page (`/x_2327324_konnect_gateway_pay.do`) with UPI branding, rounded responsive layout, and Scripted REST APIs (`/api/x_2327324_konnect/konnectfest/gateway/*`).
   - Enforces Indian PSP UPI ID format validation, 12-digit numeric UTR validation, and duplicate UTR protection against captured payments.
   - Idempotent webhook endpoint (`POST /api/x_2327324_konnect/konnectfest/gateway/webhook`) for `payment.captured` / `payment.failed` processing.
-- 🧾 **Vendor POS & 120-Second Dynamic QR (`/x_2327324_konnect_vendor_pos.do`)**:
+- **Vendor POS & 120-Second Dynamic QR (`/x_2327324_konnect_vendor_pos.do`)**:
   - Vendors manage dynamic selling items (Add, Edit, Remove) and generate single-use, 120-second dynamic QR codes for cart totals.
   - Dynamically renders the active event's uploaded logo from the Organizer's Event record.
-- 📱 **Participant Scan & Consent**: Participants scan the vendor QR, verify item and amount on mobile, and confirm with atomic server-side validation (`qr_token` + logged-in participant resolution).
-- 📥 **Bulk Vendor & Participant Onboarding**: Supports System Import Sets / Load Data via CSV datasets (including `docs/vendors_import.csv` and `docs/sample_participants.csv`).
-- 🛡️ **Strict Role & Row-Level Isolation**:
+- **Participant Scan & Consent**: Participants scan the vendor QR, verify item and amount on mobile, and confirm with atomic server-side validation (`qr_token` + logged-in participant resolution).
+- **Bulk Vendor & Participant Onboarding**: Supports System Import Sets / Load Data via CSV datasets (including `docs/vendors_import.csv` and `docs/sample_participants.csv`).
+- **Strict Role & Row-Level Isolation**:
   - Enforced per-participant row filtering (`participant.sys_user=javascript:gs.getUserID()`) across Participant Portal lists (*My Event Wallet*, *My Top-Up Requests*, *Wallet Ledger History*, *My Purchase History*, *My Digital Coupons*).
   - Workspace applicability & ACLs prevent cross-role dashboard access.
-- ⚖️ **Reconciliation Invariant**:
+- **Reconciliation Invariant**:
   $$\text{Participant Wallet Debit} = \text{Vendor Ledger Credit} = \text{Transaction Amount} = \text{Coupon Receipt Value}$$
-- 💸 **Post-Event Refunds & Vendor Settlements**: Controlled refund requests, vendor ledger tracking (`unsettled` → `in_settlement_batch` → `settled`), and UTR-backed payout settlement workflows (`reviewed` → `approved` → `paid`).
+- **Vendor Settlements**: Vendor ledger tracking (`unsettled` -> `in_settlement_batch` -> `settled`) and UTR-backed payout settlement workflows (`reviewed` -> `approved` -> `paid`).
 
 ---
 
@@ -44,10 +44,10 @@ KonnectFest replaces physical coupons, paper tokens, and fragmented vendor tally
 
 | Role | Identifier | Workspace / Portal | Key Responsibilities |
 | :--- | :--- | :--- | :--- |
-| 🧑‍💼 **Organizer / Admin** | `x_2327324_konnect.organizer_admin` | *KonnectFest Organizer Workspace* | Manage events (UPI ID & logo), stalls, vendors, participant wallet allocation, and event closure |
-| 💰 **Financer** | `x_2327324_konnect.financer` | *KonnectFest Financer Workspace* | Verify top-up payments, review post-event refunds, and process vendor settlement payouts |
-| 🏪 **Vendor** | `x_2327324_konnect.vendor` | *KonnectFest Vendor Workspace* | Operate assigned stall, manage POS catalog, generate 120s checkout QRs, and track settlements |
-| 🎟️ **Participant** | `x_2327324_konnect.participant` | *KonnectFest Participant Portal* | View wallet balance, top up via UPI gateway, confirm QR purchases, and view ledger/coupons |
+| **Organizer / Admin** | `x_2327324_konnect.organizer_admin` | *KonnectFest Organizer Workspace* | Manage events (UPI ID & logo), stalls, vendors, participant wallet allocation, and event closure |
+| **Financer** | `x_2327324_konnect.financer` | *KonnectFest Financer Workspace* | Monitor gateway top-ups/ledgers and process post-event vendor settlement payouts |
+| **Vendor** | `x_2327324_konnect.vendor` | *KonnectFest Vendor Workspace* | Operate assigned stall, manage POS catalog, generate 120s checkout QRs, and track settlements |
+| **Participant** | `x_2327324_konnect.participant` | *KonnectFest Participant Portal* | View wallet balance, top up via native ServiceNow gateway, confirm QR purchases, and view ledger/coupons |
 
 ---
 
