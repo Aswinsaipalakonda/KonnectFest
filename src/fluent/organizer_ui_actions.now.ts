@@ -171,6 +171,32 @@ export const uaOrganizerSuspendVendor = UiAction({
     `,
 })
 
+export const uaOrganizerSendVendorEmails = UiAction({
+    $id: Now.ID['ua_org_send_vendor_emails'],
+    table: 'x_2327324_konnect_vendor',
+    actionName: 'send_vendor_login_emails',
+    name: 'Send Login Emails',
+    active: true,
+    showUpdate: true,
+    order: 150,
+    roles: [roleOrganizerAdmin],
+    hint: 'Provision Vendor login credentials and send Workspace/POS login link to vendor email',
+    condition: "current.email != ''",
+    form: { showButton: true, style: 'primary' },
+    list: { showButton: true, showListChoice: true, style: 'primary' },
+    workspace: { isConfigurableWorkspace: true, showFormButtonV2: true },
+    script: `
+        var api = new KonnectFestOrganizerAPI();
+        var res = api.sendVendorLoginEmail(current);
+        if (res.success) {
+            gs.addInfoMessage(res.message);
+        } else {
+            gs.addErrorMessage(res.message);
+        }
+        action.setRedirectURL(current);
+    `,
+})
+
 export const uaOrganizerImportParticipants = UiAction({
     $id: Now.ID['ua_org_import_participants'],
     table: 'x_2327324_konnect_participant',

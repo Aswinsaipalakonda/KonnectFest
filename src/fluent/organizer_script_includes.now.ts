@@ -340,6 +340,107 @@ KonnectFestOrganizerAPI.prototype = Object.extendsObject(global.AbstractAjaxProc
         });
     },
 
+    /**
+     * Provisions vendor sys_user/roles/access_password if needed and queues their login email.
+     */
+    sendVendorLoginEmail: function(venGr) {
+        if (!venGr || !venGr.isValidRecord()) {
+            return { success: false, message: 'Invalid vendor record.' };
+        }
+        var email = (venGr.getValue('email') || '').trim().toLowerCase();
+        if (!email || email.indexOf('@') === -1) {
+            return { success: false, message: 'Vendor ' + (venGr.getValue('name') || '') + ' does not have a valid email address.' };
+        }
+
+        var tempPassword = (venGr.getValue('access_password') || '').trim();
+        if (!tempPassword || tempPassword === 'Use your existing KonnectFest password') {
+            tempPassword = 'Kf@' + Math.floor(100000 + Math.random() * 900000);
+        }
+
+        var userSysId = venGr.getValue('assigned_user') || '';
+        if (!userSysId) {
+            var uGr = new GlideRecord('sys_user');
+            uGr.addQuery('user_name', email);
+            uGr.query();
+            if (uGr.next()) {
+                userSysId = uGr.getUniqueValue();
+                if (uGr.getValue('active') + '' !== 'true' && uGr.getValue('active') + '' !== '1') {
+                    uGr.setValue('active', true);
+                }
+                uGr.user_password.setDisplayValue(tempPassword);
+                uGr.setValue('password_needs_reset', false);
+                uGr.update();
+            } else {
+                var uByEmail = new GlideRecord('sys_user');
+                uByEmail.addQuery('email', email);
+                uByEmail.query();
+                if (uByEmail.next()) {
+                    userSysId = uByEmail.getUniqueValue();
+                    uByEmail.user_password.setDisplayValue(tempPassword);
+                    uByEmail.setValue('password_needs_reset', false);
+                    uByEmail.update();
+                } else {
+                    uGr.initialize();
+                    uGr.setValue('user_name', email);
+                    uGr.setValue('email', email);
+                    uGr.setValue('first_name', venGr.getValue('name') || 'Vendor');
+                    uGr.user_password.setDisplayValue(tempPassword);
+                    uGr.setValue('password_needs_reset', false);
+                    uGr.setValue('time_zone', 'Asia/Calcutta');
+                    uGr.setValue('active', true);
+                    userSysId = uGr.insert();
+                }
+            }
+        }
+
+        if (userSysId) {
+            var roleNames = ['x_2327324_konnect.vendor', 'snc_internal'];
+            for (var ri = 0; ri < roleNames.length; ri++) {
+                var roleGr = new GlideRecord('sys_user_role');
+                roleGr.addQuery('name', roleNames[ri]);
+                roleGr.query();
+                if (roleGr.next()) {
+                    var hrGr = new GlideRecord('sys_user_has_role');
+                    hrGr.addQuery('user', userSysId);
+                    hrGr.addQuery('role', roleGr.getUniqueValue());
+                    hrGr.query();
+                    if (!hrGr.next()) {
+                        hrGr.initialize();
+                        hrGr.setValue('user', userSysId);
+                        hrGr.setValue('role', roleGr.getUniqueValue());
+                        hrGr.insert();
+                    }
+                }
+            }
+            var prefGr = new GlideRecord('sys_user_preference');
+            prefGr.addQuery('user', userSysId);
+            prefGr.addQuery('name', 'my_home_navigation_page');
+            prefGr.query();
+            if (!prefGr.next()) {
+                prefGr.initialize();
+                prefGr.setValue('user', userSysId);
+                prefGr.setValue('name', 'my_home_navigation_page');
+                prefGr.setValue('type', 'string');
+            }
+            prefGr.setValue('value', '/x/2327324/konnectfest-vendor/home');
+            if (prefGr.isNewRecord()) prefGr.insert();
+            else prefGr.update();
+        }
+
+        venGr.setValue('status', 'active');
+        if (userSysId) venGr.setValue('assigned_user', userSysId);
+        venGr.setValue('access_password', tempPassword);
+        venGr.update();
+
+        gs.eventQueue('x_2327324_konnect.vendor.login_email', venGr, email, tempPassword);
+
+        return {
+            success: true,
+            email: email,
+            message: 'Login email queued for ' + (venGr.getValue('name') || email) + ' (' + email + ').'
+        };
+    },
+
     type: 'KonnectFestOrganizerAPI'
 });`,
 })

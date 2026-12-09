@@ -700,6 +700,10 @@ declare global {
                         id: 'd39ac8e603104dfd927429e824d2afb4'
                         deleted: true
                     }
+                    evt_org_vendor_login_email: {
+                        table: 'sysevent_register'
+                        id: '4401471ab28b43918560f5a7a777a195'
+                    }
                     list_cfg_financer_workspace: {
                         table: 'sys_ux_list_menu_config'
                         id: '96e5d3e9059146a18e756d1fa2e7e926'
@@ -1056,6 +1060,10 @@ declare global {
                     notif_org_vendor_active: {
                         table: 'sysevent_email_action'
                         id: 'e8ac16ef90e64c2c9a83fa99b93ea714'
+                    }
+                    notif_org_vendor_login_manual: {
+                        table: 'sysevent_email_action'
+                        id: '68153e59e7044812b20d6816d5fdc37c'
                     }
                     notif_part_purchase_success: {
                         table: 'sysevent_email_action'
@@ -1668,6 +1676,10 @@ declare global {
                     ua_org_init_wallet: {
                         table: 'sys_ui_action'
                         id: '51428e9111c64a39947a838ea49cc507'
+                    }
+                    ua_org_send_vendor_emails: {
+                        table: 'sys_ui_action'
+                        id: '81448600b33b4d5fbf54a1f355ada90f'
                     }
                     ua_org_suspend_vendor: {
                         table: 'sys_ui_action'
@@ -15206,6 +15218,19 @@ declare global {
                                 id: 'fd005092a2ad4397945afc0fa039ae69'
                                 key: {
                                     name: 'x_2327324_konnect.vendor'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: 'ba9599a743f3439396448755621ddd0d'
+                        key: {
+                            sys_ui_action: '81448600b33b4d5fbf54a1f355ada90f'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
                                 }
                             }
                         }
