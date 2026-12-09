@@ -67,7 +67,8 @@ const HEADER_HTML = `
 <header class="kf-nav" role="banner">
   <div class="kf-nav-inner">
     <a href="/konnectfest" class="kf-brand">
-      <span class="kf-brand-badge">KF</span>
+      <img ng-if="data.eventLogoUrl" ng-src="{{data.eventLogoUrl}}" alt="KonnectFest Logo" class="kf-brand-logo" />
+      <span ng-if="!data.eventLogoUrl" class="kf-brand-badge">KF</span>
       <span>KonnectFest</span>
     </a>
     <button type="button" class="kf-burger" ng-click="c.menuOpen = !c.menuOpen" aria-label="Toggle Menu">&#9776;</button>
@@ -108,13 +109,14 @@ const HEADER_CSS = `
 .kf-nav-inner { max-width: 1140px; margin: 0 auto; padding: 11px 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 .kf-brand { display: flex; align-items: center; gap: 10px; color: #fff !important; font-weight: 700; font-size: 17px; text-decoration: none !important; letter-spacing: -0.01em; }
 .kf-brand-badge { background: #62d84e; color: #032d42; width: 30px; height: 30px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
+.kf-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 8px; background: #fff; padding: 2px; }
 .kf-links { display: flex; align-items: center; gap: 4px; }
 .kf-link { color: #cbd5e1 !important; padding: 7px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 600; text-decoration: none !important; transition: background 0.15s, color 0.15s; white-space: nowrap; }
 .kf-link:hover, .kf-link:focus { background: rgba(255,255,255,0.1); color: #ffffff !important; }
 .kf-user-box { display: flex; align-items: center; gap: 10px; margin-left: auto; }
 .kf-user-name { font-size: 13px; color: #e2e8f0 !important; font-weight: 600; text-decoration: none !important; padding: 6px 12px; border-radius: 8px; background: rgba(255,255,255,0.08); white-space: nowrap; transition: background 0.15s; }
 .kf-user-name:hover { background: rgba(255,255,255,0.16); color: #fff !important; }
-.kf-logout { font-size: 12.5px; color: #e2e8f0 !important; text-decoration: none !important; padding: 6px 12px; border: 1px solid rgba(255,255,255,0.25); border-radius: 8px; font-weight: 600; white-space: nowrap; transition: background 0.15s; }
+.kf-logout { font-size: 12.5px; color: #e2e8f0 !important; text-decoration: none !important; padding: 6px 14px; border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; font-weight: 600; white-space: nowrap; transition: background 0.15s; }
 .kf-logout:hover { background: rgba(255,255,255,0.12); color: #fff !important; }
 .kf-burger { display: none; }
 .kf-bottom-nav { display: none; }
@@ -147,6 +149,34 @@ const HEADER_CSS = `
 const HEADER_SERVER = `
 (function() {
   data.userName = gs.getUserDisplayName() || gs.getUserName();
+  data.eventLogoUrl = '';
+  var evId = '';
+  var pGr = new GlideRecord('x_2327324_konnect_participant');
+  pGr.addQuery('sys_user', gs.getUserID());
+  pGr.orderByDesc('sys_created_on');
+  pGr.setLimit(1);
+  pGr.query();
+  if (pGr.next()) evId = pGr.getValue('event');
+  if (!evId) {
+    var evGr = new GlideRecord('x_2327324_konnect_event');
+    evGr.addQuery('state', 'active');
+    evGr.orderByDesc('sys_created_on');
+    evGr.setLimit(1);
+    evGr.query();
+    if (evGr.next()) evId = evGr.getUniqueValue();
+  }
+  if (evId) {
+    var att = new GlideRecord('sys_attachment');
+    att.addQuery('table_name', 'x_2327324_konnect_event');
+    att.addQuery('table_sys_id', evId);
+    att.addQuery('content_type', 'STARTSWITH', 'image/');
+    att.orderByDesc('sys_created_on');
+    att.setLimit(1);
+    att.query();
+    if (att.next()) {
+      data.eventLogoUrl = '/sys_attachment.do?sys_id=' + att.getUniqueValue();
+    }
+  }
 })();
 `;
 
@@ -322,16 +352,16 @@ const HOME_CSS = `
 .kf-hero-icon { width: 46px; height: 46px; border-radius: 10px; background: #032d42; color: #62d84e; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
 .kf-hero-title { margin: 0; font-size: 21px; font-weight: 700; color: #032d42; letter-spacing: -0.01em; }
 .kf-hero-sub { margin: 2px 0 0; font-size: 13px; color: #64748b; font-weight: 500; }
-.kf-tour-replay { background: #f8fafc; border: 1px solid #cbd5e1; color: #032d42; border-radius: 10px; padding: 7px 13px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: background 0.15s, border-color 0.15s; }
+.kf-tour-replay { background: #f8fafc; border: 1px solid #cbd5e1; color: #032d42; border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: background 0.15s, border-color 0.15s; }
 .kf-tour-replay:hover { background: #f1f5f9; border-color: #032d42; }
 .kf-alert { background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; padding: 14px 16px; border-radius: 12px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
 .kf-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; margin-bottom: 18px; }
 .kf-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px 22px; box-shadow: 0 1px 3px rgba(15,23,42,0.05); }
 .kf-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
 .kf-card-title { font-size: 16px; font-weight: 700; color: #032d42; display: flex; align-items: center; gap: 8px; }
-.kf-icon-btn { background: #f8fafc; border: 1px solid #e2e8f0; color: #475569; width: 32px; height: 32px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.15s, color 0.15s; }
+.kf-icon-btn { background: #f8fafc; border: 1px solid #e2e8f0; color: #475569; width: 32px; height: 32px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.15s, color 0.15s; }
 .kf-icon-btn:hover { background: #f1f5f9; color: #032d42; }
-.kf-copy-btn { background: #f8fafc; border: 1px solid #e2e8f0; color: #475569; border-radius: 8px; padding: 3px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: background 0.15s; }
+.kf-copy-btn { background: #f8fafc; border: 1px solid #e2e8f0; color: #475569; border-radius: 999px; padding: 3px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: background 0.15s; }
 .kf-copy-btn:hover { background: #f1f5f9; color: #032d42; }
 .kf-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
 .kf-badge-green { background: #dcfce7; color: #166534; }
@@ -340,7 +370,7 @@ const HOME_CSS = `
 .kf-balance-val { font-size: 34px; font-weight: 800; color: #032d42; line-height: 1.1; letter-spacing: -0.02em; }
 .kf-balance-lbl { font-size: 13px; color: #64748b; margin-top: 4px; font-weight: 500; }
 .kf-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.kf-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none !important; cursor: pointer; border: 1px solid transparent; transition: background 0.15s, border-color 0.15s, transform 0.12s; }
+.kf-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none !important; cursor: pointer; border: 1px solid transparent; transition: background 0.15s, border-color 0.15s, transform 0.12s; }
 .kf-btn:active { transform: scale(0.98); }
 .kf-btn-primary { background: #032d42; color: #fff !important; }
 .kf-btn-primary:hover, .kf-btn-primary:focus { background: #064463; color: #fff !important; }
