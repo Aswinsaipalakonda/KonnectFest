@@ -78,7 +78,7 @@ const HEADER_HTML = `
       <a href="/x_2327324_konnect_gateway_pay.do?return_url=%2Fkonnectfest" class="kf-link"><i class="fa fa-plus-circle"></i> Top-up</a>
     </nav>
     <div class="kf-user-box">
-      <span class="kf-user-name"><i class="fa fa-user-circle"></i> {{data.userName}}</span>
+      <a href="/konnectfest?id=konnectfest_profile" class="kf-user-name" title="Profile &amp; Change Password"><i class="fa fa-user-circle"></i> {{data.userName}}</a>
       <a href="/logout.do" class="kf-logout" title="Sign Out">Logout</a>
     </div>
   </div>
@@ -86,17 +86,18 @@ const HEADER_HTML = `
 `;
 
 const HEADER_CSS = `
-.kf-nav { background: #0f172a; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.08); position: sticky; top: 0; z-index: 100; }
+.kf-nav { background: #032d42; color: #fff; border-bottom: 2px solid #62d84e; position: sticky; top: 0; z-index: 100; }
 .kf-nav-inner { max-width: 1140px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .kf-brand { display: flex; align-items: center; gap: 10px; color: #fff !important; font-weight: 700; font-size: 18px; text-decoration: none !important; }
-.kf-brand-badge { background: #2563eb; color: #fff; width: 32px; height: 32px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; }
+.kf-brand-badge { background: #62d84e; color: #032d42; width: 32px; height: 32px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; }
 .kf-links { display: flex; align-items: center; gap: 8px; }
-.kf-link { color: #cbd5e1 !important; padding: 7px 12px; border-radius: 8px; font-size: 14px; font-weight: 500; text-decoration: none !important; transition: background 0.15s, color 0.15s; }
-.kf-link:hover, .kf-link:focus { background: rgba(255,255,255,0.12); color: #fff !important; }
+.kf-link { color: #d8e6ed !important; padding: 7px 12px; border-radius: 8px; font-size: 14px; font-weight: 500; text-decoration: none !important; transition: background 0.15s, color 0.15s; }
+.kf-link:hover, .kf-link:focus { background: rgba(98,216,78,0.16); color: #62d84e !important; }
 .kf-user-box { display: flex; align-items: center; gap: 12px; margin-left: auto; }
-.kf-user-name { font-size: 13px; color: #e2e8f0; font-weight: 500; }
-.kf-logout { font-size: 12px; color: #93c5fd !important; text-decoration: none !important; padding: 5px 10px; border: 1px solid rgba(147,197,253,0.35); border-radius: 6px; }
-.kf-logout:hover { background: rgba(147,197,253,0.15); }
+.kf-user-name { font-size: 13px; color: #ffffff !important; font-weight: 600; text-decoration: none !important; padding: 6px 10px; border-radius: 8px; background: rgba(255,255,255,0.08); }
+.kf-user-name:hover { background: rgba(98,216,78,0.2); color: #62d84e !important; }
+.kf-logout { font-size: 12px; color: #62d84e !important; text-decoration: none !important; padding: 5px 10px; border: 1px solid rgba(98,216,78,0.45); border-radius: 6px; font-weight: 600; }
+.kf-logout:hover { background: rgba(98,216,78,0.15); }
 .kf-burger { display: none; background: transparent; border: 1px solid rgba(255,255,255,0.25); color: #fff; border-radius: 6px; padding: 4px 10px; font-size: 18px; }
 @media (max-width: 767px) {
   .kf-burger { display: inline-block; margin-left: auto; }
@@ -177,8 +178,8 @@ const HOME_HTML = `
           <span class="kf-v">{{data.eventName}}</span>
         </div>
         <div class="kf-kv">
-          <span class="kf-k">Participant ID</span>
-          <span class="kf-v">{{data.participantCode}}</span>
+          <span class="kf-k">Wallet ID</span>
+          <span class="kf-v">{{data.walletNumber}}</span>
         </div>
         <div class="kf-kv">
           <span class="kf-k">Status</span>
@@ -268,14 +269,14 @@ const HOME_HTML = `
 
 const HOME_CSS = `
 .kf-wrap { max-width: 1140px; margin: 0 auto; padding: 20px 16px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a; }
-.kf-hero { background: linear-gradient(120deg, #e0eaff 0%, #f1f5ff 60%, #e6f0ff 100%); border: 1px solid #dbeafe; border-radius: 14px; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.kf-hero { background: linear-gradient(120deg, #032d42 0%, #074463 70%, #0a5275 100%); border: 1px solid #032d42; border-radius: 14px; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; color: #fff; }
 .kf-hero-left { display: flex; align-items: center; gap: 16px; }
-.kf-hero-logo img { width: 52px; height: 52px; object-fit: contain; border-radius: 10px; background: #fff; padding: 4px; box-shadow: 0 2px 6px rgba(15,23,42,0.08); }
-.kf-hero-icon { width: 52px; height: 52px; border-radius: 12px; background: #1e3a8a; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; }
-.kf-hero-title { margin: 0; font-size: 24px; font-weight: 800; color: #0f172a; }
-.kf-hero-sub { margin: 2px 0 0; font-size: 14px; color: #475569; font-weight: 500; }
-.kf-tour-replay { background: #fff; border: 1px solid #cbd5e1; color: #1e3a8a; border-radius: 8px; padding: 7px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
-.kf-tour-replay:hover { background: #eff6ff; }
+.kf-hero-logo img { width: 52px; height: 52px; object-fit: contain; border-radius: 10px; background: #fff; padding: 4px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+.kf-hero-icon { width: 52px; height: 52px; border-radius: 12px; background: #62d84e; color: #032d42; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+.kf-hero-title { margin: 0; font-size: 24px; font-weight: 800; color: #ffffff; }
+.kf-hero-sub { margin: 2px 0 0; font-size: 14px; color: #b6e9ad; font-weight: 600; }
+.kf-tour-replay { background: rgba(255,255,255,0.12); border: 1px solid rgba(98,216,78,0.6); color: #62d84e; border-radius: 8px; padding: 7px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.kf-tour-replay:hover { background: rgba(98,216,78,0.2); }
 .kf-alert { background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; padding: 14px 16px; border-radius: 12px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
 .kf-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; margin-bottom: 20px; }
 .kf-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px 22px; box-shadow: 0 4px 14px rgba(15,23,42,0.04); }
@@ -289,10 +290,10 @@ const HOME_CSS = `
 .kf-balance-lbl { font-size: 13px; color: #64748b; margin-top: 4px; }
 .kf-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .kf-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none !important; cursor: pointer; border: 1px solid transparent; transition: all 0.15s; }
-.kf-btn-primary { background: #0f294d; color: #fff !important; }
-.kf-btn-primary:hover { background: #1e3a8a; }
-.kf-btn-outline { background: #fff; color: #0f294d !important; border-color: #cbd5e1; }
-.kf-btn-outline:hover { background: #f8fafc; border-color: #94a3b8; }
+.kf-btn-primary { background: #032d42; color: #fff !important; }
+.kf-btn-primary:hover, .kf-btn-primary:focus { background: #064463; color: #62d84e !important; }
+.kf-btn-outline { background: #fff; color: #032d42 !important; border-color: #cbd5e1; }
+.kf-btn-outline:hover, .kf-btn-outline:focus { background: #f8fafc; border-color: #032d42; color: #032d42 !important; }
 .kf-btn-sm { padding: 8px 16px; font-size: 13px; }
 .kf-kv-list { display: flex; flex-direction: column; gap: 12px; }
 .kf-kv { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9; }
@@ -310,18 +311,18 @@ const HOME_CSS = `
 .kf-tour-modal-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid #e2e8f0; }
 .kf-tour-modal-head h3 { margin: 0; font-size: 17px; font-weight: 700; }
 .kf-tour-x { background: transparent; border: none; font-size: 22px; line-height: 1; color: #64748b; cursor: pointer; }
-.kf-tour-illustration { background: linear-gradient(135deg, #0ea5e9 0%, #1e3a8a 100%); padding: 28px 20px; text-align: center; }
-.kf-tour-pill { display: inline-block; background: #fff; color: #0f294d; padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: 13px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+.kf-tour-illustration { background: linear-gradient(135deg, #032d42 0%, #0a5275 100%); padding: 28px 20px; text-align: center; }
+.kf-tour-pill { display: inline-block; background: #62d84e; color: #032d42; padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: 13px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
 .kf-tour-modal-desc { padding: 18px 20px 8px; margin: 0; font-size: 14px; color: #334155; line-height: 1.5; }
 .kf-tour-modal-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 20px 18px; }
-.kf-tour-spotlight { position: fixed; inset: 0; background: rgba(15,23,42,0.28); z-index: 9998; pointer-events: auto; }
-.kf-tour-callout { position: fixed; background: #fff; border: 2px solid #0284c7; border-radius: 12px; padding: 14px 16px; width: 300px; max-width: calc(100vw - 24px); box-shadow: 0 16px 36px rgba(15,23,42,0.25); z-index: 9999; }
+.kf-tour-spotlight { position: fixed; inset: 0; background: rgba(3,45,66,0.32); z-index: 9998; pointer-events: auto; }
+.kf-tour-callout { position: fixed; background: #fff; border: 2px solid #62d84e; border-radius: 12px; padding: 14px 16px; width: 300px; max-width: calc(100vw - 24px); box-shadow: 0 16px 36px rgba(3,45,66,0.28); z-index: 9999; }
 .kf-tour-callout-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
-.kf-tour-count { font-size: 12px; font-weight: 700; color: #64748b; }
-.kf-tour-step-title { font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+.kf-tour-count { font-size: 12px; font-weight: 700; color: #032d42; }
+.kf-tour-step-title { font-size: 15px; font-weight: 700; color: #032d42; margin-bottom: 4px; }
 .kf-tour-step-desc { font-size: 13px; color: #334155; line-height: 1.45; margin-bottom: 12px; }
 .kf-tour-callout-foot { display: flex; justify-content: flex-end; }
-.kf-tour-ring { outline: 3px solid #0284c7 !important; outline-offset: 4px; position: relative; z-index: 9999; background: #fff; }
+.kf-tour-ring { outline: 3px solid #62d84e !important; outline-offset: 4px; position: relative; z-index: 9999; box-shadow: 0 0 0 6px rgba(98,216,78,0.25); }
 @media (max-width: 767px) {
   .kf-grid { grid-template-columns: 1fr; }
   .kf-actions { grid-template-columns: 1fr; }
@@ -382,10 +383,12 @@ const HOME_SERVER = `
   wGr.query();
 
   var avail = 0;
+  data.walletNumber = 'Pending';
   data.walletStatus = 'active';
   data.walletStatusLabel = 'Active';
   if (wGr.next()) {
     avail = parseFloat(wGr.getValue('available_balance') || '0');
+    data.walletNumber = wGr.getValue('number') || 'Active';
     data.walletStatus = wGr.getValue('status') || 'active';
     data.walletStatusLabel = data.walletStatus.charAt(0).toUpperCase() + data.walletStatus.slice(1);
   }
@@ -846,6 +849,176 @@ function() {
 }
 `;
 
+// ---------------------------------------------------------------------------
+// 5. PROFILE & CHANGE PASSWORD WIDGET (konnectfest-profile)
+// ---------------------------------------------------------------------------
+const PROFILE_HTML = `
+<div class="kf-wrap">
+  <div class="kf-prof-head">
+    <a href="/konnectfest" class="kf-back"><i class="fa fa-arrow-left"></i> Back to Home</a>
+    <h2>My Profile &amp; Security</h2>
+  </div>
+  <div class="kf-grid">
+    <div class="kf-card">
+      <div class="kf-card-head">
+        <div class="kf-card-title"><i class="fa fa-user"></i> Participant Details</div>
+      </div>
+      <div class="kf-kv-list">
+        <div class="kf-kv"><span class="kf-k">Full Name</span><span class="kf-v">{{data.fullName}}</span></div>
+        <div class="kf-kv"><span class="kf-k">Login Email</span><span class="kf-v">{{data.email}}</span></div>
+        <div class="kf-kv"><span class="kf-k">Event</span><span class="kf-v">{{data.eventName}}</span></div>
+        <div class="kf-kv"><span class="kf-k">Wallet ID</span><span class="kf-v">{{data.walletNumber}}</span></div>
+      </div>
+    </div>
+
+    <div class="kf-card">
+      <div class="kf-card-head">
+        <div class="kf-card-title"><i class="fa fa-lock"></i> Change Password</div>
+      </div>
+      <form ng-submit="c.changePassword()">
+        <div class="kf-field">
+          <label>New Password</label>
+          <input type="password" class="form-control" ng-model="c.newPassword" placeholder="Minimum 6 characters" required />
+        </div>
+        <div class="kf-field">
+          <label>Confirm New Password</label>
+          <input type="password" class="form-control" ng-model="c.confirmPassword" placeholder="Re-enter new password" required />
+        </div>
+        <div class="kf-msg-err" ng-if="c.errMsg">{{c.errMsg}}</div>
+        <div class="kf-msg-ok" ng-if="c.okMsg">{{c.okMsg}}</div>
+        <button type="submit" class="kf-btn kf-btn-primary" style="width:100%;margin-top:10px;" ng-disabled="c.saving">
+          {{c.saving ? 'Updating...' : 'Update Password'}}
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+`;
+
+const PROFILE_CSS = `
+.kf-wrap { max-width: 1000px; margin: 0 auto; padding: 20px 16px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+.kf-prof-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.kf-prof-head h2 { margin: 0; font-size: 22px; font-weight: 800; color: #032d42; }
+.kf-back { color: #032d42 !important; font-weight: 600; text-decoration: none !important; font-size: 14px; }
+.kf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.kf-card { background: #fff; border: 1px solid #dce3e8; border-radius: 14px; padding: 20px 22px; box-shadow: 0 4px 14px rgba(3,45,66,0.05); }
+.kf-card-head { margin-bottom: 14px; }
+.kf-card-title { font-size: 17px; font-weight: 700; color: #032d42; display: flex; align-items: center; gap: 8px; }
+.kf-kv-list { display: flex; flex-direction: column; gap: 12px; }
+.kf-kv { display: flex; justify-content: space-between; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; }
+.kf-kv:last-child { border-bottom: none; padding-bottom: 0; }
+.kf-k { color: #64748b; } .kf-v { font-weight: 600; color: #032d42; }
+.kf-field { margin-bottom: 12px; }
+.kf-field label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 5px; }
+.kf-btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; }
+.kf-btn-primary { background: #032d42; color: #fff !important; }
+.kf-btn-primary:hover { background: #064463; color: #62d84e !important; }
+.kf-msg-err { background: #fee2e2; color: #991b1b; padding: 10px; border-radius: 8px; font-size: 13px; margin-bottom: 8px; }
+.kf-msg-ok { background: #dcfce7; color: #166534; padding: 10px; border-radius: 8px; font-size: 13px; margin-bottom: 8px; }
+@media (max-width: 767px) { .kf-grid { grid-template-columns: 1fr; } }
+`;
+
+const PROFILE_SERVER = `
+(function() {
+  var userId = gs.getUserID();
+  data.fullName = gs.getUserDisplayName() || gs.getUserName();
+  data.email = '';
+  data.eventName = 'KonnectFest 2026';
+  data.walletNumber = 'Pending';
+
+  var uGr = new GlideRecord('sys_user');
+  if (uGr.get(userId)) {
+    data.email = uGr.getValue('email') || uGr.getValue('user_name') || '';
+  }
+
+  var pGr = new GlideRecord('x_2327324_konnect_participant');
+  pGr.addQuery('sys_user', userId);
+  pGr.orderByDesc('sys_created_on');
+  pGr.setLimit(1);
+  pGr.query();
+  if (pGr.next()) {
+    data.eventName = pGr.getDisplayValue('event') || 'KonnectFest 2026';
+    var wGr = new GlideRecord('x_2327324_konnect_wallet');
+    wGr.addQuery('participant', pGr.getUniqueValue());
+    wGr.orderByDesc('sys_created_on');
+    wGr.setLimit(1);
+    wGr.query();
+    if (wGr.next()) {
+      data.walletNumber = wGr.getValue('number') || 'Active';
+    }
+  }
+
+  if (input && input.action === 'change_password') {
+    var np = (input.newPassword || '').trim();
+    var cp = (input.confirmPassword || '').trim();
+    if (np.length < 6) {
+      data.pwError = 'Password must be at least 6 characters.';
+      return;
+    }
+    if (np !== cp) {
+      data.pwError = 'New password and confirmation do not match.';
+      return;
+    }
+    var updU = new GlideRecord('sys_user');
+    if (updU.get(userId)) {
+      updU.user_password.setDisplayValue(np);
+      updU.setValue('password_needs_reset', false);
+      updU.update();
+      if (pGr.isValidRecord()) {
+        pGr.setValue('access_password', np);
+        pGr.update();
+      }
+      data.pwSuccess = 'Password updated successfully! Use your new password on your next sign in.';
+    } else {
+      data.pwError = 'User account not found.';
+    }
+  }
+})();
+`;
+
+const PROFILE_CLIENT = `
+function() {
+  var c = this;
+  c.newPassword = '';
+  c.confirmPassword = '';
+  c.errMsg = '';
+  c.okMsg = '';
+  c.saving = false;
+
+  c.changePassword = function() {
+    c.errMsg = '';
+    c.okMsg = '';
+    if (!c.newPassword || c.newPassword.length < 6) {
+      c.errMsg = 'Password must be at least 6 characters.';
+      return;
+    }
+    if (c.newPassword !== c.confirmPassword) {
+      c.errMsg = 'New password and confirmation do not match.';
+      return;
+    }
+    c.saving = true;
+    c.server.get({
+      action: 'change_password',
+      newPassword: c.newPassword,
+      confirmPassword: c.confirmPassword
+    }).then(function(resp) {
+      c.saving = false;
+      var d = resp.data || {};
+      if (d.pwError) {
+        c.errMsg = d.pwError;
+      } else if (d.pwSuccess) {
+        c.okMsg = d.pwSuccess;
+        c.newPassword = '';
+        c.confirmPassword = '';
+      }
+    }, function() {
+      c.saving = false;
+      c.errMsg = 'Failed to update password. Please try again.';
+    });
+  };
+}
+`;
+
 async function createPageWithWidget(pageId, title, widgetId) {
     const pSysId = await upsert('sp_page', `id=${pageId}`, {
         id: pageId,
@@ -889,7 +1062,7 @@ async function main() {
         name: 'KonnectFest Participant Theme',
         header: headerId,
         navbar_fixed: true,
-        css_variables: '$body-bg: #f4f6fb;',
+        css_variables: '$body-bg: #f5f7f8;',
     });
 
     console.log('2. Creating Widgets...');
@@ -920,10 +1093,20 @@ async function main() {
         client_script: HISTORY_CLIENT,
     });
 
+    const wProfId = await upsert('sp_widget', 'id=konnectfest-profile', {
+        name: 'KonnectFest Participant Profile',
+        id: 'konnectfest-profile',
+        template: PROFILE_HTML,
+        css: PROFILE_CSS,
+        script: PROFILE_SERVER,
+        client_script: PROFILE_CLIENT,
+    });
+
     console.log('3. Creating Pages...');
     const homePageId = await createPageWithWidget('konnectfest_home', 'KonnectFest Participant Home', wHomeId);
     await createPageWithWidget('konnectfest_scan', 'KonnectFest Scan & Pay', wScanId);
     await createPageWithWidget('konnectfest_history', 'KonnectFest History', wHistId);
+    await createPageWithWidget('konnectfest_profile', 'KonnectFest Profile & Password', wProfId);
 
     console.log('4. Creating Service Portal /konnectfest...');
     const portalId = await upsert('sp_portal', 'url_suffix=konnectfest', {
