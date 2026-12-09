@@ -430,6 +430,7 @@ KonnectFestOrganizerAPI.prototype = Object.extendsObject(global.AbstractAjaxProc
         venGr.setValue('status', 'active');
         if (userSysId) venGr.setValue('assigned_user', userSysId);
         venGr.setValue('access_password', tempPassword);
+        venGr.setValue('email_status', 'sent');
         venGr.update();
 
         gs.eventQueue('x_2327324_konnect.vendor.login_email', venGr, email, tempPassword);

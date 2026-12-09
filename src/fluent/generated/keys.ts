@@ -3451,6 +3451,14 @@ declare global {
                     },
                     {
                         table: 'sys_choice_set'
+                        id: '11c0c218a7334bb6985e5e405c00d02b'
+                        key: {
+                            name: 'x_2327324_konnect_vendor'
+                            element: 'email_status'
+                        }
+                    },
+                    {
+                        table: 'sys_choice_set'
                         id: '11da1771d5bc4fcfb20c14ff522e8656'
                         deleted: true
                         key: {
@@ -4600,6 +4608,17 @@ declare global {
                             name: 'x_495021_konnect_purchase_tx'
                             element: 'status'
                             value: 'confirmed_processing'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '24ed592dfc41406785f572c03960d52e'
+                        key: {
+                            name: 'x_2327324_konnect_vendor'
+                            element: 'email_status'
+                            value: 'sent'
                             language: 'en'
                             dependent_value: 'NULL'
                         }
@@ -13951,6 +13970,15 @@ declare global {
                     },
                     {
                         table: 'sys_documentation'
+                        id: 'a7b88d5b773f4a89bc99d5c88da38053'
+                        key: {
+                            name: 'x_2327324_konnect_vendor'
+                            element: 'email_status'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
                         id: 'a7ba226cd19a4ac481ab69b2c6fe630d'
                         key: {
                             name: 'x_2327324_konnect_digital_coupon'
@@ -16349,6 +16377,17 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: 'c929305c4c3744e0822740800ed77ee7'
+                        key: {
+                            name: 'x_2327324_konnect_vendor'
+                            element: 'email_status'
+                            value: 'pending'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'c9368c797de945aea5b5f01086b5b399'
                         deleted: true
@@ -16443,6 +16482,14 @@ declare global {
                             }
                             element: 'number'
                             position: '1'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'ca577ffd5dd44d53a89fba18a1e8d99e'
+                        key: {
+                            name: 'x_2327324_konnect_vendor'
+                            element: 'email_status'
                         }
                     },
                     {

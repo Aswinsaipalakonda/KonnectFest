@@ -97,7 +97,7 @@ export const organizerListMenuConfig = UxListMenuConfig({
                     active: true,
                     order: 100,
                     roles: 'x_2327324_konnect.organizer_admin',
-                    columns: 'number,name,email,stall_number,category,event,assigned_user,status',
+                    columns: 'number,name,email,email_status,stall_number,category,event,assigned_user,status',
                     applicabilities: [{ $id: Now.ID['app_list_org_allv'], applicability: organizerWorkspaceApplicability, active: true, order: 100 }],
                 },
             ],
