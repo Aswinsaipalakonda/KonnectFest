@@ -18,5 +18,5 @@ export const roleVendor = Role({
 export const roleParticipant = Role({
     name: 'x_2327324_konnect.participant',
     description: 'KonnectFest Event Participant - views wallet balance, requests top-ups, scans QR to confirm purchases and requests refunds',
-    contains_roles: ['snc_internal'],
+    contains_roles: ['snc_internal', 'canvas_user'],
 })
