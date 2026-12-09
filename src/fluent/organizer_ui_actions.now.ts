@@ -255,6 +255,37 @@ export const daVendorSendAllLoginEmails = Record({
     },
 })
 
+export const daVendorResendLoginEmail = Record({
+    $id: Now.ID['da_org_vendor_resend_email'],
+    table: 'sys_declarative_action_assignment',
+    data: {
+        action_name: 'resend_vendor_login_email_ws',
+        label: 'Resend Login Email',
+        table: 'x_2327324_konnect_vendor',
+        model: 'c3547169534723003eddddeeff7b126c',
+        declarative_action_type: 'server_script',
+        client_action: '',
+        button_type: 'secondary',
+        button_position: 'right',
+        record_selection_required: true,
+        required_user_role_names: [roleOrganizerAdmin],
+        read_access: true,
+        active: true,
+        enabled: true,
+        order: 150,
+        client_script: 'function onClick() { }',
+        server_script: `
+            var api = new x_2327324_konnect.KonnectFestOrganizerAPI();
+            var res = api.sendVendorLoginEmail(current);
+            if (res && res.success) {
+                gs.addInfoMessage('Resent: ' + res.message);
+            } else if (res && res.message) {
+                gs.addErrorMessage(res.message);
+            }
+        `,
+    },
+})
+
 export const uaOrganizerImportParticipants = UiAction({
     $id: Now.ID['ua_org_import_participants'],
     table: 'x_2327324_konnect_participant',
