@@ -138,6 +138,10 @@ declare global {
                         table: 'sys_security_acl'
                         id: 'ee5e850896a54b83b70bb23e864854d8'
                     }
+                    acl_uipage_portal_login: {
+                        table: 'sys_security_acl'
+                        id: '8dc8049d93c0405e88d3fe03d66bfe84'
+                    }
                     acl_uipage_register: {
                         table: 'sys_security_acl'
                         id: 'aa357a104293448c9597d0170de5f8a1'
@@ -1576,6 +1580,10 @@ declare global {
                     sys_public_participant_portal: {
                         table: 'sys_public'
                         id: '99f986a129354b199305f0be0da5050f'
+                    }
+                    sys_public_portal_login: {
+                        table: 'sys_public'
+                        id: '44dcbb5ab7c14e3a99e027e8268d9360'
                     }
                     sys_public_register: {
                         table: 'sys_public'
@@ -15233,6 +15241,19 @@ declare global {
                                 id: 'f57a6dd143ed4f8295da2a989c43f9f7'
                                 key: {
                                     name: 'x_495021_konnect.financer'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: 'bc8275083b124b8999fdb56a3446deaa'
+                        key: {
+                            sys_security_acl: '8dc8049d93c0405e88d3fe03d66bfe84'
+                            sys_user_role: {
+                                id: '5bdda60ce13e4dab83d92073639a1784'
+                                key: {
+                                    name: 'public'
                                 }
                             }
                         }

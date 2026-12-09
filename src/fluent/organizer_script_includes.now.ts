@@ -198,19 +198,22 @@ KonnectFestOrganizerAPI.prototype = Object.extendsObject(global.AbstractAjaxProc
                 }
             }
             if (userSysId) {
-                var roleGr = new GlideRecord('sys_user_role');
-                roleGr.addQuery('name', 'x_2327324_konnect.participant');
-                roleGr.query();
-                if (roleGr.next()) {
-                    var hrGr = new GlideRecord('sys_user_has_role');
-                    hrGr.addQuery('user', userSysId);
-                    hrGr.addQuery('role', roleGr.getUniqueValue());
-                    hrGr.query();
-                    if (!hrGr.next()) {
-                        hrGr.initialize();
-                        hrGr.setValue('user', userSysId);
-                        hrGr.setValue('role', roleGr.getUniqueValue());
-                        hrGr.insert();
+                var roleNames = ['x_2327324_konnect.participant', 'snc_internal'];
+                for (var ri = 0; ri < roleNames.length; ri++) {
+                    var roleGr = new GlideRecord('sys_user_role');
+                    roleGr.addQuery('name', roleNames[ri]);
+                    roleGr.query();
+                    if (roleGr.next()) {
+                        var hrGr = new GlideRecord('sys_user_has_role');
+                        hrGr.addQuery('user', userSysId);
+                        hrGr.addQuery('role', roleGr.getUniqueValue());
+                        hrGr.query();
+                        if (!hrGr.next()) {
+                            hrGr.initialize();
+                            hrGr.setValue('user', userSysId);
+                            hrGr.setValue('role', roleGr.getUniqueValue());
+                            hrGr.insert();
+                        }
                     }
                 }
                 var prefGr = new GlideRecord('sys_user_preference');

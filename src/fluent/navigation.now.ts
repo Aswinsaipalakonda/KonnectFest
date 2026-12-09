@@ -113,6 +113,15 @@ export const publicParticipantPortalAccess = Record({
     },
 })
 
+export const publicPortalLoginAccess = Record({
+    $id: Now.ID['sys_public_portal_login'],
+    table: 'sys_public',
+    data: {
+        page: 'x_2327324_konnect_portal_login',
+        active: true,
+    },
+})
+
 export const publicVendorWorkspaceAccess = Record({
     $id: Now.ID['sys_public_vendor_workspace'],
     table: 'sys_public',

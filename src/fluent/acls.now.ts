@@ -289,6 +289,15 @@ export const aclUiPageParticipant = Acl({
     description: 'Allow public access to Participant Mobile Portal (authenticated via Email+PIN/OTP)',
 })
 
+export const aclUiPagePortalLogin = Acl({
+    $id: Now.ID['acl_uipage_portal_login'],
+    type: 'ui_page',
+    name: 'x_2327324_konnect_portal_login',
+    operation: 'read',
+    roles: ['public'],
+    description: 'Allow public access to KonnectFest Direct Portal Login UI Page from email links',
+})
+
 export const aclUiPageOrganizer = Acl({
     $id: Now.ID['acl_uipage_organizer'],
     type: 'ui_page',
