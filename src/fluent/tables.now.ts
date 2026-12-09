@@ -378,6 +378,8 @@ export const x_2327324_konnect_wallet_ledger = Table({
             default: 'posted',
         }),
         notes: StringColumn({ label: 'Notes', maxLength: 255 }),
+        payer_upi_id: StringColumn({ label: 'UPI ID', maxLength: 100, readOnly: true }),
+        transaction_ref_id: StringColumn({ label: 'Transaction Ref ID', maxLength: 100, readOnly: true }),
     },
 })
 
