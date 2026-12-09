@@ -75,7 +75,7 @@ const HEADER_HTML = `
       <a href="/konnectfest?id=konnectfest_home" class="kf-link"><i class="fa fa-home"></i> Home</a>
       <a href="/konnectfest?id=konnectfest_scan" class="kf-link"><i class="fa fa-qrcode"></i> Scan &amp; Pay</a>
       <a href="/konnectfest?id=konnectfest_history" class="kf-link"><i class="fa fa-exchange"></i> History</a>
-      <a href="/x_2327324_konnect_gateway_pay.do?return_url=%2Fkonnectfest" class="kf-link"><i class="fa fa-plus-circle"></i> Top-up</a>
+      <a href="/konnectfest?id=konnectfest_topup" class="kf-link"><i class="fa fa-plus-circle"></i> Top-up</a>
     </nav>
     <div class="kf-user-box">
       <a href="/konnectfest?id=konnectfest_profile" class="kf-user-name" title="Profile &amp; Change Password"><i class="fa fa-user-circle"></i> {{data.userName}}</a>
@@ -408,7 +408,7 @@ const HOME_SERVER = `
     data.walletStatusLabel = data.walletStatus.charAt(0).toUpperCase() + data.walletStatus.slice(1);
   }
   data.availableBalanceFormatted = avail.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  data.topUpUrl = '/x_2327324_konnect_gateway_pay.do?return_url=%2Fkonnectfest' + (eventId ? '&event_id=' + eventId : '');
+  data.topUpUrl = '/konnectfest?id=konnectfest_topup';
 
   // Recent Transactions (Purchase Tx + Top-ups merged)
   var rows = [];
@@ -1138,11 +1138,21 @@ async function main() {
         client_script: PROFILE_CLIENT,
     });
 
+    const wTopupId = await upsert('sp_widget', 'id=konnectfest-topup', {
+        name: 'KonnectFest Wallet Top-Up Wrapper',
+        id: 'konnectfest-topup',
+        template: '<div class="kf-topup-frame-wrap"><iframe src="/x_2327324_konnect_gateway_pay.do?return_url=%2Fkonnectfest" class="kf-topup-frame" title="KonnectFest Wallet Top-Up"></iframe></div>',
+        css: '.kf-topup-frame-wrap{max-width:960px;margin:16px auto;padding:0 12px;}.kf-topup-frame{width:100%;min-height:760px;border:none;border-radius:16px;background:transparent;}',
+        script: '(function(){})();',
+        client_script: 'function(){}',
+    });
+
     console.log('3. Creating Pages...');
     const homePageId = await createPageWithWidget('konnectfest_home', 'KonnectFest Participant Home', wHomeId);
     await createPageWithWidget('konnectfest_scan', 'KonnectFest Scan & Pay', wScanId);
     await createPageWithWidget('konnectfest_history', 'KonnectFest History', wHistId);
     await createPageWithWidget('konnectfest_profile', 'KonnectFest Profile & Password', wProfId);
+    await createPageWithWidget('konnectfest_topup', 'KonnectFest Wallet Top-Up', wTopupId);
 
     console.log('4. Creating Service Portal /konnectfest...');
     const portalId = await upsert('sp_portal', 'url_suffix=konnectfest', {
