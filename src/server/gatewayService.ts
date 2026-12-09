@@ -21,7 +21,7 @@ function verifyHmacSha256(message: string, secret: string, expectedHex: string):
     return false
 }
 
-function creditWalletFromPayment(payGr: GlideRecord, paymentId: string, signature: string) {
+function creditWalletFromPayment(payGr: GlideRecord, paymentId: string, signature: string, payerUpi?: string, utrRef?: string) {
     if (payGr.getValue('gateway_status') === 'captured' && payGr.getValue('wallet_credit_status') === 'credited') {
         return { success: true, alreadyCredited: true, message: 'Payment already credited.' }
     }
@@ -85,7 +85,10 @@ function creditWalletFromPayment(payGr: GlideRecord, paymentId: string, signatur
     ledGr.setValue('amount', amount)
     ledGr.setValue('available_balance_after', newBal)
     ledGr.setValue('status', 'posted')
-    ledGr.setValue('description', 'Gateway Top-Up (' + paymentId + ')')
+    ledGr.setValue('source_payment', payGr.getUniqueValue())
+    const refVal = utrRef || payGr.getValue('utr_reference') || paymentId
+    const upiVal = payerUpi || 'N/A'
+    ledGr.setValue('notes', 'UPI ID: ' + upiVal + ' | Ref: ' + refVal)
     ledGr.insert()
 
     return {
@@ -215,7 +218,11 @@ export function handleGatewayVerifyCheckout(request: any, response: any) {
             return sendJson(response, 404, { success: false, message: 'Payment record not found for order: ' + orderId })
         }
 
-        const result = creditWalletFromPayment(payGr, paymentId, signature)
+        const payerUpi = (body.payerUpi || '').trim()
+        const utrRef = (body.utrRef || '').trim()
+        if (utrRef) payGr.setValue('utr_reference', utrRef)
+
+        const result = creditWalletFromPayment(payGr, paymentId, signature, payerUpi, utrRef)
         return sendJson(response, result.success ? 200 : 400, result)
     } catch (ex: any) {
         return sendJson(response, 500, { success: false, message: ex.message || 'Verification error' })
