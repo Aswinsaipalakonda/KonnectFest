@@ -104,10 +104,11 @@ export const x_2327324_konnect_vendor = Table({
     schema: {
         number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true, default: 'javascript:global.getNextObjNumberPadded();' }),
         name: StringColumn({ label: 'Vendor / Brand Name', maxLength: 100, mandatory: true }),
-        email: StringColumn({ label: 'Vendor Email', maxLength: 100 }),
+        email: StringColumn({ label: 'Vendor Email', maxLength: 100, active: true }),
         email_status: StringColumn({
             label: 'Email Status',
             maxLength: 20,
+            active: true,
             dropdown: 'dropdown_without_none',
             choices: {
                 pending: 'Have to Send',
@@ -115,7 +116,7 @@ export const x_2327324_konnect_vendor = Table({
             },
             default: 'pending',
         }),
-        access_password: StringColumn({ label: 'Vendor Access PIN / Password', maxLength: 64 }),
+        access_password: StringColumn({ label: 'Vendor Access PIN / Password', maxLength: 64, active: true }),
         stall_number: StringColumn({ label: 'Assigned Stall Number', maxLength: 50 }),
         category: StringColumn({
             label: 'Category',
