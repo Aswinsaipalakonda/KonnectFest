@@ -1,4 +1,4 @@
-import { Form, UiAction, default_view } from '@servicenow/sdk/core'
+import { Form, Record, UiAction, default_view } from '@servicenow/sdk/core'
 import { roleOrganizerAdmin } from './roles.now'
 
 // =========================================================================
@@ -195,6 +195,64 @@ export const uaOrganizerSendVendorEmails = UiAction({
         }
         action.setRedirectURL(current);
     `,
+})
+
+export const daVendorSendLoginEmails = Record({
+    $id: Now.ID['da_org_vendor_send_emails'],
+    table: 'sys_declarative_action_assignment',
+    data: {
+        action_name: 'send_vendor_login_emails_ws',
+        label: 'Send Login Emails',
+        table: 'x_2327324_konnect_vendor',
+        model: 'c3547169534723003eddddeeff7b126c',
+        declarative_action_type: 'server_script',
+        client_action: '',
+        button_type: 'primary',
+        button_position: 'right',
+        record_selection_required: true,
+        required_user_role_names: [roleOrganizerAdmin],
+        read_access: true,
+        active: true,
+        enabled: true,
+        order: 100,
+        client_script: 'function onClick() { }',
+        server_script: `
+            var api = new x_2327324_konnect.KonnectFestOrganizerAPI();
+            var res = api.sendVendorLoginEmail(current);
+            if (res && res.success) {
+                gs.addInfoMessage(res.message);
+            } else if (res && res.message) {
+                gs.addErrorMessage(res.message);
+            }
+        `,
+    },
+})
+
+export const daVendorSendAllLoginEmails = Record({
+    $id: Now.ID['da_org_vendor_send_all_emails'],
+    table: 'sys_declarative_action_assignment',
+    data: {
+        action_name: 'send_all_vendor_login_emails_ws',
+        label: 'Send All Vendor Emails',
+        table: 'x_2327324_konnect_vendor',
+        model: 'c3547169534723003eddddeeff7b126c',
+        declarative_action_type: 'server_script',
+        client_action: '',
+        button_type: 'secondary',
+        button_position: 'right',
+        record_selection_required: false,
+        required_user_role_names: [roleOrganizerAdmin],
+        read_access: true,
+        active: true,
+        enabled: true,
+        order: 200,
+        client_script: 'function onClick() { }',
+        server_script: `
+            var api = new x_2327324_konnect.KonnectFestOrganizerAPI();
+            var res = api.sendAllVendorLoginEmails();
+            gs.addInfoMessage(res.message);
+        `,
+    },
 })
 
 export const uaOrganizerImportParticipants = UiAction({

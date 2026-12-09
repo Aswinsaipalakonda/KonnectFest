@@ -441,6 +441,28 @@ KonnectFestOrganizerAPI.prototype = Object.extendsObject(global.AbstractAjaxProc
         };
     },
 
+    /**
+     * Provisions and queues login emails for all active vendors that have an email address.
+     */
+    sendAllVendorLoginEmails: function() {
+        var sent = 0;
+        var skipped = 0;
+        var venGr = new GlideRecord('x_2327324_konnect_vendor');
+        venGr.addNotNullQuery('email');
+        venGr.query();
+        while (venGr.next()) {
+            var res = this.sendVendorLoginEmail(venGr);
+            if (res && res.success) sent++;
+            else skipped++;
+        }
+        return {
+            success: true,
+            sent: sent,
+            skipped: skipped,
+            message: 'Queued login emails for ' + sent + ' vendor(s)' + (skipped > 0 ? ' (' + skipped + ' skipped).' : '.')
+        };
+    },
+
     type: 'KonnectFestOrganizerAPI'
 });`,
 })

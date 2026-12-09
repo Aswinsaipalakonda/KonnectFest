@@ -700,6 +700,14 @@ declare global {
                         id: 'd39ac8e603104dfd927429e824d2afb4'
                         deleted: true
                     }
+                    da_org_vendor_send_all_emails: {
+                        table: 'sys_declarative_action_assignment'
+                        id: 'b4abb2d12e5a41669a5fce104e9c4a66'
+                    }
+                    da_org_vendor_send_emails: {
+                        table: 'sys_declarative_action_assignment'
+                        id: '4fac0e8f67694d40ba80daeae3f8ef05'
+                    }
                     evt_org_vendor_login_email: {
                         table: 'sysevent_register'
                         id: '4401471ab28b43918560f5a7a777a195'
