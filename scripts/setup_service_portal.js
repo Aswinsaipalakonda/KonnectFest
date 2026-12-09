@@ -83,6 +83,24 @@ const HEADER_HTML = `
     </div>
   </div>
 </header>
+<!-- Mobile Fixed Bottom Navigation Bar -->
+<nav class="kf-bottom-nav" aria-label="Mobile Navigation">
+  <a href="/konnectfest?id=konnectfest_home" class="kf-bnav-item">
+    <i class="fa fa-home"></i><span>Home</span>
+  </a>
+  <a href="/konnectfest?id=konnectfest_scan" class="kf-bnav-item">
+    <i class="fa fa-qrcode"></i><span>Scan &amp; Pay</span>
+  </a>
+  <a href="/konnectfest?id=konnectfest_topup" class="kf-bnav-item">
+    <i class="fa fa-plus-circle"></i><span>Top-up</span>
+  </a>
+  <a href="/konnectfest?id=konnectfest_history" class="kf-bnav-item">
+    <i class="fa fa-exchange"></i><span>History</span>
+  </a>
+  <a href="/konnectfest?id=konnectfest_profile" class="kf-bnav-item">
+    <i class="fa fa-user"></i><span>Profile</span>
+  </a>
+</nav>
 `;
 
 const HEADER_CSS = `
@@ -99,11 +117,23 @@ const HEADER_CSS = `
 .kf-logout { font-size: 12px; color: #62d84e !important; text-decoration: none !important; padding: 6px 14px; border: 1px solid rgba(98,216,78,0.55); border-radius: 999px; font-weight: 600; transition: background 0.18s; }
 .kf-logout:hover { background: rgba(98,216,78,0.15); }
 .kf-burger { display: none; background: transparent; border: 1px solid rgba(255,255,255,0.25); color: #fff; border-radius: 6px; padding: 4px 10px; font-size: 18px; }
+.kf-bottom-nav { display: none; }
 @media (max-width: 767px) {
-  .kf-burger { display: inline-block; margin-left: auto; }
-  .kf-links { display: none; width: 100%; flex-direction: column; align-items: stretch; padding-top: 8px; }
-  .kf-links.open { display: flex; }
-  .kf-user-box { width: 100%; justify-content: space-between; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.1); }
+  .kf-burger { display: none; }
+  .kf-links { display: none !important; }
+  .kf-user-box { width: auto; padding-top: 0; border-top: none; }
+  body { padding-bottom: 74px !important; }
+  .kf-bottom-nav {
+    display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; bottom: 0; left: 0; right: 0;
+    background: #032d42; border-top: 2px solid #62d84e; z-index: 9990; padding: 6px 4px env(safe-area-inset-bottom, 6px);
+    box-shadow: 0 -6px 20px rgba(3,45,66,0.22);
+  }
+  .kf-bnav-item {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    color: #d8e6ed !important; text-decoration: none !important; font-size: 11px; font-weight: 600; padding: 4px 2px; border-radius: 10px;
+  }
+  .kf-bnav-item i { font-size: 18px; color: #62d84e; }
+  .kf-bnav-item:active, .kf-bnav-item:hover { background: rgba(98,216,78,0.16); color: #fff !important; }
 }
 `;
 
@@ -1141,10 +1171,32 @@ async function main() {
     const wTopupId = await upsert('sp_widget', 'id=konnectfest-topup', {
         name: 'KonnectFest Wallet Top-Up Wrapper',
         id: 'konnectfest-topup',
-        template: '<div class="kf-topup-frame-wrap"><iframe src="/x_2327324_konnect_gateway_pay.do?return_url=%2Fkonnectfest" class="kf-topup-frame" title="KonnectFest Wallet Top-Up"></iframe></div>',
-        css: '.kf-topup-frame-wrap{max-width:960px;margin:16px auto;padding:0 12px;}.kf-topup-frame{width:100%;min-height:760px;border:none;border-radius:16px;background:transparent;}',
+        template: '<div class="kf-topup-frame-wrap"><iframe id="kfTopupFrame" src="/x_2327324_konnect_gateway_pay.do?return_url=%2Fkonnectfest" class="kf-topup-frame" scrolling="no" title="KonnectFest Wallet Top-Up"></iframe></div>',
+        css: '.kf-topup-frame-wrap{max-width:680px;margin:10px auto 24px;padding:0 12px;}.kf-topup-frame{width:100%;height:680px;border:none;border-radius:16px;overflow:hidden;background:transparent;}',
         script: '(function(){})();',
-        client_script: 'function(){}',
+        client_script: `function($timeout) {
+          function fitFrame() {
+            var f = document.getElementById('kfTopupFrame');
+            if (!f) return;
+            try {
+              var doc = f.contentDocument || f.contentWindow.document;
+              if (doc && doc.body) {
+                doc.documentElement.style.overflow = 'hidden';
+                doc.body.style.overflow = 'hidden';
+                doc.body.style.minHeight = 'auto';
+                var h = Math.max(doc.body.scrollHeight, 560);
+                f.style.height = (h + 24) + 'px';
+              }
+            } catch (e) {}
+          }
+          $timeout(function() {
+            var f = document.getElementById('kfTopupFrame');
+            if (f) {
+              f.addEventListener('load', fitFrame);
+              setInterval(fitFrame, 600);
+            }
+          }, 100);
+        }`,
     });
 
     console.log('3. Creating Pages...');
