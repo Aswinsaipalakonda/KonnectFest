@@ -74,9 +74,27 @@ export const tmParticipantImport = Record({
   evGr.addQuery('name', eventName);
   evGr.query();
   if (!evGr.next()) {
-    ignore = true;
-    error_message = 'Event not found: ' + eventName;
-    return;
+    // Fallback: match by event number or whitespace/case-insensitive name (e.g. KonnectFest2026 vs KonnectFest 2026)
+    var normalizedTarget = eventName.replace(/\s+/g, '').toLowerCase();
+    var evScan = new GlideRecord('x_2327324_konnect_event');
+    evScan.orderByDesc('sys_created_on');
+    evScan.query();
+    var matchedSysId = '';
+    while (evScan.next()) {
+      var evNameNorm = (evScan.getValue('name') || '').replace(/\s+/g, '').toLowerCase();
+      var evNumNorm = (evScan.getValue('number') || '').replace(/\s+/g, '').toLowerCase();
+      if (evNameNorm === normalizedTarget || evNumNorm === normalizedTarget) {
+        matchedSysId = evScan.getUniqueValue();
+        break;
+      }
+    }
+    if (!matchedSysId) {
+      ignore = true;
+      error_message = 'Event not found: ' + eventName;
+      return;
+    }
+    evGr = new GlideRecord('x_2327324_konnect_event');
+    evGr.get(matchedSysId);
   }
 
   target.setValue('name', name);
@@ -115,7 +133,8 @@ export const teParticipantEventCoalesce = Record({
         source_field: 'u_event_name',
         target_table: 'x_2327324_konnect_participant',
         target_field: 'event',
-        coalesce: true,
+        coalesce: false,
+        choice_action: 'ignore',
         reference_value_field: 'name',
     },
 })

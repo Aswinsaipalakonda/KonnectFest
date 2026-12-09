@@ -18,15 +18,31 @@ export function filterParticipantRecords(current: GlideRecord) {
 
     if (gs.hasRole('x_2327324_konnect.participant')) {
         const tableName = current.getTableName()
+        const userId = gs.getUserID()
         if (tableName === 'x_2327324_konnect_participant') {
-            current.addQuery('sys_user', gs.getUserID())
-        } else if (tableName === 'x_2327324_konnect_purchase_tx') {
+            current.addQuery('sys_user', userId)
+            return
+        }
+        if (tableName === 'x_2327324_konnect_purchase_tx') {
             const eq = current.getEncodedQuery() || ''
-            if (eq.indexOf('qr_token=') === -1 && eq.indexOf('sys_id=') === -1) {
-                current.addQuery('participant.sys_user', gs.getUserID())
+            if (eq.indexOf('qr_token=') !== -1 || eq.indexOf('sys_id=') !== -1) {
+                return
             }
+        }
+        // Resolve participant sys_ids directly to avoid slow dot-walked joins in Workspace lists
+        const partIds: string[] = []
+        const pGr = new GlideRecord('x_2327324_konnect_participant')
+        pGr.addQuery('sys_user', userId)
+        pGr.query()
+        while (pGr.next()) {
+            partIds.push(pGr.getUniqueValue())
+        }
+        if (partIds.length === 0) {
+            current.addQuery('sys_id', 'NONE_MATCHING')
+        } else if (partIds.length === 1) {
+            current.addQuery('participant', partIds[0])
         } else {
-            current.addQuery('participant.sys_user', gs.getUserID())
+            current.addQuery('participant', 'IN', partIds.join(','))
         }
     }
 }

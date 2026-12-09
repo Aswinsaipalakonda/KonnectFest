@@ -137,6 +137,16 @@ export const organizerListMenuConfig = UxListMenuConfig({
             order: 500,
             lists: [
                 {
+                    $id: Now.ID['list_org_topup_payments'],
+                    title: 'Top-Up & Gateway Payments',
+                    table: 'x_2327324_konnect_payment',
+                    active: true,
+                    order: 50,
+                    roles: 'x_2327324_konnect.organizer_admin',
+                    columns: 'number,type,participant,event,requested_amount,verified_amount,payer_upi_id,utr_reference,status,wallet_credit_status,sys_created_on',
+                    applicabilities: [{ $id: Now.ID['app_list_org_pay'], applicability: organizerWorkspaceApplicability, active: true, order: 100 }],
+                },
+                {
                     $id: Now.ID['list_org_transactions'],
                     title: 'Purchase Transactions',
                     table: 'x_2327324_konnect_purchase_tx',

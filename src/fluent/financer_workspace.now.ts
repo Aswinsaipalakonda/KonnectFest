@@ -51,7 +51,7 @@ export const financerListMenuConfig = UxListMenuConfig({
                     table: 'x_2327324_konnect_payment',
                     active: true,
                     order: 300,
-                    columns: 'number,type,participant,event,requested_amount,verified_amount,utr_reference,status,wallet_credit_status,sys_created_on',
+                    columns: 'number,type,participant,event,requested_amount,verified_amount,payer_upi_id,utr_reference,status,wallet_credit_status,sys_created_on',
                     applicabilities: [{ $id: Now.ID['app_list_fin_allpay'], applicability: financerWorkspaceApplicability, active: true, order: 100 }],
                 },
             ],

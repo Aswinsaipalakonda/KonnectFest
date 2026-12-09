@@ -328,6 +328,10 @@ declare global {
                         table: 'sys_ux_applicability_m2m_list'
                         id: '2b636e479c98443f86da6a0a3365b496'
                     }
+                    app_list_org_pay: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: 'dd865006bbfc44d5900a1f87db1101cc'
+                    }
                     app_list_org_pendp: {
                         table: 'sys_ux_applicability_m2m_list'
                         id: 'af9f7da143264f09aee1f45994cbca5e'
@@ -518,6 +522,10 @@ declare global {
                     br_part_isolate_pay: {
                         table: 'sys_script'
                         id: '92eaba3abb924b63912d32e4adb60226'
+                    }
+                    br_part_isolate_purchasetx: {
+                        table: 'sys_script'
+                        id: '5bcfb60d96d648cdb42f40370b1dd36e'
                     }
                     br_part_isolate_refund: {
                         table: 'sys_script'
@@ -817,6 +825,10 @@ declare global {
                         table: 'sys_ux_list'
                         id: '5747a98a007943918c8caa15e46b7aa0'
                         deleted: true
+                    }
+                    list_org_topup_payments: {
+                        table: 'sys_ux_list'
+                        id: '16d6716a106841159e075f0c43e7e131'
                     }
                     list_org_transactions: {
                         table: 'sys_ux_list'
@@ -3803,6 +3815,15 @@ declare global {
                                 }
                             }
                             element: 'end_date'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '19bee32c40c648e5aa2340d333893fa0'
+                        key: {
+                            name: 'x_2327324_konnect_payment'
+                            element: 'payer_upi_id'
+                            language: 'en'
                         }
                     },
                     {
@@ -14279,6 +14300,14 @@ declare global {
                             value: 'refund_hold'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'ae8ac827d47d4878a420dd65858ea7f0'
+                        key: {
+                            name: 'x_2327324_konnect_payment'
+                            element: 'payer_upi_id'
                         }
                     },
                     {

@@ -210,6 +210,7 @@ export const x_2327324_konnect_payment = Table({
         }),
         requested_amount: DecimalColumn({ label: 'Requested Amount (INR)', scale: 2, mandatory: true, readOnly: true }),
         verified_amount: DecimalColumn({ label: 'Verified Amount (INR)', scale: 2 }),
+        payer_upi_id: StringColumn({ label: 'Payer UPI ID', maxLength: 100 }),
         utr_reference: StringColumn({ label: 'Bank UTR / Transaction Reference', maxLength: 100 }),
         status: StringColumn({
             label: 'Status',

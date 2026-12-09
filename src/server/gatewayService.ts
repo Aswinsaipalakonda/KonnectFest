@@ -198,6 +198,8 @@ export function handleGatewayVerifyCheckout(request: any, response: any) {
         const orderId = (body.orderId || '').trim()
         const paymentId = (body.paymentId || '').trim()
         const signature = (body.signature || '').trim()
+        const payerUpi = (body.payerUpi || body.payer_upi || body.payer_upi_id || body.upiId || '').trim()
+        const utrRef = (body.utrRef || body.utr || body.utr_reference || paymentId || '').trim()
         if (!orderId || !paymentId) {
             return sendJson(response, 400, { success: false, message: 'orderId and paymentId are required.' })
         }
@@ -218,8 +220,7 @@ export function handleGatewayVerifyCheckout(request: any, response: any) {
             return sendJson(response, 404, { success: false, message: 'Payment record not found for order: ' + orderId })
         }
 
-        const payerUpi = (body.payerUpi || '').trim()
-        const utrRef = (body.utrRef || '').trim()
+        if (payerUpi) payGr.setValue('payer_upi_id', payerUpi)
         if (utrRef) payGr.setValue('utr_reference', utrRef)
 
         const result = creditWalletFromPayment(payGr, paymentId, signature, payerUpi, utrRef)
