@@ -436,6 +436,19 @@ KonnectFestOrganizerAPI.prototype = Object.extendsObject(global.AbstractAjaxProc
         }
 
         var userSysId = venGr.getValue('assigned_user') || '';
+        if (userSysId) {
+            var uExist = new GlideRecord('sys_user');
+            if (uExist.get(userSysId)) {
+                if (uExist.getValue('active') + '' !== 'true' && uExist.getValue('active') + '' !== '1') {
+                    uExist.setValue('active', true);
+                }
+                uExist.user_password.setDisplayValue(tempPassword);
+                uExist.setValue('password_needs_reset', false);
+                uExist.update();
+            } else {
+                userSysId = '';
+            }
+        }
         if (!userSysId) {
             var uGr = new GlideRecord('sys_user');
             uGr.addQuery('user_name', email);
