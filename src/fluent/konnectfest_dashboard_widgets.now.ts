@@ -400,6 +400,20 @@ export const w_ven_9 = Record({
     },
 })
 
+export const w_ven_10 = Record({
+    $id: Now.ID['par_w_ven_10'],
+    table: 'par_dashboard_widget',
+    data: {
+        canvas: '3b714256546a4291b452eb47accb6c9a',
+        component: '2b1c080881e05dc63b917044290b233f',
+        component_props: "{\"table\":\"x_2327324_konnect_vendor_product\",\"listTitle\":\"My Selling Items (POS Menu)\",\"columns\":\"number,name,category,price,status,sort_order\",\"fixedQuery\":\"\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
+        x: 0,
+        y: 60,
+        w: 48,
+        h: 24,
+    },
+})
+
 export const perm_ven_1 = Record({
     $id: Now.ID['par_perm_ven_1'],
     table: 'par_dashboard_permission',

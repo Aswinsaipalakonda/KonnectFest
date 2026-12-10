@@ -180,3 +180,87 @@ export const uaVendorCancelTx = UiAction({
         action.setRedirectURL(current);
     `,
 })
+
+export const formVendorProduct = Form({
+    table: 'x_2327324_konnect_vendor_product',
+    view: default_view,
+    sections: [
+        {
+            caption: 'POS Selling Item Details',
+            content: [
+                {
+                    layout: 'two-column',
+                    leftElements: [
+                        { type: 'table_field', field: 'number' },
+                        { type: 'table_field', field: 'name' },
+                        { type: 'table_field', field: 'category' },
+                        { type: 'table_field', field: 'price' },
+                    ],
+                    rightElements: [
+                        { type: 'table_field', field: 'vendor' },
+                        { type: 'table_field', field: 'event' },
+                        { type: 'table_field', field: 'status' },
+                        { type: 'table_field', field: 'sort_order' },
+                    ],
+                },
+                {
+                    layout: 'one-column',
+                    elements: [
+                        { type: 'table_field', field: 'description' },
+                        { type: 'table_field', field: 'image_url' },
+                    ],
+                },
+            ],
+        },
+    ],
+})
+
+export const uaVendorOpenPosFromProduct = UiAction({
+    $id: Now.ID['ua_ven_open_pos_product'],
+    table: 'x_2327324_konnect_vendor_product',
+    actionName: 'open_vendor_pos_terminal',
+    name: 'Open Vendor POS (Manage Items & QR)',
+    active: true,
+    showQuery: false,
+    showUpdate: true,
+    showInsert: true,
+    order: 100,
+    roles: [roleVendor, roleOrganizerAdmin],
+    hint: 'Open Vendor POS Terminal to manage selling items and generate 120s payment QR codes',
+    client: {
+        isClient: true,
+        onClick: `openVendorPosTerminal();`,
+    },
+    form: { showButton: true, style: 'primary' },
+    list: { showButton: true, showListChoice: true },
+    workspace: {
+        isConfigurableWorkspace: true,
+        showFormButtonV2: true,
+        clientScriptV2: `function onClick(g_form) { window.open('/x_2327324_konnect_vendor_pos.do', '_blank'); }`,
+    },
+    script: `function openVendorPosTerminal() { window.open('/x_2327324_konnect_vendor_pos.do', '_blank'); }`,
+})
+
+export const uaVendorOpenPosFromStall = UiAction({
+    $id: Now.ID['ua_ven_open_pos_stall'],
+    table: 'x_2327324_konnect_vendor_stall',
+    actionName: 'open_vendor_pos_from_stall',
+    name: 'Open Vendor POS (Manage Items & QR)',
+    active: true,
+    showUpdate: true,
+    order: 100,
+    roles: [roleVendor, roleOrganizerAdmin],
+    hint: 'Open Vendor POS Terminal to add/manage menu items and generate 120s QR codes',
+    client: {
+        isClient: true,
+        onClick: `openVendorPosFromStall();`,
+    },
+    form: { showButton: true, style: 'primary' },
+    list: { showButton: true },
+    workspace: {
+        isConfigurableWorkspace: true,
+        showFormButtonV2: true,
+        clientScriptV2: `function onClick(g_form) { window.open('/x_2327324_konnect_vendor_pos.do', '_blank'); }`,
+    },
+    script: `function openVendorPosFromStall() { window.open('/x_2327324_konnect_vendor_pos.do', '_blank'); }`,
+})

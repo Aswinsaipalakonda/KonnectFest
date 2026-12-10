@@ -431,6 +431,10 @@ declare global {
                         table: 'sys_ux_applicability_m2m_list'
                         id: 'c6d74b6bd86446aba4876424e57a0bb5'
                     }
+                    app_list_ven_prod: {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: 'c6ac4969f4584e2fb4c9c63b51b9819a'
+                    }
                     app_list_ven_set: {
                         table: 'sys_ux_applicability_m2m_list'
                         id: '5b1626cfae414b5d8532453d4d92688a'
@@ -700,6 +704,10 @@ declare global {
                         id: 'd39ac8e603104dfd927429e824d2afb4'
                         deleted: true
                     }
+                    da_org_vendor_resend_email: {
+                        table: 'sys_declarative_action_assignment'
+                        id: 'ff913f6c5d634244b8368ab5d4904be3'
+                    }
                     da_org_vendor_send_all_emails: {
                         table: 'sys_declarative_action_assignment'
                         id: 'b4abb2d12e5a41669a5fce104e9c4a66'
@@ -711,6 +719,10 @@ declare global {
                     evt_org_vendor_login_email: {
                         table: 'sysevent_register'
                         id: '4401471ab28b43918560f5a7a777a195'
+                    }
+                    evt_org_wallet_activated: {
+                        table: 'sysevent_register'
+                        id: 'e1872f720fb74be5be56128e1c321c10'
                     }
                     list_cfg_financer_workspace: {
                         table: 'sys_ux_list_menu_config'
@@ -917,6 +929,10 @@ declare global {
                         table: 'sys_ux_list'
                         id: '931826cc1ed345a88a1e4252f9f0f2b1'
                     }
+                    list_ven_my_products: {
+                        table: 'sys_ux_list'
+                        id: '6c6e711f091941d687a16201613ccf56'
+                    }
                     list_ven_my_stall: {
                         table: 'sys_ux_list'
                         id: '0b976822daeb4a1dae658318190546a9'
@@ -936,6 +952,14 @@ declare global {
                     list_ven_unsettled: {
                         table: 'sys_ux_list'
                         id: '1c38c29e2f254e8d86cfc5e262634a82'
+                    }
+                    mail_script_vendor_login: {
+                        table: 'sys_script_email'
+                        id: '5d888ed3e24e4e51a7e93579463ed035'
+                    }
+                    mail_script_wallet_activated: {
+                        table: 'sys_script_email'
+                        id: 'b47881214a3e4f9987eafd4fe15f0332'
                     }
                     menu_konnectfest: {
                         table: 'sys_app_application'
@@ -1072,6 +1096,10 @@ declare global {
                     notif_org_vendor_login_manual: {
                         table: 'sysevent_email_action'
                         id: '68153e59e7044812b20d6816d5fdc37c'
+                    }
+                    notif_org_wallet_activated: {
+                        table: 'sysevent_email_action'
+                        id: '5f7f03ba6e42451c8bdec32e0942a9a0'
                     }
                     notif_part_purchase_success: {
                         table: 'sysevent_email_action'
@@ -1246,6 +1274,10 @@ declare global {
                     par_w_ven_1: {
                         table: 'par_dashboard_widget'
                         id: '205babe026ff4622ae61ec620cd575b9'
+                    }
+                    par_w_ven_10: {
+                        table: 'par_dashboard_widget'
+                        id: '08826ef2ecc746569820595a6c4eb15f'
                     }
                     par_w_ven_2: {
                         table: 'par_dashboard_widget'
@@ -1708,6 +1740,14 @@ declare global {
                     ua_ven_generate_qr: {
                         table: 'sys_ui_action'
                         id: '4dd43193bc584529b279378c4675dde0'
+                    }
+                    ua_ven_open_pos_product: {
+                        table: 'sys_ui_action'
+                        id: '73ddf07be9924b819ff0de097a811416'
+                    }
+                    ua_ven_open_pos_stall: {
+                        table: 'sys_ui_action'
+                        id: '55751c5327574847a7186517a00e5ecf'
                     }
                     ua_ven_regenerate_qr: {
                         table: 'sys_ui_action'
@@ -3828,6 +3868,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '1867204ad51640a88d7484e3b14e1db5'
+                        key: {
+                            sys_ui_section: {
+                                id: 'a21f4c01af914d2398082ff71ddec1cc'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_product'
+                                    caption: 'POS Selling Item Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'name'
+                            position: '2'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '18bcd22e0c9b4729aa8c4ce699415fb6'
                         deleted: true
@@ -4525,6 +4587,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '23c3d1b2b5c14d2ab5ab5b98affe579b'
+                        key: {
+                            sys_ui_section: {
+                                id: 'a21f4c01af914d2398082ff71ddec1cc'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_product'
+                                    caption: 'POS Selling Item Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'sort_order'
+                            position: '9'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '240d0576b2df4e62876b27dc2d4cc691'
                         deleted: true
@@ -4947,6 +5031,19 @@ declare global {
                             name: 'x_495021_konnect_event'
                             element: 'redemption_window_open'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: '2c6606f89e9a4012bef51bb3af0f24b4'
+                        key: {
+                            sys_ui_action: '73ddf07be9924b819ff0de097a811416'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -6249,6 +6346,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '3e6b2cee6f5a43e9878a266810dc20ea'
+                        key: {
+                            sys_ui_section: {
+                                id: 'a21f4c01af914d2398082ff71ddec1cc'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_product'
+                                    caption: 'POS Selling Item Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
+                        }
+                    },
+                    {
                         table: 'sys_ui_page'
                         id: '3e964297855f418282e0367e8419b6ab'
                         deleted: true
@@ -6905,6 +7024,39 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_wallet_ledger'
                             element: 'reserved_balance_before'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: '46c7628c04484ecdad2e5f15ec3b9906'
+                        key: {
+                            sys_ui_form: {
+                                id: '70dba1c567b34c51bec096e3f8698f62'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_product'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: 'a21f4c01af914d2398082ff71ddec1cc'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_product'
+                                    caption: 'POS Selling Item Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
                         }
                     },
                     {
@@ -7773,6 +7925,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '544649f42550460aac57751b39e603ed'
+                        key: {
+                            sys_ui_section: {
+                                id: 'a21f4c01af914d2398082ff71ddec1cc'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_product'
+                                    caption: 'POS Selling Item Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'number'
+                            position: '1'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '547b3c5c7522442198f8a9034f7a1c61'
                         key: {
@@ -8109,6 +8283,28 @@ declare global {
                                 }
                             }
                             sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '5b6aa883baf540ea91c2e15893f82bd0'
+                        key: {
+                            sys_ui_section: {
+                                id: 'a21f4c01af914d2398082ff71ddec1cc'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_product'
+                                    caption: 'POS Selling Item Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '5'
                         }
                     },
                     {
@@ -9370,6 +9566,28 @@ declare global {
                     },
                     {
                         table: 'sys_ui_element'
+                        id: '6a739760225c4a7082bc7d50ffb8d632'
+                        key: {
+                            sys_ui_section: {
+                                id: 'a21f4c01af914d2398082ff71ddec1cc'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_product'
+                                    caption: 'POS Selling Item Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'image_url'
+                            position: '12'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
                         id: '6ac631f6135e44d0935b62c5b009e458'
                         deleted: true
                         key: {
@@ -9824,6 +10042,20 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_form'
+                        id: '70dba1c567b34c51bec096e3f8698f62'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '70ed5fa32c354f67b3588a2ab9554c7d'
                         key: {
@@ -9998,6 +10230,28 @@ declare global {
                             value: 'top_up'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '724774bfb1994c82aa3b459d45b7fcd0'
+                        key: {
+                            sys_ui_section: {
+                                id: 'a21f4c01af914d2398082ff71ddec1cc'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_product'
+                                    caption: 'POS Selling Item Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '10'
                         }
                     },
                     {
@@ -10289,6 +10543,28 @@ declare global {
                             name: 'x_495021_konnect_settlement'
                             element: 'net_payable_amount'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '7696e2f46de34306b5b5a48a376fdad7'
+                        key: {
+                            sys_ui_section: {
+                                id: 'a21f4c01af914d2398082ff71ddec1cc'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_product'
+                                    caption: 'POS Selling Item Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'status'
+                            position: '8'
                         }
                     },
                     {
@@ -10671,6 +10947,28 @@ declare global {
                             name: 'x_2327324_konnect_digital_coupon'
                             element: 'value'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '7bffd1d9ddcb4f5c9ecaf252053a2520'
+                        key: {
+                            sys_ui_section: {
+                                id: 'a21f4c01af914d2398082ff71ddec1cc'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_product'
+                                    caption: 'POS Selling Item Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'description'
+                            position: '11'
                         }
                     },
                     {
@@ -12641,6 +12939,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '98453223a1904077ad650616bb245c5d'
+                        key: {
+                            sys_ui_section: {
+                                id: 'a21f4c01af914d2398082ff71ddec1cc'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_product'
+                                    caption: 'POS Selling Item Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'event'
+                            position: '7'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '98843a03e93d4ef8836f0a4c3943fe6e'
                         key: {
@@ -13499,6 +13819,21 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_vendor'
                             element: 'email'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: 'a21f4c01af914d2398082ff71ddec1cc'
+                        key: {
+                            name: 'x_2327324_konnect_vendor_product'
+                            caption: 'POS Selling Item Details'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
                         }
                     },
                     {
@@ -14735,6 +15070,19 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_participant'
                             element: 'college_organization'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: 'b326792ed1824d42b1ec712ce08c7d70'
+                        key: {
+                            sys_ui_action: '55751c5327574847a7186517a00e5ecf'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -16744,6 +17092,19 @@ declare global {
                     },
                     {
                         table: 'sys_ui_action_role'
+                        id: 'ce0dc076c662471db9a4807dfea70f18'
+                        key: {
+                            sys_ui_action: '55751c5327574847a7186517a00e5ecf'
+                            sys_user_role: {
+                                id: 'fd005092a2ad4397945afc0fa039ae69'
+                                key: {
+                                    name: 'x_2327324_konnect.vendor'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
                         id: 'ce1d9198023541709d3d1ba9cb77fc29'
                         key: {
                             sys_ui_action: 'cb0476b68a2341739b0155b2abbe67bc'
@@ -17464,6 +17825,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_action_role'
+                        id: 'd95b4a3fc99e44659713efcda60f7066'
+                        key: {
+                            sys_ui_action: '73ddf07be9924b819ff0de097a811416'
+                            sys_user_role: {
+                                id: 'fd005092a2ad4397945afc0fa039ae69'
+                                key: {
+                                    name: 'x_2327324_konnect.vendor'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'd978ba27c98545c5bfbebde4b691d776'
                         key: {
@@ -17872,6 +18246,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'df8306bc969f409c989ef65b3b7bffd3'
+                        key: {
+                            sys_ui_section: {
+                                id: 'a21f4c01af914d2398082ff71ddec1cc'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_product'
+                                    caption: 'POS Selling Item Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'price'
+                            position: '4'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'dfc10036eac84267a76fd539988045dd'
                         deleted: true
@@ -17888,6 +18284,28 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_vendor'
                             element: 'status'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'dff4c50228174cb382fd521a07f460d6'
+                        key: {
+                            sys_ui_section: {
+                                id: 'a21f4c01af914d2398082ff71ddec1cc'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_product'
+                                    caption: 'POS Selling Item Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'category'
+                            position: '3'
                         }
                     },
                     {
@@ -19177,6 +19595,28 @@ declare global {
                             name: 'x_2327324_konnect_audit_log'
                             element: 'previous_status'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'f38431fa8a8840c3897e3743a99ad177'
+                        key: {
+                            sys_ui_section: {
+                                id: 'a21f4c01af914d2398082ff71ddec1cc'
+                                key: {
+                                    name: 'x_2327324_konnect_vendor_product'
+                                    caption: 'POS Selling Item Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'vendor'
+                            position: '6'
                         }
                     },
                     {

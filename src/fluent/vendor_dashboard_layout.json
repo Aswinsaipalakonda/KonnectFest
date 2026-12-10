@@ -88,5 +88,15 @@
     "component_id": "2b1c080881e05dc63b917044290b233f",
     "component_props": "{\"table\":\"x_2327324_konnect_settlement\",\"listTitle\":\"My Settlement Batches\",\"columns\":\"number,batch_id,total_credit_amount,net_payable_amount,status\",\"fixedQuery\":\"\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
     "can_edit": false
+  },
+  {
+    "sys_id": "v1000000000000000000000000000010",
+    "x": 0,
+    "y": 60,
+    "w": 48,
+    "h": 24,
+    "component_id": "2b1c080881e05dc63b917044290b233f",
+    "component_props": "{\"table\":\"x_2327324_konnect_vendor_product\",\"listTitle\":\"My Selling Items (POS Menu)\",\"columns\":\"number,name,category,price,status,sort_order\",\"fixedQuery\":\"\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
+    "can_edit": false
   }
 ]
