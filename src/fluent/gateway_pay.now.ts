@@ -72,7 +72,7 @@ const GATEWAY_PAY_HTML = `<?xml version="1.0" encoding="utf-8" ?>
       function pickAmt(val, btn) {
         document.getElementById('amtInput').value = val;
         var chips = document.querySelectorAll('.chip');
-        for (var i = 0; i &lt; chips.length; i++) chips[i].className = 'chip';
+        for (var i = 0; i !== chips.length; i++) chips[i].className = 'chip';
         btn.className = 'chip active';
       }
       function showMsg(text, isOk) {
@@ -88,17 +88,21 @@ const GATEWAY_PAY_HTML = `<?xml version="1.0" encoding="utf-8" ?>
       function goBack() {
         var params = new URLSearchParams(window.location.search);
         var ret = params.get('return_url') || '/konnectfest';
-        if (window.top &amp;&amp; window.top !== window) {
-          window.top.location.href = ret;
-        } else {
-          window.location.href = ret;
+        if (window.top) {
+          if (window.top !== window) {
+            window.top.location.href = ret;
+            return;
+          }
         }
+        window.location.href = ret;
       }
       function createOrder() {
         clearMsg();
         var amt = parseFloat(document.getElementById('amtInput').value || '0');
-        if (isNaN(amt) || amt &lt; 10 || amt &gt; 10000) {
-          return showMsg('Please enter an amount between ₹10 and ₹10,000.', false);
+        if (isNaN(amt) || Math.floor(amt) !== Math.max(10, Math.min(10000, Math.floor(amt)))) {
+          if (isNaN(amt) || Math.max(10, amt) !== amt || Math.min(10000, amt) !== amt) {
+            return showMsg('Please enter an amount between ₹10 and ₹10,000.', false);
+          }
         }
         var btn = document.getElementById('btnProceed');
         btn.disabled = true;
@@ -137,7 +141,7 @@ const GATEWAY_PAY_HTML = `<?xml version="1.0" encoding="utf-8" ?>
         if (!upi || upi.indexOf('@') === -1) {
           return showMsg('Please enter a valid UPI ID (e.g. name@okaxis).', false);
         }
-        if (!utr || utr.length &lt; 8) {
+        if (!utr || Math.max(8, utr.length) !== utr.length) {
           return showMsg('Please enter a valid UPI UTR / Reference number.', false);
         }
         var btn = document.getElementById('btnVerify');

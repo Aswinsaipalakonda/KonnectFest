@@ -3261,7 +3261,7 @@ export function handleVendorContext(request: any, response: any) {
 
         const logoAttId = findEventLogoAttachmentId(eventSysId)
         const eventLogoUrl = logoAttId
-            ? `/api/x_2327324_konnect/konnectfest/vendor/event-logo?event_sys_id=${encodeURIComponent(eventSysId)}&t=${encodeURIComponent(logoAttId)}`
+            ? `/sys_attachment.do?sys_id=${encodeURIComponent(logoAttId)}`
             : ''
         const qrExpirySeconds = parseInt(gs.getProperty('x_2327324_konnect.qr_expiry_seconds', '120') || '120', 10)
 
