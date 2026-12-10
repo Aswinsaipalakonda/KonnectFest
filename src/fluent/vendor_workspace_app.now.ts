@@ -167,9 +167,9 @@ export const vendorWorkspace = Workspace({
                 },
                 {
                     id: 'vendor_pos',
-                    label: { translatable: true, message: 'Vendor POS' },
-                    icon: 'shopping-cart-fill',
-                    routeInfo: { external: { url: '/x_2327324_konnect_vendor_pos.do' } },
+                    label: { translatable: true, message: 'POS & Items' },
+                    icon: 'grid-fill',
+                    routeInfo: { route: 'simple-list', fields: { table: 'x_2327324_konnect_vendor_product' } },
                     group: 'top',
                     order: 300,
                     badge: {},

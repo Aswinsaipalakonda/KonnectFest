@@ -1,7 +1,8 @@
 import { UiPage } from '@servicenow/sdk/core'
 import { SHARED_CSS, SHARED_CLIENT_JS } from './ui_helpers'
 
-const VENDOR_POS_HTML = `<!DOCTYPE html>
+const VENDOR_POS_HTML = `<?xml version="1.0" encoding="utf-8" ?>
+<j:jelly trim="false" xmlns:j="jelly:core" xmlns:g="glide" xmlns:j2="null" xmlns:g2="null">
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -138,8 +139,8 @@ ${SHARED_CSS}
     </div>
 </div>
 
-<script>
-if (!window.g_ck) { window.g_ck = '$[gs.getSessionToken()]'; }
+<script>window.g_ck = window.g_ck || '$[gs.getSessionToken()]';</script>
+<script>//<![CDATA[
 ${SHARED_CLIENT_JS}
 
 var vendorCtx = null;
@@ -520,9 +521,10 @@ document.addEventListener('DOMContentLoaded', function() {
     initVendorPos();
     loadVendorAiInsights();
 });
-</script>
+//]]></script>
 </body>
-</html>`
+</html>
+</j:jelly>`
 
 export const uiPageVendorPos = UiPage({
     $id: Now.ID['uipage_vendor_pos'],
