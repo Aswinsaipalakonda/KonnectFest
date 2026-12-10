@@ -349,7 +349,15 @@ export class KonnectFestWalletService {
             return { success: false, message: 'Transaction has already been processed.' }
         }
 
-        // 1. Create Wallet Ledger Debit Record
+        // 1. Update Wallet (must succeed before recording debit ledger)
+        walletGr.setValue('available_balance', newAvailable)
+        walletGr.setValue('total_spent', currentTotalSpent)
+        walletGr.setValue('last_transaction_date', new GlideDateTime().getValue())
+        if (!saveWalletWithGuard(walletGr)) {
+            return { success: false, message: 'Failed to debit wallet balance. Transaction cancelled.' }
+        }
+
+        // 2. Create Wallet Ledger Debit Record
         const ledgerGr = new GlideRecord('x_2327324_konnect_wallet_ledger')
         ledgerGr.initialize()
         ledgerGr.setValue('wallet', walletGr.getUniqueValue())
@@ -366,12 +374,6 @@ export class KonnectFestWalletService {
         ledgerGr.setValue('status', 'posted')
         ledgerGr.setValue('notes', `Purchase: ${itemDesc}`)
         const ledgerSysId = ledgerGr.insert()
-
-        // 2. Update Wallet
-        walletGr.setValue('available_balance', newAvailable)
-        walletGr.setValue('total_spent', currentTotalSpent)
-        walletGr.setValue('last_transaction_date', new GlideDateTime().getValue())
-        saveWalletWithGuard(walletGr)
 
         // 3. Create Vendor Ledger Credit
         const vendorLedgerGr = new GlideRecord('x_2327324_konnect_vendor_ledger')
