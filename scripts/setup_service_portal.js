@@ -124,7 +124,8 @@ const HEADER_CSS = `
   .kf-links { display: none !important; }
   .kf-user-name { display: none !important; }
   .kf-user-box { width: auto; margin-left: auto; }
-  body { padding-bottom: 82px !important; }
+  body { padding-bottom: 96px !important; }
+  .kf-wrap, .sp-page-root, section.page { padding-bottom: 112px !important; }
   .kf-bottom-nav {
     display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; bottom: 0; left: 0; right: 0;
     background: #032d42; border-top: 1px solid rgba(98,216,78,0.28); z-index: 9990; padding: 7px 6px env(safe-area-inset-bottom, 8px);
@@ -473,31 +474,29 @@ const HOME_SERVER = `
     data.walletNumber = wGr.getValue('number') || 'Active';
     data.walletStatus = wGr.getValue('status') || 'active';
     data.walletStatusLabel = data.walletStatus.charAt(0).toUpperCase() + data.walletStatus.slice(1);
-    if (avail === 0) {
-      var recGr = new GlideRecord('x_2327324_konnect_wallet_ledger');
-      recGr.addQuery('wallet', wGr.getUniqueValue());
-      recGr.query();
-      var netBal = 0;
-      while (recGr.next()) {
-        var et = recGr.getValue('entry_type') || '';
-        var la = parseFloat(recGr.getValue('amount') || '0');
-        if (et === 'top_up' || et === 'initial_credit' || et === 'refund_release') netBal += la;
-        else if (et === 'purchase' || et === 'refund_reserve') netBal -= la;
-      }
-      netBal = Math.round(netBal * 100) / 100;
-      if (netBal > 0) {
-        try {
-          var sess = gs.getSession();
-          if (sess && sess.putClientData) sess.putClientData('kf_allow_wallet_update', '1');
-        } catch (_e) {}
-        wGr.setValue('available_balance', netBal);
-        wGr.update();
-        try {
-          var sess2 = gs.getSession();
-          if (sess2 && sess2.putClientData) sess2.putClientData('kf_allow_wallet_update', '0');
-        } catch (_e2) {}
-        avail = netBal;
-      }
+    var recGr = new GlideRecord('x_2327324_konnect_wallet_ledger');
+    recGr.addQuery('wallet', wGr.getUniqueValue());
+    recGr.query();
+    var netBal = 0;
+    while (recGr.next()) {
+      var et = recGr.getValue('entry_type') || '';
+      var la = parseFloat(recGr.getValue('amount') || '0');
+      if (et === 'top_up' || et === 'initial_credit' || et === 'refund_release') netBal += la;
+      else if (et === 'purchase' || et === 'refund_reserve') netBal -= la;
+    }
+    netBal = Math.round(netBal * 100) / 100;
+    if (avail !== netBal && netBal >= 0) {
+      try {
+        var sess = gs.getSession();
+        if (sess && sess.putClientData) sess.putClientData('kf_allow_wallet_update', '1');
+      } catch (_e) {}
+      wGr.setValue('available_balance', netBal);
+      wGr.update();
+      try {
+        var sess2 = gs.getSession();
+        if (sess2 && sess2.putClientData) sess2.putClientData('kf_allow_wallet_update', '0');
+      } catch (_e2) {}
+      avail = netBal;
     }
   }
   data.availableBalanceFormatted = avail.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
