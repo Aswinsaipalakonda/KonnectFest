@@ -40,19 +40,30 @@ body { background: var(--bg); color: var(--text); line-height: 1.45; min-height:
 .pos-brand {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
 }
-.sn-wordmark {
-    font-size: 21px;
+.event-logo-img {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    display: none;
+    flex-shrink: 0;
+}
+.event-logo-fallback {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--sn-green);
+    color: var(--sn-navy);
+    font-size: 16px;
     font-weight: 800;
-    letter-spacing: -0.6px;
-    color: #ffffff;
     display: inline-flex;
     align-items: center;
-    user-select: none;
-}
-.sn-wordmark .sn-o {
-    color: var(--sn-green);
+    justify-content: center;
+    flex-shrink: 0;
 }
 .pos-title-wrap h1 {
     font-size: 16px;
@@ -468,6 +479,38 @@ body { background: var(--bg); color: var(--text); line-height: 1.45; min-height:
     color: var(--accent-blue);
     margin-top: 2px;
 }
+.btn-edit {
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--sn-navy);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-edit:hover { background: #f1f5f9; border-color: #cbd5e1; }
+.btn-save-inline {
+    padding: 7px 14px;
+    border: none;
+    border-radius: 8px;
+    background: #16a34a;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-save-inline:hover { background: #15803d; }
+.edit-inline-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 0.7fr 1fr auto;
+    gap: 10px;
+    width: 100%;
+    align-items: center;
+}
+@media (max-width: 680px) {
+    .edit-inline-grid { grid-template-columns: 1fr; }
+}
 .btn-remove {
     padding: 7px 14px;
     border: 1px solid var(--border);
@@ -485,7 +528,8 @@ body { background: var(--bg); color: var(--text); line-height: 1.45; min-height:
 
 <header class="pos-topbar">
     <div class="pos-brand">
-        <div class="sn-wordmark">servicen<span class="sn-o">o</span>w</div>
+        <img id="eventLogoImg" class="event-logo-img" alt="Event Logo" />
+        <div id="eventLogoFallback" class="event-logo-fallback">KF</div>
         <div class="pos-title-wrap">
             <h1>KonnectFest Vendor POS</h1>
             <div class="pos-sub">
@@ -654,6 +698,17 @@ function initVendorPos() {
             var stallNum = v.stall_number ? ' (Stall ' + v.stall_number + ')' : '';
             var subText = (v.name || 'Vendor Stall') + stallNum + ' \u2022 ' + (ev.name || 'KonnectFest 2026');
             document.getElementById('posHeaderSub').textContent = subText;
+            var logoEl = document.getElementById('eventLogoImg');
+            var fallbackEl = document.getElementById('eventLogoFallback');
+            if (ev.logo_url && logoEl) {
+                logoEl.src = ev.logo_url;
+                logoEl.style.display = 'block';
+                if (fallbackEl) fallbackEl.style.display = 'none';
+                logoEl.onerror = function() {
+                    logoEl.style.display = 'none';
+                    if (fallbackEl) fallbackEl.style.display = 'inline-flex';
+                };
+            }
             loadMenuItems();
         })
         .catch(function(err) {
@@ -931,6 +986,38 @@ function pollTransactionStatus(forceExpireFallback) {
         .catch(function() {});
 }
 
+var editingItemIdx = -1;
+
+function startEditItem(idx) {
+    editingItemIdx = idx;
+    renderManageItemsList();
+}
+
+function cancelEditItem() {
+    editingItemIdx = -1;
+    renderManageItemsList();
+}
+
+function saveEditedItem(idx) {
+    var nameEl = document.getElementById('editItemName_' + idx);
+    var priceEl = document.getElementById('editItemPrice_' + idx);
+    var catEl = document.getElementById('editItemCat_' + idx);
+    var name = nameEl ? (nameEl.value || '').trim() : '';
+    var price = priceEl ? parseFloat(priceEl.value || '0') : 0;
+    var cat = catEl ? ((catEl.value || '').trim() || 'Food') : 'Food';
+    if (!name || isNaN(price) || price <= 0) {
+        return showBanner('posBanner', 'Enter a valid item name and price > 0.', 'error');
+    }
+    var nextList = menuItems.map(function(it, i) {
+        if (i === idx) {
+            return { id: it.id, name: name, price: price, category: cat, icon: '' };
+        }
+        return { id: it.id, name: cleanItemName(it.name), price: it.price, category: it.category || 'Food', icon: '' };
+    });
+    editingItemIdx = -1;
+    persistMenuItems(nextList, 'Updated "' + name + '" successfully!');
+}
+
 function renderManageItemsList() {
     var box = document.getElementById('manageItemsList');
     if (!box) return;
@@ -940,13 +1027,30 @@ function renderManageItemsList() {
     }
     var html = '';
     menuItems.forEach(function(it, idx) {
-        html += '<div class="manage-item-row">' +
-            '<div>' +
-                '<div class="manage-item-title">' + esc(cleanItemName(it.name)) + ' <span class="manage-item-cat">(' + esc(it.category || 'Food') + ')</span></div>' +
-                '<div class="manage-item-price">' + formatINR(it.price) + '</div>' +
-            '</div>' +
-            '<button type="button" class="btn-remove" onclick="removeAndSaveItem(' + idx + ')">Remove</button>' +
-        '</div>';
+        if (editingItemIdx === idx) {
+            html += '<div class="manage-item-row">' +
+                '<div class="edit-inline-grid">' +
+                    '<input id="editItemName_' + idx + '" class="form-input" type="text" value="' + esc(cleanItemName(it.name)) + '" placeholder="Item Name" />' +
+                    '<input id="editItemPrice_' + idx + '" class="form-input" type="number" min="1" step="1" value="' + esc(it.price) + '" placeholder="Price" />' +
+                    '<input id="editItemCat_' + idx + '" class="form-input" type="text" value="' + esc(it.category || 'Food') + '" placeholder="Category" />' +
+                    '<div style="display:flex; gap:8px;">' +
+                        '<button type="button" class="btn-save-inline" onclick="saveEditedItem(' + idx + ')">Save</button>' +
+                        '<button type="button" class="btn-edit" onclick="cancelEditItem()">Cancel</button>' +
+                    '</div>' +
+                '</div>' +
+            '</div>';
+        } else {
+            html += '<div class="manage-item-row">' +
+                '<div>' +
+                    '<div class="manage-item-title">' + esc(cleanItemName(it.name)) + ' <span class="manage-item-cat">(' + esc(it.category || 'Food') + ')</span></div>' +
+                    '<div class="manage-item-price">' + formatINR(it.price) + '</div>' +
+                '</div>' +
+                '<div style="display:flex; gap:8px;">' +
+                    '<button type="button" class="btn-edit" onclick="startEditItem(' + idx + ')">Edit</button>' +
+                    '<button type="button" class="btn-remove" onclick="removeAndSaveItem(' + idx + ')">Remove</button>' +
+                '</div>' +
+            '</div>';
+        }
     });
     box.innerHTML = html;
 }
