@@ -9,26 +9,26 @@ const GATEWAY_PAY_HTML = `<?xml version="1.0" encoding="utf-8" ?>
     <title>KonnectFest Wallet Top-Up</title>
     <style>
       * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-      html, body { margin: 0; padding: 6px 10px 14px; overflow: hidden; background: transparent; color: #032d42; display: flex; justify-content: center; width: 100%; }
-      .card { width: 100%; max-width: 440px; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(3, 45, 66, 0.12); border: 1px solid #e2e8f0; }
+      html, body { margin: 0; padding: 6px 10px 24px; overflow: hidden; background: transparent; color: #032d42; width: 100%; }
+      .card { width: 100%; max-width: 440px; margin: 0 auto; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(3, 45, 66, 0.12); border: 1px solid #e2e8f0; }
       .head { background: #032d42; color: #ffffff; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
       .head h1 { margin: 0; font-size: 17px; font-weight: 700; }
       .head p { margin: 4px 0 0; font-size: 12px; color: #62d84e; font-weight: 600; }
       .upi-pill { background: #ffffff; color: #032d42; border-radius: 10px; padding: 6px 12px; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
-      .body { padding: 20px; }
-      .lbl { display: block; font-size: 12.5px; font-weight: 700; color: #032d42; margin-bottom: 10px; }
-      .chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+      .body { padding: 18px 20px; }
+      .lbl { display: block; font-size: 12.5px; font-weight: 700; color: #032d42; margin-bottom: 8px; }
+      .chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
       .chip { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 6px; font-size: 13.5px; font-weight: 700; color: #032d42; cursor: pointer; transition: all 0.15s; }
       .chip.active { background: #62d84e; border-color: #62d84e; color: #032d42; }
-      .inp { width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; background: #f8fafc; color: #032d42; margin-bottom: 14px; }
+      .inp { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #f8fafc; color: #032d42; margin-bottom: 10px; }
       .inp:focus { outline: none; border-color: #032d42; background: #ffffff; }
-      .btn-primary { width: 100%; padding: 13px 16px; border: none; border-radius: 999px; background: #62d84e; color: #032d42; font-size: 14.5px; font-weight: 700; cursor: pointer; margin-bottom: 10px; }
+      .btn-primary { width: 100%; padding: 12px 16px; border: none; border-radius: 999px; background: #62d84e; color: #032d42; font-size: 14px; font-weight: 700; cursor: pointer; margin-bottom: 8px; }
       .btn-primary:disabled { opacity: 0.6; cursor: wait; }
-      .btn-sec { width: 100%; padding: 12px 16px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f1f5f9; color: #032d42; font-size: 13.5px; font-weight: 700; cursor: pointer; }
-      .upi-box { display: none; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; margin-top: 8px; }
-      .upi-meta { font-size: 12px; color: #475569; margin-bottom: 10px; line-height: 1.5; }
-      .qr-wrap { text-align: center; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
-      .qr-wrap img { width: 168px; height: 168px; display: block; margin: 0 auto 8px; border-radius: 8px; }
+      .btn-sec { width: 100%; padding: 11px 16px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f1f5f9; color: #032d42; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+      .upi-box { display: none; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px 14px; margin-top: 4px; }
+      .upi-meta { font-size: 12px; color: #475569; margin-bottom: 8px; line-height: 1.45; }
+      .qr-wrap { text-align: center; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; margin-bottom: 10px; }
+      .qr-wrap img { width: 148px; height: 148px; display: block; margin: 0 auto 6px; border-radius: 8px; }
       .upi-open { display: inline-block; font-size: 12px; font-weight: 700; color: #032d42; background: #e2ecf1; padding: 6px 12px; border-radius: 999px; text-decoration: none; }
       .msg { font-size: 13px; margin-top: 10px; padding: 10px 12px; border-radius: 10px; display: none; }
       .msg.err { display: block; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
@@ -78,10 +78,13 @@ const GATEWAY_PAY_HTML = `<?xml version="1.0" encoding="utf-8" ?>
       var currentOrder = null;
       function syncFrameHeight() {
         try {
+          var card = document.querySelector('.card');
+          var h = (card ? card.offsetHeight : document.body.scrollHeight) + 36;
           if (window.frameElement) {
-            var card = document.querySelector('.card');
-            var h = card ? card.offsetHeight : document.body.scrollHeight;
-            window.frameElement.style.height = (h + 24) + 'px';
+            window.frameElement.style.height = h + 'px';
+          }
+          if (window.parent) {
+            window.parent.postMessage({ type: 'kfTopupHeight', height: h }, '*');
           }
         } catch (_e) {}
       }
@@ -95,7 +98,9 @@ const GATEWAY_PAY_HTML = `<?xml version="1.0" encoding="utf-8" ?>
         var el = document.getElementById('statusMsg');
         el.textContent = text;
         el.className = 'msg ' + (isOk ? 'ok' : 'err');
+        setTimeout(syncFrameHeight, 30);
       }
+      window.addEventListener('load', syncFrameHeight);
       function clearMsg() {
         var el = document.getElementById('statusMsg');
         el.className = 'msg';
@@ -150,12 +155,14 @@ const GATEWAY_PAY_HTML = `<?xml version="1.0" encoding="utf-8" ?>
             var pa = d.upiId || 'konnectfest@axisbank';
             var pn = d.upiPayeeName || 'KonnectFest 2026';
             var upiUri = 'upi://pay?pa=' + encodeURIComponent(pa) + '&pn=' + encodeURIComponent(pn) + '&am=' + encodeURIComponent(d.amount) + '&cu=INR&tn=' + encodeURIComponent(d.paymentNumber || d.orderId);
-            document.getElementById('upiQrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=176x176&data=' + encodeURIComponent(upiUri);
+            document.getElementById('upiQrImg').onload = syncFrameHeight;
+            document.getElementById('upiQrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=' + encodeURIComponent(upiUri);
             document.getElementById('upiDeepLink').href = upiUri;
             document.getElementById('orderMeta').innerHTML =
               '<strong>Amount:</strong> ₹' + d.amount + ' &bull; <strong>UPI:</strong> ' + pa + '<br/>' +
               '<strong>Payment Ref:</strong> ' + (d.paymentNumber || d.orderId);
-            setTimeout(syncFrameHeight, 60);
+            setTimeout(syncFrameHeight, 50);
+            setTimeout(syncFrameHeight, 250);
           })
           .catch(function() { showMsg('Network error creating top-up order.', false); })
           .finally(function() {
