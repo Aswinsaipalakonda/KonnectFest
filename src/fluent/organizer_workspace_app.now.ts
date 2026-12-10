@@ -28,7 +28,7 @@ export const organizerListMenuConfig = UxListMenuConfig({
                     active: true,
                     order: 100,
                     roles: 'x_2327324_konnect.organizer_admin',
-                    columns: 'number,name,start_date,end_date,state,registration_fee,redemption_window_open',
+                    columns: 'number,name,start_date,end_date,state,upi_id,upi_payee_name',
                     applicabilities: [{ $id: Now.ID['app_list_org_allev'], applicability: organizerWorkspaceApplicability, active: true, order: 100 }],
                 },
                 {
@@ -50,7 +50,7 @@ export const organizerListMenuConfig = UxListMenuConfig({
                     order: 300,
                     roles: 'x_2327324_konnect.organizer_admin',
                     condition: 'stateINcompleted,closed',
-                    columns: 'number,name,end_date,state,redemption_window_open,redemption_deadline',
+                    columns: 'number,name,end_date,state,upi_id,upi_payee_name',
                     applicabilities: [{ $id: Now.ID['app_list_org_cmpev'], applicability: organizerWorkspaceApplicability, active: true, order: 100 }],
                 },
             ],
