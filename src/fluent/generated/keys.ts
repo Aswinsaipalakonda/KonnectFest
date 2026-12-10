@@ -5,6 +5,10 @@ declare global {
         namespace Internal {
             interface Keys extends KeysRegistry {
                 explicit: {
+                    '8638a413cefd4ef2a98fffadcda3b63a': {
+                        table: 'sys_ux_page_property'
+                        id: '8638a413cefd4ef2a98fffadcda3b63a'
+                    }
                     acl_audit_log_create: {
                         table: 'sys_security_acl'
                         id: '9ead2b1faf8e4718977942e7f3863a9d'
@@ -1789,6 +1793,10 @@ declare global {
                     ua_ven_open_pos_stall: {
                         table: 'sys_ui_action'
                         id: '5f31281c1aa14dc1a10cdc06de7730c0'
+                    }
+                    ua_ven_open_pos_tx: {
+                        table: 'sys_ui_action'
+                        id: 'bd2c637e949f4e1ab36a9061f3b3173b'
                     }
                     ua_ven_regenerate_qr: {
                         table: 'sys_ui_action'
@@ -8379,6 +8387,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_action_role'
+                        id: '5b7a9d34f611439da93c2b3a7f343d94'
+                        key: {
+                            sys_ui_action: 'bd2c637e949f4e1ab36a9061f3b3173b'
+                            sys_user_role: {
+                                id: 'fd005092a2ad4397945afc0fa039ae69'
+                                key: {
+                                    name: 'x_2327324_konnect.vendor'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '5b8270804189427498dbc122a08078be'
                         deleted: true
@@ -10676,6 +10697,19 @@ declare global {
                             name: 'x_495021_konnect_wallet'
                             element: 'NULL'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: '774ec73fd9f6447fb680aaaec8bd30d3'
+                        key: {
+                            sys_ui_action: 'bd2c637e949f4e1ab36a9061f3b3173b'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
                         }
                     },
                     {

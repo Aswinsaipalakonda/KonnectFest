@@ -264,3 +264,27 @@ export const uaVendorOpenPosFromStall = UiAction({
     },
     script: `function openVendorPosFromStall() { window.open('/x_2327324_konnect_vendor_pos.do', '_blank'); }`,
 })
+
+export const uaVendorOpenPosFromTx = UiAction({
+    $id: Now.ID['ua_ven_open_pos_tx'],
+    table: 'x_2327324_konnect_purchase_tx',
+    actionName: 'open_vendor_pos_from_tx',
+    name: 'Open Vendor POS (Manage Items & QR)',
+    active: true,
+    showUpdate: true,
+    order: 50,
+    roles: [roleVendor, roleOrganizerAdmin],
+    hint: 'Open Vendor POS Terminal to add/manage menu items and generate 120s QR codes',
+    client: {
+        isClient: true,
+        onClick: `openVendorPosFromTx();`,
+    },
+    form: { showButton: true, style: 'primary' },
+    list: { showButton: true },
+    workspace: {
+        isConfigurableWorkspace: true,
+        showFormButtonV2: true,
+        clientScriptV2: `function onClick(g_form) { window.open('/x_2327324_konnect_vendor_pos.do', '_blank'); }`,
+    },
+    script: `function openVendorPosFromTx() { window.open('/x_2327324_konnect_vendor_pos.do', '_blank'); }`,
+})

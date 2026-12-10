@@ -513,19 +513,22 @@ KonnectFestOrganizerAPI.prototype = Object.extendsObject(global.AbstractAjaxProc
                     }
                 }
             }
-            var prefGr = new GlideRecord('sys_user_preference');
-            prefGr.addQuery('user', userSysId);
-            prefGr.addQuery('name', 'my_home_navigation_page');
-            prefGr.query();
-            if (!prefGr.next()) {
-                prefGr.initialize();
-                prefGr.setValue('user', userSysId);
-                prefGr.setValue('name', 'my_home_navigation_page');
-                prefGr.setValue('type', 'string');
+            var vendorPrefs = ['my_home_navigation_page', 'glide.ui.polaris.landing_page'];
+            for (var pi = 0; pi < vendorPrefs.length; pi++) {
+                var prefGr = new GlideRecord('sys_user_preference');
+                prefGr.addQuery('user', userSysId);
+                prefGr.addQuery('name', vendorPrefs[pi]);
+                prefGr.query();
+                if (!prefGr.next()) {
+                    prefGr.initialize();
+                    prefGr.setValue('user', userSysId);
+                    prefGr.setValue('name', vendorPrefs[pi]);
+                    prefGr.setValue('type', 'string');
+                }
+                prefGr.setValue('value', '/x/2327324/konnectfest-vendor/home');
+                if (prefGr.isNewRecord()) prefGr.insert();
+                else prefGr.update();
             }
-            prefGr.setValue('value', '/x/2327324/konnectfest-vendor/home');
-            if (prefGr.isNewRecord()) prefGr.insert();
-            else prefGr.update();
         }
 
         venGr.setValue('status', 'active');

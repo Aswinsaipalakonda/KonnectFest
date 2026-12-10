@@ -134,6 +134,52 @@ export const vendorWorkspace = Workspace({
         'x_2327324_konnect_digital_coupon',
         'x_2327324_konnect_settlement',
     ],
+    defaultRecordOverrides: {
+        sys_ux_page_property_8638a413cefd4ef2a98fffadcda3b63a: {
+            name: 'chrome_toolbar',
+            type: 'json',
+            suffix: 'chrome_toolbar',
+            page: '665d91fa2edf40db96019cacb8bf07b3',
+            value: JSON.stringify([
+                {
+                    id: 'home',
+                    label: { translatable: true, message: 'Home' },
+                    icon: 'home-fill',
+                    routeInfo: { route: 'home' },
+                    group: 'top',
+                    order: 100,
+                    badge: {},
+                    presence: {},
+                    availability: {},
+                    viewportInfo: {},
+                },
+                {
+                    id: 'list',
+                    label: { translatable: true, message: 'List' },
+                    icon: 'list-fill',
+                    routeInfo: { route: 'list' },
+                    group: 'top',
+                    order: 200,
+                    badge: {},
+                    presence: {},
+                    availability: {},
+                    viewportInfo: {},
+                },
+                {
+                    id: 'vendor_pos',
+                    label: { translatable: true, message: 'Vendor POS' },
+                    icon: 'shopping-cart-fill',
+                    routeInfo: { external: { url: '/x_2327324_konnect_vendor_pos.do' } },
+                    group: 'top',
+                    order: 300,
+                    badge: {},
+                    presence: {},
+                    availability: {},
+                    viewportInfo: {},
+                },
+            ]),
+        },
+    },
 })
 
 export const aclVendorWorkspaceRoute = Acl({
