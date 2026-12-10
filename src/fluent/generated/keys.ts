@@ -4294,6 +4294,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '1f9f5bf62d7a48d28447f49530b9ddc0'
+                        key: {
+                            sys_ui_section: {
+                                id: '7c0932c2516b4ba49bea7ff63b990027'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    caption: 'Event Details & UPI Configuration'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'description'
+                            position: '12'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '1fc2dea6f61d448aa38980bde8481db3'
                         key: {
@@ -4971,6 +4993,24 @@ declare global {
                             name: 'x_495021_konnect_event'
                             element: 'redemption_window_open'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_user_role_contains'
+                        id: '2c1ca1bce82449cd809bc761cafef56a'
+                        key: {
+                            role: {
+                                id: 'fd005092a2ad4397945afc0fa039ae69'
+                                key: {
+                                    name: 'x_2327324_konnect.vendor'
+                                }
+                            }
+                            contains: {
+                                id: '8ae81881e8034aec892e72e949a939e4'
+                                key: {
+                                    name: 'canvas_user'
+                                }
+                            }
                         }
                     },
                     {
@@ -5818,6 +5858,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '38db5b08c96942b4970eb6e2fc0e0a81'
+                        key: {
+                            sys_ui_section: {
+                                id: '7c0932c2516b4ba49bea7ff63b990027'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    caption: 'Event Details & UPI Configuration'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'upi_payee_name'
+                            position: '8'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '3912f218a9414d5b9336daf820314be3'
                         key: {
@@ -6140,6 +6202,28 @@ declare global {
                             }
                             element: 'event'
                             position: '7'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '3c9c9ed6717648c782e85240d129579a'
+                        key: {
+                            sys_ui_section: {
+                                id: '7c0932c2516b4ba49bea7ff63b990027'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    caption: 'Event Details & UPI Configuration'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'end_date'
+                            position: '6'
                         }
                     },
                     {
@@ -7819,7 +7903,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: '54a63f164a944efcbba5d0f0db222c48'
-                        deleted: true
+                        deleted: false
                         key: {
                             name: 'x_2327324_konnect_event'
                             element: 'upi_payee_name'
@@ -8998,6 +9082,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '64f2fe62a67c4d099c28568fd79957cb'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '7c0932c2516b4ba49bea7ff63b990027'
@@ -9609,6 +9694,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '6caabe77cb144058b73c302a3b2b8d39'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '7c0932c2516b4ba49bea7ff63b990027'
@@ -9698,6 +9784,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '6ec24f622c1f474bb23154f90bcec01d'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '7c0932c2516b4ba49bea7ff63b990027'
@@ -9931,6 +10018,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '71556575d2174c31ba356489757f03cd'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '7c0932c2516b4ba49bea7ff63b990027'
@@ -10200,6 +10288,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '74b15d920bf84c038352ce4a9b5da1b4'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '7c0932c2516b4ba49bea7ff63b990027'
@@ -10222,6 +10311,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '74f06de67dc245b386fa548662fb6a26'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '7c0932c2516b4ba49bea7ff63b990027'
@@ -10701,7 +10791,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: '7bdc0bfe3cbe4e65808eaafd69bc4f9e'
-                        deleted: true
+                        deleted: false
                         key: {
                             name: 'x_2327324_konnect_event'
                             element: 'upi_id'
@@ -10910,6 +11000,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '7f4cc4d652d046c4a2bdc04ce2efe44e'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '7c0932c2516b4ba49bea7ff63b990027'
@@ -13305,6 +13396,28 @@ declare global {
                     },
                     {
                         table: 'sys_ui_element'
+                        id: '9ec0e575ac9a429fa0f23c8d0105ee2b'
+                        key: {
+                            sys_ui_section: {
+                                id: '7c0932c2516b4ba49bea7ff63b990027'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    caption: 'Event Details & UPI Configuration'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'upi_id'
+                            position: '7'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
                         id: '9eeec95ea0be47fbb75ae7ae4a644a29'
                         key: {
                             sys_ui_section: {
@@ -13434,7 +13547,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: 'a072e2e7872543f5ab172b31f5785ed9'
-                        deleted: true
+                        deleted: false
                         key: {
                             name: 'x_2327324_konnect_event'
                             element: 'upi_payee_name'
@@ -13872,6 +13985,24 @@ declare global {
                                 id: 'f57a6dd143ed4f8295da2a989c43f9f7'
                                 key: {
                                     name: 'x_495021_konnect.financer'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_user_role_contains'
+                        id: 'a69b2c633000463ca8d78d9b5a3f1bbe'
+                        key: {
+                            role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
+                            contains: {
+                                id: 'fb3572da3f8841e09b44afaf716385af'
+                                key: {
+                                    name: 'canvas_user'
                                 }
                             }
                         }
@@ -14488,6 +14619,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'af0314fc28e745e3a16616216f3a1710'
+                        key: {
+                            sys_ui_section: {
+                                id: '7c0932c2516b4ba49bea7ff63b990027'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    caption: 'Event Details & UPI Configuration'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '9'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'af3a75b179374b8fbf9030b13e82b9d6'
                         deleted: true
@@ -14504,6 +14657,28 @@ declare global {
                         key: {
                             name: 'x_495021_konnect_wallet'
                             element: 'status'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'af808759b72c4ab381bb0b3c5adfd938'
+                        key: {
+                            sys_ui_section: {
+                                id: '7c0932c2516b4ba49bea7ff63b990027'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    caption: 'Event Details & UPI Configuration'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'redemption_deadline'
+                            position: '11'
                         }
                     },
                     {
@@ -14622,6 +14797,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: 'b117b1c1a2be4384bae41b9bb92ee5ed'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '7c0932c2516b4ba49bea7ff63b990027'
@@ -16029,6 +16205,24 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_user_role_contains'
+                        id: 'c306dc0e4b304085af50d00256b04495'
+                        key: {
+                            role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
+                            contains: {
+                                id: '3625a0b19dc3447f82ca8dacb6a289a4'
+                                key: {
+                                    name: 'snc_internal'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'c34b62870e5f43a48fad680f313055ec'
                         key: {
@@ -16068,6 +16262,28 @@ declare global {
                             value: 'pending'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'c412f21841844d4bb41af1e1a4b67441'
+                        key: {
+                            sys_ui_section: {
+                                id: '7c0932c2516b4ba49bea7ff63b990027'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    caption: 'Event Details & UPI Configuration'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '4'
                         }
                     },
                     {
@@ -16188,6 +16404,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'c6480b973ac841e4a89914ba511f2fb8'
+                        key: {
+                            sys_ui_section: {
+                                id: '7c0932c2516b4ba49bea7ff63b990027'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    caption: 'Event Details & UPI Configuration'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'redemption_window_open'
+                            position: '10'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: 'c670ea5a075b424c813a53fce849dc4d'
                         deleted: true
@@ -16270,6 +16508,24 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_user_role_contains'
+                        id: 'c78e4e25b7894fb49cb66c72e1a0711b'
+                        key: {
+                            role: {
+                                id: 'fd005092a2ad4397945afc0fa039ae69'
+                                key: {
+                                    name: 'x_2327324_konnect.vendor'
+                                }
+                            }
+                            contains: {
+                                id: 'ef543651b4624287b0a6838d9fa33ad6'
+                                key: {
+                                    name: 'snc_internal'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: 'c7b1bb4a873e4f90888741b7aac1e7fe'
                         deleted: true
@@ -16305,6 +16561,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: 'c82d77b1f2554dd79beb96d8f84c7747'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '7c0932c2516b4ba49bea7ff63b990027'
@@ -16589,7 +16846,7 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: 'cb8908773e704da0b9dda50196a1079f'
-                        deleted: true
+                        deleted: false
                         key: {
                             name: 'x_2327324_konnect_event'
                             element: 'upi_id'
@@ -16602,6 +16859,24 @@ declare global {
                             name: 'x_2327324_konnect_payment'
                             element: 'gateway_signature'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_user_role_contains'
+                        id: 'cbe7842d9a584084845b15e7f43ebb6e'
+                        key: {
+                            role: {
+                                id: '754a6cdbfd7e4ce9b4882601c4b20bd8'
+                                key: {
+                                    name: 'x_2327324_konnect.financer'
+                                }
+                            }
+                            contains: {
+                                id: 'd6cf0abd35684800af1ac42506ce36f9'
+                                key: {
+                                    name: 'canvas_user'
+                                }
+                            }
                         }
                     },
                     {
@@ -17623,6 +17898,24 @@ declare global {
                             value: 'submitted'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_user_role_contains'
+                        id: 'da7cb780ce9e4a19827bfd869afc89fc'
+                        key: {
+                            role: {
+                                id: '754a6cdbfd7e4ce9b4882601c4b20bd8'
+                                key: {
+                                    name: 'x_2327324_konnect.financer'
+                                }
+                            }
+                            contains: {
+                                id: '1d4a2dc7748c4ae0846bd1477e54cb4d'
+                                key: {
+                                    name: 'snc_internal'
+                                }
+                            }
                         }
                     },
                     {
@@ -19283,6 +19576,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'f413472879244bdda77648c83133056d'
+                        key: {
+                            sys_ui_section: {
+                                id: '7c0932c2516b4ba49bea7ff63b990027'
+                                key: {
+                                    name: 'x_2327324_konnect_event'
+                                    caption: 'Event Details & UPI Configuration'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'start_date'
+                            position: '5'
+                        }
+                    },
+                    {
                         table: 'sys_number'
                         id: 'f4154cca698c468b9e9566410d2833b1'
                         deleted: true
@@ -19603,6 +19918,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: 'f9e4297a92ba489385787051a2dd4fb8'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '7c0932c2516b4ba49bea7ff63b990027'

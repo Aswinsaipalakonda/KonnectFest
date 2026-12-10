@@ -200,6 +200,7 @@ export const organizerWorkspace = Workspace({
         'x_2327324_konnect_vendor',
         'x_2327324_konnect_wallet',
         'x_2327324_konnect_wallet_ledger',
+        'x_2327324_konnect_payment',
         'x_2327324_konnect_purchase_tx',
         'x_2327324_konnect_digital_coupon',
         'x_2327324_konnect_settlement',
