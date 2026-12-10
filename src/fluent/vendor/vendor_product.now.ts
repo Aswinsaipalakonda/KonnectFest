@@ -20,7 +20,11 @@ export const x_2327324_konnect_vendor_product = Table({
         numberOfDigits: 7,
     },
     schema: {
-        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true }),
+        number: StringColumn({
+            label: 'Number',
+            maxLength: 40,
+            default: 'javascript:global.getNextObjNumberPadded();',
+        }),
         name: StringColumn({ label: 'Product Name', maxLength: 120, mandatory: true }),
         vendor: ReferenceColumn({
             label: 'Vendor',
