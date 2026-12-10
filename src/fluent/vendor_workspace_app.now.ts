@@ -1,4 +1,4 @@
-import { Workspace, UxListMenuConfig, Applicability, Acl } from '@servicenow/sdk/core'
+import { Workspace, UxListMenuConfig, Applicability, Acl, Record } from '@servicenow/sdk/core'
 import { roleVendor } from './roles.now'
 
 export const vendorWorkspaceApplicability = Applicability({
@@ -167,9 +167,9 @@ export const vendorWorkspace = Workspace({
                 },
                 {
                     id: 'vendor_pos',
-                    label: { translatable: true, message: 'POS & Items' },
+                    label: { translatable: true, message: 'Vendor POS' },
                     icon: 'grid-fill',
-                    routeInfo: { route: 'simple-list', fields: { table: 'x_2327324_konnect_vendor_product' } },
+                    routeInfo: { route: 'pos' },
                     group: 'top',
                     order: 300,
                     badge: {},
@@ -189,4 +189,90 @@ export const aclVendorWorkspaceRoute = Acl({
     operation: 'read',
     roles: [roleVendor],
     description: 'Allow Vendor and Organizer roles to access KonnectFest Vendor Workspace routes',
+})
+
+// =========================================================================
+// VENDOR POS ROUTE (redirects toolbar click to /x_2327324_konnect_vendor_pos.do)
+// =========================================================================
+
+export const uxScreenTypeVendorPos = Record({
+    $id: Now.ID['ux_st_vendor_pos'],
+    table: 'sys_ux_screen_type',
+    data: {
+        name: 'Vendor POS',
+        description: 'Redirects Vendor Workspace POS toolbar button to Vendor POS UI Page',
+    },
+})
+
+export const uxMacroponentVendorPos = Record({
+    $id: Now.ID['ux_mac_vendor_pos'],
+    table: 'sys_ux_macroponent',
+    data: {
+        name: 'Vendor POS Redirect',
+        category: 'page',
+        extends: '19be392623033300f4b4c50947bf65ba',
+        schema_version: '2.0.0',
+        composition: '[]',
+        layout: '{"default":{"children":null,"items":[],"root":null,"rules":null,"styles":{},"templateId":"5832fd4d53c31010e6bcddeeff7b12db","type":"flex"},"version":"3.0.0"}',
+        data: '[]',
+        props: '[]',
+        handled_events: '[]',
+        internal_event_mappings: JSON.stringify({
+            MACROPONENT_READY: [
+                {
+                    broker: null,
+                    clientScript: { sysId: Now.ID['ux_cs_vendor_pos_redirect'] },
+                    conditional: null,
+                    declarativeAction: null,
+                    event: null,
+                    operation: null,
+                    targetId: 'vendor_pos_redirect_target',
+                },
+            ],
+        }),
+    },
+})
+
+export const uxClientScriptVendorPosRedirect = Record({
+    $id: Now.ID['ux_cs_vendor_pos_redirect'],
+    table: 'sys_ux_client_script',
+    data: {
+        name: 'Redirect to Vendor POS',
+        macroponent: uxMacroponentVendorPos,
+        script: `function handler({api, event, helpers, imports}) {
+    if (window && window.top) {
+        window.top.location.href = '/x_2327324_konnect_vendor_pos.do';
+    } else if (window) {
+        window.location.href = '/x_2327324_konnect_vendor_pos.do';
+    }
+}`,
+    },
+})
+
+export const uxRouteVendorPos = Record({
+    $id: Now.ID['ux_route_vendor_pos'],
+    table: 'sys_ux_app_route',
+    data: {
+        name: 'Vendor POS',
+        route_type: 'pos',
+        app_config: 'f3eb16c918e54095a931f711d7e50280',
+        parent_macroponent: 'c276387cc331101080d6d3658940ddd2',
+        screen_type: uxScreenTypeVendorPos,
+        order: 300,
+        interoperable: false,
+    },
+})
+
+export const uxScreenVendorPos = Record({
+    $id: Now.ID['ux_screen_vendor_pos'],
+    table: 'sys_ux_screen',
+    data: {
+        name: 'Vendor POS',
+        active: true,
+        app_config: 'f3eb16c918e54095a931f711d7e50280',
+        parent_macroponent: 'c276387cc331101080d6d3658940ddd2',
+        screen_type: uxScreenTypeVendorPos,
+        macroponent: uxMacroponentVendorPos,
+        order: 0,
+    },
 })

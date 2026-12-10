@@ -1802,6 +1802,26 @@ declare global {
                         table: 'sys_ui_action'
                         id: 'c947a9ce860542cf88b63bda6514a6db'
                     }
+                    ux_cs_vendor_pos_redirect: {
+                        table: 'sys_ux_client_script'
+                        id: 'e32a5c3da51b493a86980fcdc5307204'
+                    }
+                    ux_mac_vendor_pos: {
+                        table: 'sys_ux_macroponent'
+                        id: '8e27cae0df604c389569808bdad747af'
+                    }
+                    ux_route_vendor_pos: {
+                        table: 'sys_ux_app_route'
+                        id: 'd1d492a1d00549e4bfdc5c2c75936be3'
+                    }
+                    ux_screen_vendor_pos: {
+                        table: 'sys_ux_screen'
+                        id: 'fd1387c437504be897d7bfa71af36edc'
+                    }
+                    ux_st_vendor_pos: {
+                        table: 'sys_ux_screen_type'
+                        id: 'c040f5afce0341ae8c7a95faa01c9d2e'
+                    }
                     ws_konnectfest_financer: {
                         table: 'sys_ux_page_registry'
                         id: '8ca9e6bf9e10438d8c33ecb74171be84'
