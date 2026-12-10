@@ -482,7 +482,7 @@ const HOME_SERVER = `
       var et = recGr.getValue('entry_type') || '';
       var la = parseFloat(recGr.getValue('amount') || '0');
       if (et === 'top_up' || et === 'initial_credit' || et === 'refund_release') netBal += la;
-      else if (et === 'purchase' || et === 'refund_reserve') netBal -= la;
+      else if (et === 'purchase' || et === 'debit' || et === 'refund_reserve') netBal -= la;
     }
     netBal = Math.round(netBal * 100) / 100;
     if (avail !== netBal && netBal >= 0) {
@@ -567,6 +567,15 @@ function($scope, $timeout) {
       c.refreshing = false;
     });
   };
+  var onShow = function() {
+    if (!document.hidden) c.server.update();
+  };
+  window.addEventListener('pageshow', onShow);
+  document.addEventListener('visibilitychange', onShow);
+  $scope.$on('$destroy', function() {
+    window.removeEventListener('pageshow', onShow);
+    document.removeEventListener('visibilitychange', onShow);
+  });
 
   c.copyWalletId = function() {
     if (navigator.clipboard && c.data && c.data.walletNumber) {
