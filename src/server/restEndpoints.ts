@@ -3427,11 +3427,14 @@ export function handleVendorMenuSave(request: any, response: any) {
             while (delGr.next()) {
                 delGr.deleteRecord()
             }
+            const stallNum = String(venGr.getValue('stall_number') || '').trim()
             for (let i = 0; i < items.length; i++) {
                 const it = items[i] || {}
                 if (!it.name) continue
+                const numCode = 'PRD-' + (stallNum ? stallNum + '-' : '') + String(i + 1).padStart(3, '0')
                 const prdGr = new GlideRecord('x_2327324_konnect_vendor_product')
                 prdGr.initialize()
+                prdGr.setValue('number', numCode)
                 prdGr.setValue('vendor', venId)
                 prdGr.setValue('name', String(it.name))
                 prdGr.setValue('category', String(it.category || 'Food'))

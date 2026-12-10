@@ -603,6 +603,10 @@ declare global {
                         table: 'sys_script'
                         id: '9c95c9acdde74a99a807ea05b545d705'
                     }
+                    br_vendor_isolate_product: {
+                        table: 'sys_script'
+                        id: 'c464297c7e5a4a8ba7a6ae53ea4c83bf'
+                    }
                     br_vendor_isolate_settlement: {
                         table: 'sys_script'
                         id: 'fa9a6cf95a4543d383e02027937b0fb2'

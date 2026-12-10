@@ -53,6 +53,18 @@ export const brVendorIsolateStall = BusinessRule({
     description: 'Restricts vendor users to viewing only their own assigned stalls',
 })
 
+export const brVendorIsolateProduct = BusinessRule({
+    $id: Now.ID['br_vendor_isolate_product'],
+    name: 'KonnectFest_Vendor_IsolateProduct',
+    table: 'x_2327324_konnect_vendor_product',
+    when: 'before',
+    action: ['query'],
+    script: filterVendorRecords,
+    order: 10,
+    active: true,
+    description: 'Restricts vendor users to viewing only their own POS menu selling items',
+})
+
 // =========================================================================
 // 2. VENDOR EMAIL NOTIFICATION & LIVE REPORTS
 // =========================================================================
