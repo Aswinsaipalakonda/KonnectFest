@@ -62,10 +62,11 @@ export const vendorListMenuConfig = UxListMenuConfig({
                 {
                     $id: Now.ID['list_ven_my_stall'],
                     title: 'My Assigned Stall',
-                    table: 'x_2327324_konnect_vendor_stall',
+                    table: 'x_2327324_konnect_vendor',
                     active: true,
                     order: 100,
-                    columns: 'stall_code,stall_name,vendor,event,location_notes',
+                    condition: 'assigned_userDYNAMIC90d1921e5f510100a9ad2572f2b477fe',
+                    columns: 'name,stall_number,category,status,event,email',
                     applicabilities: [{ $id: Now.ID['app_list_ven_stall'], applicability: vendorWorkspaceApplicability, active: true, order: 100 }],
                 },
                 {
@@ -74,6 +75,7 @@ export const vendorListMenuConfig = UxListMenuConfig({
                     table: 'x_2327324_konnect_vendor_product',
                     active: true,
                     order: 200,
+                    condition: 'vendor.assigned_userDYNAMIC90d1921e5f510100a9ad2572f2b477fe',
                     columns: 'number,name,category,price,status,sort_order',
                     applicabilities: [{ $id: Now.ID['app_list_ven_prod'], applicability: vendorWorkspaceApplicability, active: true, order: 100 }],
                 },
@@ -127,6 +129,7 @@ export const vendorWorkspace = Workspace({
     order: 110,
     listConfig: vendorListMenuConfig,
     tables: [
+        'x_2327324_konnect_vendor',
         'x_2327324_konnect_vendor_product',
         'x_2327324_konnect_purchase_tx',
         'x_2327324_konnect_vendor_ledger',

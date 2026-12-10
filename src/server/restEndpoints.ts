@@ -3418,6 +3418,32 @@ export function handleVendorMenuSave(request: any, response: any) {
             return
         }
 
+        // Sync catalog items to x_2327324_konnect_vendor_product so Workspace /list shows live items
+        try {
+            const venId = venGr.getUniqueValue()
+            const delGr = new GlideRecord('x_2327324_konnect_vendor_product')
+            delGr.addQuery('vendor', venId)
+            delGr.query()
+            while (delGr.next()) {
+                delGr.deleteRecord()
+            }
+            for (let i = 0; i < items.length; i++) {
+                const it = items[i] || {}
+                if (!it.name) continue
+                const prdGr = new GlideRecord('x_2327324_konnect_vendor_product')
+                prdGr.initialize()
+                prdGr.setValue('vendor', venId)
+                prdGr.setValue('name', String(it.name))
+                prdGr.setValue('category', String(it.category || 'Food'))
+                prdGr.setValue('price', String(parseFloat(it.price || '0') || 0))
+                prdGr.setValue('status', 'active')
+                prdGr.setValue('sort_order', String((i + 1) * 10))
+                prdGr.insert()
+            }
+        } catch (_syncErr) {
+            // Non-fatal: JSON catalog already saved
+        }
+
         response.setStatus(200)
         response.setBody({ success: true, message: 'POS Menu items saved successfully!', items })
     } catch (e: any) {
