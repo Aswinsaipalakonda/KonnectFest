@@ -54,6 +54,10 @@ ${SHARED_CSS}
 
 <main class="container">
     <div id="posBanner" class="alert"></div>
+    <div id="aiStallBanner" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#f0fdf4;border:1px solid #bbf7d0;color:#032d42;padding:10px 16px;border-radius:12px;margin-bottom:16px;font-size:13px;">
+        <div><strong>&#10024; AI Stall Insights:</strong> <span id="aiStallText">Analyzing stall orders...</span></div>
+        <button type="button" class="btn btn-sm btn-outline" style="padding:4px 10px;font-size:12px;border-radius:999px;" onclick="loadVendorAiInsights()">Refresh</button>
+    </div>
 
     <div class="pos-grid">
         <section class="card">
@@ -498,7 +502,24 @@ function saveMenuItems() {
     });
 }
 
-document.addEventListener('DOMContentLoaded', initVendorPos);
+function loadVendorAiInsights() {
+    fetch('/api/x_2327324_konnect/konnectfest/ai/insights?scope=vendor', {
+        credentials: 'same-origin',
+        headers: apiHeaders(false)
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(res) {
+        var d = res.result || res;
+        var el = document.getElementById('aiStallText');
+        if (el && d && d.summary) el.textContent = d.summary;
+    })
+    .catch(function() {});
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    initVendorPos();
+    loadVendorAiInsights();
+});
 </script>
 </body>
 </html>`

@@ -1,12 +1,12 @@
 import { Workspace, UxListMenuConfig, Applicability, Acl } from '@servicenow/sdk/core'
-import { roleParticipant, roleOrganizerAdmin } from './roles.now'
+import { roleParticipant } from './roles.now'
 
 export const participantWorkspaceApplicability = Applicability({
     $id: Now.ID['app_participant_workspace'],
     name: 'KonnectFest Participant Role Applicability',
     description: 'Allows KonnectFest Participants and Organizers to view Participant Portal queues',
     active: true,
-    roles: [roleParticipant, roleOrganizerAdmin],
+    roles: [roleParticipant],
 })
 
 export const participantListMenuConfig = UxListMenuConfig({
@@ -102,7 +102,7 @@ export const participantWorkspace = Workspace({
     title: 'KonnectFest Participant Portal',
     path: 'konnectfest-participant',
     landingPath: 'home',
-    active: true,
+    active: false,
     order: 120,
     listConfig: participantListMenuConfig,
     tables: [
@@ -119,6 +119,6 @@ export const aclParticipantWorkspaceRoute = Acl({
     type: 'ux_route',
     name: 'x.2327324.konnectfest-participant.*',
     operation: 'read',
-    roles: [roleParticipant, roleOrganizerAdmin],
+    roles: [roleParticipant],
     description: 'Allow Participant and Organizer roles to access KonnectFest Participant Portal routes',
 })

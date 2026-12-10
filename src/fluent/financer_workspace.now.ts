@@ -1,5 +1,5 @@
 import { Workspace, UxListMenuConfig, Applicability, Acl } from '@servicenow/sdk/core'
-import { roleFinancer, roleOrganizerAdmin } from './roles.now'
+import { roleFinancer } from './roles.now'
 
 /**
  * Role applicability restricting Financer Workspace lists to Financer and Organizer/Admin roles.
@@ -9,7 +9,7 @@ export const financerWorkspaceApplicability = Applicability({
     name: 'KonnectFest Financer Role Applicability',
     description: 'Allows KonnectFest Financers and Organizers to view finance queues',
     active: true,
-    roles: [roleFinancer, roleOrganizerAdmin],
+    roles: [roleFinancer],
 })
 
 /**
@@ -182,6 +182,6 @@ export const aclFinancerWorkspaceRoute = Acl({
     type: 'ux_route',
     name: 'x.2327324.konnectfest-financer.*',
     operation: 'read',
-    roles: [roleFinancer, roleOrganizerAdmin],
+    roles: [roleFinancer],
     description: 'Allow Financer and Organizer roles to access KonnectFest Financer Workspace routes',
 })

@@ -490,7 +490,7 @@ const HOME_SERVER = `
     rows.push({
       sortKey: txGr.getValue('confirmed_at') || txGr.getValue('sys_created_on'),
       date: txGr.getDisplayValue('confirmed_at') || txGr.getDisplayValue('sys_created_on'),
-      vendor: txGr.getDisplayValue('vendor') || 'Vendor Stall',
+      vendor: vName,
       items: txGr.getValue('item_description') || 'POS Purchase',
       amountPrefix: '-',
       amountFormatted: amt.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
@@ -842,6 +842,11 @@ const HISTORY_HTML = `
     <a href="/konnectfest" class="kf-back"><i class="fa fa-arrow-left"></i> Back to Home</a>
     <h2>Transaction &amp; Top-Up History</h2>
   </div>
+  <div class="kf-spend-strip" ng-if="data.summary">
+    <div class="kf-spend-chip"><span>Topped Up</span><strong>₹{{data.summary.toppedUp}}</strong></div>
+    <div class="kf-spend-chip"><span>Total Spent</span><strong>₹{{data.summary.spent}}</strong></div>
+    <div class="kf-spend-chip"><span>Favorite Stall</span><strong>{{data.summary.favVendor}}</strong></div>
+  </div>
   <div class="kf-card">
     <div class="kf-filter-bar">
       <button type="button" class="kf-pill" ng-class="{'active': c.filter==='all'}" ng-click="c.filter='all'">All</button>
@@ -873,6 +878,11 @@ const HISTORY_CSS = `
 .kf-wrap { max-width: 1140px; margin: 0 auto; padding: 20px 16px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
 .kf-hist-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
 .kf-hist-head h2 { margin: 0; font-size: 22px; font-weight: 800; }
+.kf-spend-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+.kf-spend-chip { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; }
+.kf-spend-chip span { font-size: 12px; color: #64748b; font-weight: 600; }
+.kf-spend-chip strong { font-size: 16px; color: #032d42; font-weight: 800; }
+@media (max-width: 767px) { .kf-spend-strip { grid-template-columns: 1fr; } }
 .kf-back { color: #1d4ed8 !important; font-weight: 600; text-decoration: none !important; font-size: 14px; }
 .kf-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.04); }
 .kf-filter-bar { display: flex; gap: 8px; margin-bottom: 14px; }
@@ -893,6 +903,9 @@ const HISTORY_SERVER = `
   pGr.orderByDesc('sys_created_on');
   pGr.setLimit(1);
   pGr.query();
+  var totalSpent = 0;
+  var totalToppedUp = 0;
+  var vendorCounts = {};
   if (pGr.next()) {
     var partId = pGr.getUniqueValue();
     var txGr = new GlideRecord('x_2327324_konnect_purchase_tx');
@@ -903,11 +916,16 @@ const HISTORY_SERVER = `
     while (txGr.next()) {
       var amt = parseFloat(txGr.getValue('amount') || '0');
       var st = txGr.getValue('status') || '';
+      var vName = txGr.getDisplayValue('vendor') || 'Vendor Stall';
+      if (st === 'success' || st === 'completed') {
+        totalSpent += amt;
+        vendorCounts[vName] = (vendorCounts[vName] || 0) + 1;
+      }
       rows.push({
         kind: 'purchase',
         sortKey: txGr.getValue('confirmed_at') || txGr.getValue('sys_created_on'),
         date: txGr.getDisplayValue('confirmed_at') || txGr.getDisplayValue('sys_created_on'),
-        vendor: txGr.getDisplayValue('vendor') || 'Vendor Stall',
+        vendor: vName,
         items: txGr.getValue('item_description') || 'POS Purchase',
         amountPrefix: '-',
         amountFormatted: amt.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
@@ -923,6 +941,7 @@ const HISTORY_SERVER = `
     ledGr.query();
     while (ledGr.next()) {
       var lAmt = parseFloat(ledGr.getValue('amount') || '0');
+      totalToppedUp += lAmt;
       rows.push({
         kind: 'topup',
         sortKey: ledGr.getValue('sys_created_on'),
@@ -937,6 +956,19 @@ const HISTORY_SERVER = `
     }
     rows.sort(function(a, b) { return (b.sortKey || '').localeCompare(a.sortKey || ''); });
   }
+  var favVendor = 'None yet';
+  var favCnt = 0;
+  for (var vn in vendorCounts) {
+    if (vendorCounts[vn] > favCnt) {
+      favCnt = vendorCounts[vn];
+      favVendor = vn;
+    }
+  }
+  data.summary = {
+    toppedUp: totalToppedUp.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+    spent: totalSpent.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+    favVendor: favVendor
+  };
   data.rows = rows;
 })();
 `;

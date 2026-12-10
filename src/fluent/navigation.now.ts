@@ -82,6 +82,20 @@ export const modParticipantPortal = Record({
     },
 })
 
+export const modAiInsights = Record({
+    $id: Now.ID['mod_ai_insights'],
+    table: 'sys_app_module',
+    data: {
+        title: 'AI Commerce Insights',
+        application: konnectfestMenu,
+        link_type: 'DIRECT',
+        query: 'x_2327324_konnect_ai_insights.do',
+        active: true,
+        order: 420,
+        roles: ['x_2327324_konnect.organizer_admin', 'x_2327324_konnect.financer'],
+    },
+})
+
 export const modPublicRegister = Record({
     $id: Now.ID['mod_public_register'],
     table: 'sys_app_module',

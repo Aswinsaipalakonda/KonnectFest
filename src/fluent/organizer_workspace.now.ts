@@ -56,7 +56,6 @@ export const formEventDefault = Form({
                         { type: 'table_field', field: 'number' },
                         { type: 'table_field', field: 'name' },
                         { type: 'table_field', field: 'state' },
-                        { type: 'table_field', field: 'registration_fee' },
                     ],
                     rightElements: [
                         { type: 'table_field', field: 'start_date' },
