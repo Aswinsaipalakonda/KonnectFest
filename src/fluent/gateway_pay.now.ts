@@ -9,7 +9,7 @@ const GATEWAY_PAY_HTML = `<?xml version="1.0" encoding="utf-8" ?>
     <title>KonnectFest Wallet Top-Up</title>
     <style>
       * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-      body { margin: 0; background: #f4f6f8; color: #032d42; padding: 20px 14px 40px; display: flex; justify-content: center; }
+      html, body { margin: 0; padding: 6px 10px 14px; overflow: hidden; background: transparent; color: #032d42; display: flex; justify-content: center; width: 100%; }
       .card { width: 100%; max-width: 440px; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(3, 45, 66, 0.12); border: 1px solid #e2e8f0; }
       .head { background: #032d42; color: #ffffff; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
       .head h1 { margin: 0; font-size: 17px; font-weight: 700; }
@@ -27,6 +27,9 @@ const GATEWAY_PAY_HTML = `<?xml version="1.0" encoding="utf-8" ?>
       .btn-sec { width: 100%; padding: 12px 16px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f1f5f9; color: #032d42; font-size: 13.5px; font-weight: 700; cursor: pointer; }
       .upi-box { display: none; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; margin-top: 8px; }
       .upi-meta { font-size: 12px; color: #475569; margin-bottom: 10px; line-height: 1.5; }
+      .qr-wrap { text-align: center; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+      .qr-wrap img { width: 168px; height: 168px; display: block; margin: 0 auto 8px; border-radius: 8px; }
+      .upi-open { display: inline-block; font-size: 12px; font-weight: 700; color: #032d42; background: #e2ecf1; padding: 6px 12px; border-radius: 999px; text-decoration: none; }
       .msg { font-size: 13px; margin-top: 10px; padding: 10px 12px; border-radius: 10px; display: none; }
       .msg.err { display: block; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
       .msg.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
@@ -56,6 +59,10 @@ const GATEWAY_PAY_HTML = `<?xml version="1.0" encoding="utf-8" ?>
 
         <div id="stepUpi" class="upi-box">
           <div class="upi-meta" id="orderMeta"></div>
+          <div class="qr-wrap">
+            <img id="upiQrImg" alt="Scan UPI QR to Pay" />
+            <a id="upiDeepLink" class="upi-open" href="#" target="_blank">Open UPI App</a>
+          </div>
           <label class="lbl" for="payerUpi">Your UPI ID (e.g. name@okaxis)</label>
           <input type="text" id="payerUpi" class="inp" placeholder="yourname@upi" />
           <label class="lbl" for="utrRef">12-Digit UPI UTR / Reference Number</label>
@@ -69,6 +76,15 @@ const GATEWAY_PAY_HTML = `<?xml version="1.0" encoding="utf-8" ?>
     </div>
     <script>
       var currentOrder = null;
+      function syncFrameHeight() {
+        try {
+          if (window.frameElement) {
+            var card = document.querySelector('.card');
+            var h = card ? card.offsetHeight : document.body.scrollHeight;
+            window.frameElement.style.height = (h + 24) + 'px';
+          }
+        } catch (_e) {}
+      }
       function pickAmt(val, btn) {
         document.getElementById('amtInput').value = val;
         var chips = document.querySelectorAll('.chip');
@@ -131,9 +147,15 @@ const GATEWAY_PAY_HTML = `<?xml version="1.0" encoding="utf-8" ?>
             currentOrder = d;
             document.getElementById('stepAmount').style.display = 'none';
             document.getElementById('stepUpi').style.display = 'block';
+            var pa = d.upiId || 'konnectfest@axisbank';
+            var pn = d.upiPayeeName || 'KonnectFest 2026';
+            var upiUri = 'upi://pay?pa=' + encodeURIComponent(pa) + '&pn=' + encodeURIComponent(pn) + '&am=' + encodeURIComponent(d.amount) + '&cu=INR&tn=' + encodeURIComponent(d.paymentNumber || d.orderId);
+            document.getElementById('upiQrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=176x176&data=' + encodeURIComponent(upiUri);
+            document.getElementById('upiDeepLink').href = upiUri;
             document.getElementById('orderMeta').innerHTML =
-              '<strong>Amount:</strong> ₹' + d.amount + '<br/>' +
+              '<strong>Amount:</strong> ₹' + d.amount + ' &bull; <strong>UPI:</strong> ' + pa + '<br/>' +
               '<strong>Payment Ref:</strong> ' + (d.paymentNumber || d.orderId);
+            setTimeout(syncFrameHeight, 60);
           })
           .catch(function() { showMsg('Network error creating top-up order.', false); })
           .finally(function() {

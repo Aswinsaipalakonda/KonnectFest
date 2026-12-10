@@ -137,6 +137,15 @@ export function handleGatewayCreateOrder(request: any, response: any) {
             return sendJson(response, 404, { success: false, message: 'Participant not found.' })
         }
         const eventId = pRec.getValue('event')
+        let eventUpiId = 'konnectfest@axisbank'
+        let eventPayeeName = 'KonnectFest 2026'
+        if (eventId) {
+            const evGr = new GlideRecord('x_2327324_konnect_event')
+            if (evGr.get(eventId)) {
+                eventUpiId = (evGr.getValue('upi_id') || eventUpiId).trim()
+                eventPayeeName = (evGr.getValue('upi_payee_name') || eventPayeeName).trim()
+            }
+        }
 
         const keyId = gs.getProperty('x_2327324_konnect.gateway_key_id', '').trim()
         const keySecret = gs.getProperty('x_2327324_konnect.gateway_key_secret', '').trim()
@@ -186,6 +195,8 @@ export function handleGatewayCreateOrder(request: any, response: any) {
             amountPaise: amountPaise,
             currency: 'INR',
             keyId: keyId,
+            upiId: eventUpiId,
+            upiPayeeName: eventPayeeName,
             paymentSysId: paySysId,
             paymentNumber: payGr.getValue('number'),
         })
@@ -204,6 +215,17 @@ export function handleGatewayVerifyCheckout(request: any, response: any) {
         const utrRef = (body.utrRef || body.utr || body.utr_reference || paymentId || '').trim()
         if (!orderId || !paymentId) {
             return sendJson(response, 400, { success: false, message: 'orderId and paymentId are required.' })
+        }
+        if (!/^[A-Za-z0-9]{10,30}$/.test(utrRef) || /^(.)\1+$/.test(utrRef) || utrRef === '123456789012') {
+            return sendJson(response, 400, { success: false, message: 'Invalid UTR reference. Enter a valid 10-22 character bank UTR.' })
+        }
+        const dupGr = new GlideRecord('x_2327324_konnect_payment')
+        dupGr.addQuery('utr_reference', utrRef)
+        dupGr.addQuery('gateway_status', 'captured')
+        dupGr.setLimit(1)
+        dupGr.query()
+        if (dupGr.next()) {
+            return sendJson(response, 409, { success: false, message: 'This UTR reference has already been used for another verified top-up.' })
         }
 
         const keySecret = gs.getProperty('x_2327324_konnect.gateway_key_secret', '').trim()

@@ -1258,8 +1258,9 @@ async function main() {
                 doc.documentElement.style.overflow = 'hidden';
                 doc.body.style.overflow = 'hidden';
                 doc.body.style.minHeight = 'auto';
-                var h = Math.max(doc.body.scrollHeight, 560);
-                f.style.height = (h + 24) + 'px';
+                var card = doc.querySelector('.card');
+                var h = Math.max(card ? card.offsetHeight : doc.body.scrollHeight, 440);
+                f.style.height = (h + 20) + 'px';
               }
             } catch (e) {}
           }
