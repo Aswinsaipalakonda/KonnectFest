@@ -1246,36 +1246,15 @@ async function main() {
         name: 'KonnectFest Wallet Top-Up Wrapper',
         id: 'konnectfest-topup',
         template: '<div class="kf-topup-frame-wrap"><iframe id="kfTopupFrame" src="/x_2327324_konnect_gateway_pay.do?return_url=%2Fkonnectfest" class="kf-topup-frame" scrolling="no" title="KonnectFest Wallet Top-Up"></iframe></div>',
-        css: '.kf-topup-frame-wrap{max-width:680px;margin:10px auto 32px;padding:0 12px;}.kf-topup-frame{width:100%;min-height:480px;height:780px;border:none;border-radius:16px;overflow:hidden;background:transparent;display:block;}',
+        css: '.kf-topup-frame-wrap{max-width:680px;margin:10px auto 32px;padding:0 12px;}.kf-topup-frame{width:100%;min-height:820px;height:820px;border:none;border-radius:16px;overflow:hidden;background:transparent;display:block;}',
         script: '(function(){})();',
-        client_script: `function($timeout) {
-          function fitFrame() {
-            var f = document.getElementById('kfTopupFrame');
-            if (!f) return;
-            try {
-              var doc = f.contentDocument || f.contentWindow.document;
-              if (doc && doc.body) {
-                doc.documentElement.style.overflow = 'hidden';
-                doc.body.style.overflow = 'hidden';
-                var card = doc.querySelector('.card');
-                var h = Math.max((card ? card.offsetHeight : doc.body.scrollHeight) + 36, 460);
-                f.style.height = h + 'px';
-              }
-            } catch (e) {}
-          }
+        client_script: `function() {
           window.addEventListener('message', function(ev) {
             if (ev && ev.data && ev.data.type === 'kfTopupHeight' && ev.data.height) {
               var f = document.getElementById('kfTopupFrame');
-              if (f) f.style.height = Math.max(ev.data.height, 460) + 'px';
+              if (f) f.style.height = Math.max(ev.data.height, 820) + 'px';
             }
           });
-          $timeout(function() {
-            var f = document.getElementById('kfTopupFrame');
-            if (f) {
-              f.addEventListener('load', fitFrame);
-              setInterval(fitFrame, 400);
-            }
-          }, 100);
         }`,
     });
 
