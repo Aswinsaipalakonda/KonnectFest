@@ -161,29 +161,28 @@ KonnectFestOrganizerAPI.prototype = Object.extendsObject(global.AbstractAjaxProc
         var eventId = partGr.getValue('event');
         var email = (partGr.getValue('email') || '').trim().toLowerCase();
         var userSysId = partGr.getValue('sys_user');
-        var tempPassword = 'Kf@' + Math.floor(100000 + Math.random() * 900000);
+        var existingPwd = (partGr.getValue('access_password') || '').trim();
+        var tempPassword = (existingPwd && existingPwd !== 'Use your existing KonnectFest password')
+            ? existingPwd
+            : ('Kf@' + Math.floor(100000 + Math.random() * 900000));
 
         if (email) {
             var uGr = new GlideRecord('sys_user');
             if (userSysId && uGr.get(userSysId)) {
-                if (st !== 'active') {
+                if (st !== 'active' || !existingPwd || existingPwd === 'Use your existing KonnectFest password') {
                     uGr.user_password.setDisplayValue(tempPassword);
                     uGr.setValue('password_needs_reset', false);
                     uGr.update();
-                } else {
-                    tempPassword = 'Use your existing KonnectFest password';
                 }
             } else {
                 uGr.addQuery('email', email);
                 uGr.query();
                 if (uGr.next()) {
                     userSysId = uGr.getUniqueValue();
-                    if (st !== 'active') {
+                    if (st !== 'active' || !existingPwd || existingPwd === 'Use your existing KonnectFest password') {
                         uGr.user_password.setDisplayValue(tempPassword);
                         uGr.setValue('password_needs_reset', false);
                         uGr.update();
-                    } else {
-                        tempPassword = 'Use your existing KonnectFest password';
                     }
                 } else {
                     uGr.initialize();
@@ -299,6 +298,85 @@ KonnectFestOrganizerAPI.prototype = Object.extendsObject(global.AbstractAjaxProc
         }
 
         return JSON.stringify(this.allocateSingleParticipantWallet(partGr));
+    },
+
+    /**
+     * Batch-allocates wallets, provisions sys_user accounts, and queues activation emails
+     * for all participants in pending_wallet or verified status.
+     */
+    allocateAllPendingWallets: function() {
+        var allocated = 0;
+        var skipped = 0;
+        var partGr = new GlideRecord('x_2327324_konnect_participant');
+        partGr.addQuery('status', 'IN', 'pending_wallet,verified');
+        partGr.query();
+        while (partGr.next()) {
+            var res = this.allocateSingleParticipantWallet(partGr);
+            if (res && res.success) allocated++;
+            else skipped++;
+        }
+        return {
+            success: true,
+            allocated: allocated,
+            skipped: skipped,
+            message: 'Allocated wallets and queued login emails for ' + allocated + ' participant(s)' + (skipped > 0 ? ' (' + skipped + ' skipped).' : '.')
+        };
+    },
+
+    /**
+     * Resends the KonnectFest Participant Portal login & wallet credentials email
+     * for an already-active participant (or allocates wallet first if still pending).
+     */
+    resendParticipantLoginEmail: function(partGr) {
+        if (!partGr || !partGr.isValidRecord()) {
+            return { success: false, message: 'Participant record not found.' };
+        }
+        var email = (partGr.getValue('email') || '').trim().toLowerCase();
+        if (!email || email.indexOf('@') === -1) {
+            return { success: false, message: 'Participant ' + (partGr.getValue('name') || '') + ' does not have a valid email address.' };
+        }
+
+        var st = partGr.getValue('status');
+        if (st !== 'active') {
+            return this.allocateSingleParticipantWallet(partGr);
+        }
+
+        var partId = partGr.getUniqueValue();
+        var eventId = partGr.getValue('event');
+        var walGr = new GlideRecord('x_2327324_konnect_wallet');
+        walGr.addQuery('participant', partId);
+        walGr.addQuery('event', eventId);
+        walGr.query();
+        if (!walGr.next()) {
+            return this.allocateSingleParticipantWallet(partGr);
+        }
+
+        var tempPassword = (partGr.getValue('access_password') || '').trim();
+        if (!tempPassword || tempPassword === 'Use your existing KonnectFest password') {
+            tempPassword = 'Kf@' + Math.floor(100000 + Math.random() * 900000);
+            var userSysId = partGr.getValue('sys_user');
+            var uGr = new GlideRecord('sys_user');
+            if ((userSysId && uGr.get(userSysId)) || (uGr.addQuery('email', email) && uGr.query() && uGr.next())) {
+                uGr.user_password.setDisplayValue(tempPassword);
+                uGr.setValue('password_needs_reset', false);
+                uGr.update();
+                userSysId = uGr.getUniqueValue();
+            }
+            var updPart = new GlideRecord('x_2327324_konnect_participant');
+            if (updPart.get(partId)) {
+                if (userSysId) updPart.setValue('sys_user', userSysId);
+                updPart.setValue('access_password', tempPassword);
+                updPart.update();
+            }
+        }
+
+        gs.eventQueue('x_2327324_konnect.wallet.activated', walGr, partId, tempPassword);
+
+        return {
+            success: true,
+            email: email,
+            message: 'Login & wallet credential email re-queued for ' + (partGr.getValue('name') || email) + ' (' + email + ').'
+        };
     },
 
     /**
