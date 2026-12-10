@@ -351,3 +351,12 @@ export const aclUiPageAiInsights = Acl({
     roles: [roleOrganizerAdmin, roleFinancer],
     description: 'Allow Organizer and Financer roles to access AI Commerce Insights UI Page',
 })
+
+export const aclUiPageGatewayPay = Acl({
+    $id: Now.ID['acl_uipage_gateway_pay'],
+    type: 'ui_page',
+    name: 'x_2327324_konnect_gateway_pay',
+    operation: 'read',
+    roles: [roleParticipant, roleOrganizerAdmin],
+    description: 'Allow Participants and Organizers to access Wallet UPI Top-Up UI Page',
+})

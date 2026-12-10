@@ -1,0 +1,185 @@
+import { UiPage } from '@servicenow/sdk/core'
+
+const GATEWAY_PAY_HTML = `<?xml version="1.0" encoding="utf-8" ?>
+<j:jelly trim="false" xmlns:j="jelly:core" xmlns:g="glide" xmlns:j2="null" xmlns:g2="null">
+  <html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KonnectFest Wallet Top-Up</title>
+    <style>
+      * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      body { margin: 0; background: #f4f6f8; color: #032d42; padding: 20px 14px 40px; display: flex; justify-content: center; }
+      .card { width: 100%; max-width: 440px; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(3, 45, 66, 0.12); border: 1px solid #e2e8f0; }
+      .head { background: #032d42; color: #ffffff; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .head h1 { margin: 0; font-size: 17px; font-weight: 700; }
+      .head p { margin: 4px 0 0; font-size: 12px; color: #62d84e; font-weight: 600; }
+      .upi-pill { background: #ffffff; color: #032d42; border-radius: 10px; padding: 6px 12px; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
+      .body { padding: 20px; }
+      .lbl { display: block; font-size: 12.5px; font-weight: 700; color: #032d42; margin-bottom: 10px; }
+      .chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+      .chip { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 6px; font-size: 13.5px; font-weight: 700; color: #032d42; cursor: pointer; transition: all 0.15s; }
+      .chip.active { background: #62d84e; border-color: #62d84e; color: #032d42; }
+      .inp { width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; background: #f8fafc; color: #032d42; margin-bottom: 14px; }
+      .inp:focus { outline: none; border-color: #032d42; background: #ffffff; }
+      .btn-primary { width: 100%; padding: 13px 16px; border: none; border-radius: 999px; background: #62d84e; color: #032d42; font-size: 14.5px; font-weight: 700; cursor: pointer; margin-bottom: 10px; }
+      .btn-primary:disabled { opacity: 0.6; cursor: wait; }
+      .btn-sec { width: 100%; padding: 12px 16px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f1f5f9; color: #032d42; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+      .upi-box { display: none; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; margin-top: 8px; }
+      .upi-meta { font-size: 12px; color: #475569; margin-bottom: 10px; line-height: 1.5; }
+      .msg { font-size: 13px; margin-top: 10px; padding: 10px 12px; border-radius: 10px; display: none; }
+      .msg.err { display: block; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+      .msg.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="head">
+        <div>
+          <h1>KonnectFest Wallet Top-Up</h1>
+          <p>Instant Digital Coupon Top-Up via UPI</p>
+        </div>
+        <span class="upi-pill">UPI &#9654;</span>
+      </div>
+      <div class="body">
+        <div id="stepAmount">
+          <label class="lbl" for="amtInput">Select or Enter Top-Up Amount (INR)</label>
+          <div class="chips">
+            <button type="button" class="chip" data-amt="100" onclick="pickAmt(100, this)">₹100</button>
+            <button type="button" class="chip active" data-amt="250" onclick="pickAmt(250, this)">₹250</button>
+            <button type="button" class="chip" data-amt="500" onclick="pickAmt(500, this)">₹500</button>
+            <button type="button" class="chip" data-amt="1000" onclick="pickAmt(1000, this)">₹1000</button>
+          </div>
+          <input type="number" id="amtInput" class="inp" value="250" min="10" max="10000" placeholder="Enter amount (INR 10 - 10000)" />
+          <button type="button" class="btn-primary" id="btnProceed" onclick="createOrder()">Proceed to Pay via UPI</button>
+        </div>
+
+        <div id="stepUpi" class="upi-box">
+          <div class="upi-meta" id="orderMeta"></div>
+          <label class="lbl" for="payerUpi">Your UPI ID (e.g. name@okaxis)</label>
+          <input type="text" id="payerUpi" class="inp" placeholder="yourname@upi" />
+          <label class="lbl" for="utrRef">12-Digit UPI UTR / Reference Number</label>
+          <input type="text" id="utrRef" class="inp" placeholder="Enter 12-digit UTR from UPI app" maxlength="30" />
+          <button type="button" class="btn-primary" id="btnVerify" onclick="verifyUpi()">Verify &amp; Credit Coupons</button>
+        </div>
+
+        <div id="statusMsg" class="msg"></div>
+        <button type="button" class="btn-sec" style="margin-top:10px;" onclick="goBack()">Back to Participant Portal</button>
+      </div>
+    </div>
+    <script>
+      var currentOrder = null;
+      function pickAmt(val, btn) {
+        document.getElementById('amtInput').value = val;
+        var chips = document.querySelectorAll('.chip');
+        for (var i = 0; i &lt; chips.length; i++) chips[i].className = 'chip';
+        btn.className = 'chip active';
+      }
+      function showMsg(text, isOk) {
+        var el = document.getElementById('statusMsg');
+        el.textContent = text;
+        el.className = 'msg ' + (isOk ? 'ok' : 'err');
+      }
+      function clearMsg() {
+        var el = document.getElementById('statusMsg');
+        el.className = 'msg';
+        el.textContent = '';
+      }
+      function goBack() {
+        var params = new URLSearchParams(window.location.search);
+        var ret = params.get('return_url') || '/konnectfest';
+        if (window.top &amp;&amp; window.top !== window) {
+          window.top.location.href = ret;
+        } else {
+          window.location.href = ret;
+        }
+      }
+      function createOrder() {
+        clearMsg();
+        var amt = parseFloat(document.getElementById('amtInput').value || '0');
+        if (isNaN(amt) || amt &lt; 10 || amt &gt; 10000) {
+          return showMsg('Please enter an amount between ₹10 and ₹10,000.', false);
+        }
+        var btn = document.getElementById('btnProceed');
+        btn.disabled = true;
+        btn.textContent = 'Creating UPI Order...';
+        fetch('/api/x_2327324_konnect/konnectfest/gateway/create_order', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ amount: amt })
+        })
+          .then(function(r) { return r.json(); })
+          .then(function(res) {
+            var d = res.result || res;
+            if (!d.success) {
+              showMsg(d.message || 'Could not initiate top-up order.', false);
+              return;
+            }
+            currentOrder = d;
+            document.getElementById('stepAmount').style.display = 'none';
+            document.getElementById('stepUpi').style.display = 'block';
+            document.getElementById('orderMeta').innerHTML =
+              '<strong>Amount:</strong> ₹' + d.amount + '<br/>' +
+              '<strong>Payment Ref:</strong> ' + (d.paymentNumber || d.orderId);
+          })
+          .catch(function() { showMsg('Network error creating top-up order.', false); })
+          .finally(function() {
+            btn.disabled = false;
+            btn.textContent = 'Proceed to Pay via UPI';
+          });
+      }
+      function verifyUpi() {
+        clearMsg();
+        if (!currentOrder) return;
+        var upi = (document.getElementById('payerUpi').value || '').trim();
+        var utr = (document.getElementById('utrRef').value || '').trim();
+        if (!upi || upi.indexOf('@') === -1) {
+          return showMsg('Please enter a valid UPI ID (e.g. name@okaxis).', false);
+        }
+        if (!utr || utr.length &lt; 8) {
+          return showMsg('Please enter a valid UPI UTR / Reference number.', false);
+        }
+        var btn = document.getElementById('btnVerify');
+        btn.disabled = true;
+        btn.textContent = 'Verifying Payment...';
+        fetch('/api/x_2327324_konnect/konnectfest/gateway/verify_checkout', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            orderId: currentOrder.orderId,
+            paymentId: utr,
+            payerUpi: upi,
+            utrRef: utr
+          })
+        })
+          .then(function(r) { return r.json(); })
+          .then(function(res) {
+            var d = res.result || res;
+            if (!d.success) {
+              showMsg(d.message || 'Payment verification failed.', false);
+              return;
+            }
+            showMsg('Wallet credited with ₹' + currentOrder.amount + '! Returning to Portal...', true);
+            setTimeout(goBack, 1400);
+          })
+          .catch(function() { showMsg('Network error verifying payment.', false); })
+          .finally(function() {
+            btn.disabled = false;
+            btn.textContent = 'Verify & Credit Coupons';
+          });
+      }
+    </script>
+  </body>
+  </html>
+</j:jelly>`
+
+export const uiPageGatewayPay = UiPage({
+    $id: Now.ID['uipage_konnect_gateway_pay'],
+    endpoint: 'x_2327324_konnect_gateway_pay.do',
+    description: 'KonnectFest Participant Wallet UPI Top-Up Gateway UI Page',
+    category: 'general',
+    direct: true,
+    html: GATEWAY_PAY_HTML,
+})
