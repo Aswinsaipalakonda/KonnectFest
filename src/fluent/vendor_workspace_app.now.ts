@@ -208,36 +208,56 @@ export const uxMacroponentVendorPos = Record({
     $id: Now.ID['ux_mac_vendor_pos'],
     table: 'sys_ux_macroponent',
     data: {
-        name: 'Vendor POS Redirect',
+        name: 'Vendor POS Terminal',
         category: 'page',
         extends: '19be392623033300f4b4c50947bf65ba',
         schema_version: '2.0.0',
         root_component_config: '{"bare":true}',
         required_translations: '[ ]',
         state_properties: '[]',
-        composition: '[]',
-        layout: '{"default":{"children":null,"items":[],"root":null,"rules":null,"styles":{},"templateId":"5832fd4d53c31010e6bcddeeff7b12db","type":"flex"},"version":"3.0.0"}',
+        composition: JSON.stringify([
+            {
+                definition: { id: '2eda8d95aae6d05a26d94fbf692ac6f9', type: 'MACROPONENT' },
+                elementId: 'vendor_pos_iframe',
+                elementLabel: 'Vendor POS Terminal',
+                eventMappings: [],
+                isHidden: { type: 'JSON_LITERAL', value: null },
+                preset: null,
+                propertyValues: {
+                    title: { type: 'JSON_LITERAL', value: 'KonnectFest Vendor POS Terminal' },
+                    src: { type: 'JSON_LITERAL', value: '/x_2327324_konnect_vendor_pos.do' },
+                    width: { type: 'JSON_LITERAL', value: '100%' },
+                    height: { type: 'JSON_LITERAL', value: '860px' },
+                    disableSandbox: { type: 'JSON_LITERAL', value: true },
+                    allowTopNavigation: { type: 'JSON_LITERAL', value: true },
+                },
+                slot: null,
+                styles: {
+                    default: {
+                        width: '100%',
+                        height: 'calc(100vh - 96px)',
+                        border: 'none',
+                        display: 'block',
+                    },
+                },
+            },
+        ]),
+        layout: JSON.stringify({
+            default: {
+                children: null,
+                items: [{ element_id: 'vendor_pos_iframe', styles: { width: '100%', height: 'calc(100vh - 96px)' } }],
+                root: null,
+                rules: null,
+                styles: { display: 'flex', 'flex-direction': 'column', width: '100%', height: '100%' },
+                templateId: '5832fd4d53c31010e6bcddeeff7b12db',
+                type: 'flex',
+            },
+            version: '3.0.0',
+        }),
         data: '[]',
         props: '[]',
         handled_events: '[]',
-        internal_event_mappings: JSON.stringify({
-            MACROPONENT_READY: [
-                {
-                    broker: null,
-                    clientScript: {
-                        payload: { type: 'JSON_LITERAL', value: {} },
-                        sysId: 'e32a5c3da51b493a86980fcdc5307204',
-                    },
-                    clientTransformScript: '',
-                    conditional: null,
-                    declarativeAction: null,
-                    event: null,
-                    operation: null,
-                    targetId: 'vendor_pos_redirect_target',
-                    type: 'CLIENT_SCRIPT',
-                },
-            ],
-        }),
+        internal_event_mappings: '{}',
     },
 })
 
