@@ -457,29 +457,22 @@ export const daParticipantAllocateAllWallets = Record({
     },
 })
 
-export const daOpenAiInsights = Record({
-    $id: Now.ID['da_org_open_ai_insights'],
-    table: 'sys_declarative_action_assignment',
-    data: {
-        action_name: 'open_ai_commerce_insights_ws',
-        label: 'AI Commerce Insights',
-        table: 'x_2327324_konnect_event',
-        model: 'c3547169534723003eddddeeff7b126c',
-        declarative_action_type: 'client_script',
-        action_attributes: '{}',
-        specificity: 12,
-        client_action: '',
-        button_type: 'secondary',
-        button_position: 'right',
-        record_selection_required: false,
-        required_user_role_names: ['x_2327324_konnect.organizer_admin'],
-        read_access: true,
-        active: true,
-        enabled: true,
-        order: 300,
-        client_script: "function onClick() { window.open('/x_2327324_konnect_ai_insights.do', '_blank'); }",
-        server_script: '',
+export const uaOpenAiInsights = UiAction({
+    $id: Now.ID['ua_org_open_ai_insights'],
+    table: 'x_2327324_konnect_event',
+    actionName: 'open_ai_commerce_insights',
+    name: 'AI Commerce Insights',
+    active: true,
+    showUpdate: true,
+    order: 350,
+    roles: [roleOrganizerAdmin],
+    hint: 'Open KonnectFest AI Commerce Insights & Now Assist Brief',
+    client: {
+        isClient: true,
+        onClick: "window.open('/x_2327324_konnect_ai_insights.do', '_blank');",
     },
+    form: { showButton: true, style: 'primary' },
+    workspace: { isConfigurableWorkspace: true, showFormButtonV2: true },
 })
 
 export const uaOrganizerCloseEvent = UiAction({
