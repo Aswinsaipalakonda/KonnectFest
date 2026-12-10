@@ -503,7 +503,7 @@ export const konnectfestApi = RestApi({
             method: 'GET',
             path: '/ai/insights',
             active: true,
-            authentication: true,
+            authentication: false,
             authorization: false,
             internalRole: false,
             enforceAcl: [],

@@ -1,9 +1,3 @@
-import * as fs from 'fs'
-import * as path from 'path'
-
-const qrCodeJsPath = path.resolve(process.cwd(), 'node_modules/qrcode-generator/dist/qrcode.js')
-const qrCodeLibSource = fs.readFileSync(qrCodeJsPath, 'utf8')
-
 export const SHARED_CSS = `
 :root {
     --primary: #0f4c81;
@@ -86,18 +80,22 @@ tr:hover td { background: #f8fafc; }
 `
 
 export const SHARED_CLIENT_JS = `
-${qrCodeLibSource}
-
 function renderQRCode(containerEl, text, cellSize) {
     if (!containerEl) return;
-    try {
-        var qr = qrcode(0, 'M');
-        qr.addData(text);
-        qr.make();
-        containerEl.innerHTML = qr.createSvgTag({ cellSize: cellSize || 5, margin: 2, scalable: true });
-    } catch (e) {
-        containerEl.innerHTML = '<div style="color:#dc2626;font-size:12px;">QR render error: ' + e.message + '</div>';
-    }
+    var size = (cellSize || 5) * 38;
+    var img = document.createElement('img');
+    img.alt = 'QR Code';
+    img.style.width = size + 'px';
+    img.style.height = size + 'px';
+    img.style.maxWidth = '100%';
+    img.style.display = 'block';
+    img.style.margin = '0 auto';
+    img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=' + size + 'x' + size + '&data=' + encodeURIComponent(text);
+    img.onerror = function() {
+        containerEl.innerHTML = '<div style="color:#dc2626;font-size:12px;">Unable to load QR image.</div>';
+    };
+    containerEl.innerHTML = '';
+    containerEl.appendChild(img);
 }
 
 function apiHeaders(isJson) {

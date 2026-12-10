@@ -148,19 +148,22 @@ export function provisionVendorOnActivation(current: GlideRecord) {
                 }
             }
         }
-        const prefGr = new GlideRecord('sys_user_preference')
-        prefGr.addQuery('user', userSysId)
-        prefGr.addQuery('name', 'my_home_navigation_page')
-        prefGr.query()
-        if (!prefGr.next()) {
-            prefGr.initialize()
-            prefGr.setValue('user', userSysId)
-            prefGr.setValue('name', 'my_home_navigation_page')
-            prefGr.setValue('type', 'string')
+        const vendorPrefs = ['my_home_navigation_page', 'glide.ui.polaris.landing_page']
+        for (let pi = 0; pi < vendorPrefs.length; pi++) {
+            const prefGr = new GlideRecord('sys_user_preference')
+            prefGr.addQuery('user', userSysId)
+            prefGr.addQuery('name', vendorPrefs[pi])
+            prefGr.query()
+            if (!prefGr.next()) {
+                prefGr.initialize()
+                prefGr.setValue('user', userSysId)
+                prefGr.setValue('name', vendorPrefs[pi])
+                prefGr.setValue('type', 'string')
+            }
+            prefGr.setValue('value', '/x/2327324/konnectfest-vendor/home')
+            if (prefGr.isNewRecord()) prefGr.insert()
+            else prefGr.update()
         }
-        prefGr.setValue('value', '/x/2327324/konnectfest-vendor/home')
-        if (prefGr.isNewRecord()) prefGr.insert()
-        else prefGr.update()
 
         current.setValue('assigned_user', userSysId)
         if (!current.getValue('access_password')) {

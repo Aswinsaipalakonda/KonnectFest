@@ -49,14 +49,14 @@ ${SHARED_CSS}
     <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
         <span id="stallBadge" class="role-pill">Stall</span>
         <button class="btn btn-sm btn-outline" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.35);" onclick="openManageItemsModal()">Manage Selling Items</button>
-        <a href="/x/2327324/konnectfest-vendor/home" class="btn btn-sm btn-outline" style="background:#fff; color:var(--primary);">Vendor Workspace</a>
+        <a href="/x/2327324/konnectfest-vendor/home" target="_top" class="btn btn-sm btn-outline" style="background:#fff; color:var(--primary);">Vendor Workspace</a>
     </div>
 </header>
 
 <main class="container">
     <div id="posBanner" class="alert"></div>
     <div id="aiStallBanner" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#f0fdf4;border:1px solid #bbf7d0;color:#032d42;padding:10px 16px;border-radius:12px;margin-bottom:16px;font-size:13px;">
-        <div><strong>&#10024; AI Stall Insights:</strong> <span id="aiStallText">Analyzing stall orders...</span></div>
+        <div><strong>AI Stall Insights:</strong> <span id="aiStallText">Analyzing stall orders...</span></div>
         <button type="button" class="btn btn-sm btn-outline" style="padding:4px 10px;font-size:12px;border-radius:999px;" onclick="loadVendorAiInsights()">Refresh</button>
     </div>
 
@@ -139,8 +139,8 @@ ${SHARED_CSS}
     </div>
 </div>
 
-<script>window.g_ck = window.g_ck || '$[gs.getSessionToken()]';</script>
-<script>//<![CDATA[
+<script>
+if (!window.g_ck) { window.g_ck = '$[gs.getSessionToken()]'; }
 ${SHARED_CLIENT_JS}
 
 var vendorCtx = null;
@@ -521,7 +521,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initVendorPos();
     loadVendorAiInsights();
 });
-//]]></script>
+</script>
 </body>
 </html>
 </j:jelly>`
