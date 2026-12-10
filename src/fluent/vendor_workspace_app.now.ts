@@ -1,12 +1,12 @@
 import { Workspace, UxListMenuConfig, Applicability, Acl } from '@servicenow/sdk/core'
-import { roleVendor, roleOrganizerAdmin } from './roles.now'
+import { roleVendor } from './roles.now'
 
 export const vendorWorkspaceApplicability = Applicability({
     $id: Now.ID['app_vendor_workspace'],
     name: 'KonnectFest Vendor Role Applicability',
     description: 'Allows KonnectFest Vendors and Organizers to view Vendor Workspace queues',
     active: true,
-    roles: [roleVendor, roleOrganizerAdmin],
+    roles: [roleVendor],
 })
 
 export const vendorListMenuConfig = UxListMenuConfig({
@@ -131,6 +131,6 @@ export const aclVendorWorkspaceRoute = Acl({
     type: 'ux_route',
     name: 'x.2327324.konnectfest-vendor.*',
     operation: 'read',
-    roles: [roleVendor, roleOrganizerAdmin],
+    roles: [roleVendor],
     description: 'Allow Vendor and Organizer roles to access KonnectFest Vendor Workspace routes',
 })
