@@ -96,6 +96,14 @@ const GATEWAY_PAY_HTML = `<?xml version="1.0" encoding="utf-8" ?>
         }
         window.location.href = ret;
       }
+      function apiHeaders() {
+        var tok = window.g_ck || '';
+        if (!tok && window.parent) tok = window.parent.g_ck || '';
+        if (!tok && window.top) tok = window.top.g_ck || '';
+        var h = { 'Content-Type': 'application/json', 'Accept': 'application/json' };
+        if (tok) h['X-UserToken'] = tok;
+        return h;
+      }
       function createOrder() {
         clearMsg();
         var amt = parseFloat(document.getElementById('amtInput').value || '0');
@@ -110,7 +118,7 @@ const GATEWAY_PAY_HTML = `<?xml version="1.0" encoding="utf-8" ?>
         fetch('/api/x_2327324_konnect/konnectfest/gateway/create_order', {
           method: 'POST',
           credentials: 'same-origin',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          headers: apiHeaders(),
           body: JSON.stringify({ amount: amt })
         })
           .then(function(r) { return r.json(); })
@@ -150,7 +158,7 @@ const GATEWAY_PAY_HTML = `<?xml version="1.0" encoding="utf-8" ?>
         fetch('/api/x_2327324_konnect/konnectfest/gateway/verify_checkout', {
           method: 'POST',
           credentials: 'same-origin',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          headers: apiHeaders(),
           body: JSON.stringify({
             orderId: currentOrder.orderId,
             paymentId: utr,
