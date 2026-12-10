@@ -727,26 +727,64 @@ function($scope, $http, $timeout) {
     return raw.trim();
   }
 
+  function ensureJsQr(cb) {
+    if (window.jsQR) return cb();
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js';
+    s.onload = cb;
+    s.onerror = cb;
+    document.head.appendChild(s);
+  }
+
+  var scanCanvas = null;
+  var scanCtx = null;
+  var lastScanAt = 0;
+
   function scanLoop(video) {
     if (!c.cameraActive) return;
-    if ('BarcodeDetector' in window && video.readyState === 4) {
-      var detector = new window.BarcodeDetector({ formats: ['qr_code'] });
-      detector.detect(video).then(function(codes) {
-        if (codes && codes.length > 0 && codes[0].rawValue) {
-          var tok = extractToken(codes[0].rawValue);
-          if (tok) {
+    var now = Date.now();
+    if (video.readyState >= 2 && now - lastScanAt >= 200) {
+      lastScanAt = now;
+      if ('BarcodeDetector' in window) {
+        try {
+          var detector = new window.BarcodeDetector({ formats: ['qr_code'] });
+          detector.detect(video).then(function(codes) {
+            if (codes && codes.length > 0 && codes[0].rawValue) {
+              var tok = extractToken(codes[0].rawValue);
+              if (tok) {
+                c.stopCamera();
+                $scope.$applyAsync(function() { c.lookupToken(tok); });
+                return;
+              }
+            }
+            rafId = requestAnimationFrame(function() { scanLoop(video); });
+          }).catch(function() {
+            rafId = requestAnimationFrame(function() { scanLoop(video); });
+          });
+          return;
+        } catch (_bdErr) {}
+      }
+      if (window.jsQR && video.videoWidth && video.videoHeight) {
+        if (!scanCanvas) {
+          scanCanvas = document.createElement('canvas');
+          scanCtx = scanCanvas.getContext('2d');
+        }
+        scanCanvas.width = video.videoWidth;
+        scanCanvas.height = video.videoHeight;
+        scanCtx.drawImage(video, 0, 0, scanCanvas.width, scanCanvas.height);
+        var imgData = scanCtx.getImageData(0, 0, scanCanvas.width, scanCanvas.height);
+        var code = window.jsQR(imgData.data, imgData.width, imgData.height);
+        if (code && code.data) {
+          var tok2 = extractToken(code.data);
+          if (tok2) {
             c.stopCamera();
-            $scope.$applyAsync(function() { c.lookupToken(tok); });
+            $scope.$applyAsync(function() { c.lookupToken(tok2); });
             return;
           }
         }
-        rafId = requestAnimationFrame(function() { scanLoop(video); });
-      }).catch(function() {
-        rafId = requestAnimationFrame(function() { scanLoop(video); });
-      });
-    } else {
-      rafId = requestAnimationFrame(function() { scanLoop(video); });
+      }
     }
+    rafId = requestAnimationFrame(function() { scanLoop(video); });
   }
 
   c.startCamera = function() {
@@ -754,6 +792,9 @@ function($scope, $http, $timeout) {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       c.cameraMsg = 'Camera API not supported in this browser. Please enter the QR token manually below.';
       return;
+    }
+    if (!('BarcodeDetector' in window)) {
+      ensureJsQr(function() {});
     }
     navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
       .then(function(stream) {
@@ -782,17 +823,24 @@ function($scope, $http, $timeout) {
     var tok = extractToken(raw);
     if (!tok) return;
     c.errorMsg = '';
-    $http.get('/api/x_2327324_konnect/konnectfest/qr/details?qr_token=' + encodeURIComponent(tok))
+    $http.get('/api/x_2327324_konnect/konnectfest/vendor/qr-details?qr_token=' + encodeURIComponent(tok))
       .then(function(resp) {
         var d = resp.data && resp.data.result ? resp.data.result : resp.data;
-        if (d && d.success !== false && d.amount) {
-          c.tx = d;
-          c.tx.qr_token = tok;
+        if (d && d.valid && d.transaction) {
+          var t = d.transaction;
+          c.tx = {
+            sysId: t.sysId,
+            vendor_name: (t.vendorName || 'Vendor') + (t.stallNumber ? ' (' + t.stallNumber + ')' : ''),
+            item_description: t.itemDescription || 'POS Purchase',
+            amount: t.amount,
+            qr_token: tok
+          };
         } else {
           c.errorMsg = (d && d.message) || 'QR code expired or not found.';
         }
-      }, function() {
-        c.errorMsg = 'Could not verify QR token. Please try again.';
+      }, function(err) {
+        var msg = err && err.data && (err.data.message || (err.data.result && err.data.result.message));
+        c.errorMsg = msg || 'QR code expired or not found. Please try again.';
       });
   };
 
@@ -800,7 +848,10 @@ function($scope, $http, $timeout) {
     if (!c.tx) return;
     c.paying = true;
     c.errorMsg = '';
-    $http.post('/api/x_2327324_konnect/konnectfest/purchase/confirm', { qr_token: c.tx.qr_token })
+    $http.post('/api/x_2327324_konnect/konnectfest/purchase/confirm', {
+      transaction_sys_id: c.tx.sysId,
+      qr_token: c.tx.qr_token
+    })
       .then(function(resp) {
         c.paying = false;
         var d = resp.data && resp.data.result ? resp.data.result : resp.data;
@@ -1190,11 +1241,19 @@ async function main() {
         template: HEADER_HTML,
         css: HEADER_CSS,
         script: HEADER_SERVER,
-        client_script: `function() {
+        client_script: `function($rootScope, $location) {
           var c = this;
           c.menuOpen = false;
-          var m = (window.location.search || '').match(/[?&]id=([^&]+)/);
-          c.activePage = m ? decodeURIComponent(m[1]) : 'konnectfest_home';
+          function syncActivePage() {
+            var idParam = ($location.search() && $location.search().id) ? $location.search().id : '';
+            if (!idParam) {
+              var m = (window.location.search || '').match(/[?&]id=([^&]+)/);
+              idParam = m ? decodeURIComponent(m[1]) : 'konnectfest_home';
+            }
+            c.activePage = idParam || 'konnectfest_home';
+          }
+          syncActivePage();
+          $rootScope.$on('$locationChangeSuccess', syncActivePage);
         }`,
     });
 
