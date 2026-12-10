@@ -37,6 +37,8 @@ export const x_2327324_konnect_event = Table({
             default: 'draft',
         }),
         description: StringColumn({ label: 'Description', maxLength: 1000 }),
+        upi_id: StringColumn({ label: 'Event UPI ID', maxLength: 100 }),
+        upi_payee_name: StringColumn({ label: 'UPI Payee Name', maxLength: 100 }),
         registration_fee: DecimalColumn({ label: 'Initial Wallet Amount (INR)', scale: 2 }),
     },
 })
