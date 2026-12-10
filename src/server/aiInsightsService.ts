@@ -1,4 +1,7 @@
 import { gs, GlideRecord, GlideDateTime } from '@servicenow/glide'
+import { OneExtendUtil } from '@servicenow/glide/sn_one_extend'
+
+const GENERIC_PROMPT_CAPABILITY_ID = '0c90ca79533121106b38ddeeff7b12d7'
 
 function sendJson(response: any, status: number, payload: any) {
     response.setStatus(status)
@@ -27,6 +30,98 @@ const CATEGORY_LABELS: Record<string, string> = {
     games_entertainment: 'Games & Entertainment',
     services: 'Services & Experience',
     other: 'Other',
+}
+
+export function handleNowAssistBrief(request: any, response: any) {
+    try {
+        const qp = request.queryParams || {}
+        let body: any = {}
+        try {
+            if (request.body && request.body.data) body = request.body.data
+        } catch (_e) {}
+
+        const scope = String((body.scope || (qp.scope && qp.scope[0]) || 'organizer')).toLowerCase()
+        const eventId = String((body.event_id || (qp.event_id && qp.event_id[0]) || '')).trim()
+
+        if (scope !== 'organizer' && scope !== 'financer') {
+            return sendJson(response, 400, {
+                success: false,
+                message: 'Now Assist Brief is available only for organizer and financer scopes.',
+            })
+        }
+
+        const metrics = scope === 'financer' ? buildFinancerInsights(eventId) : buildOrganizerInsights(eventId)
+        const generatedAt = new GlideDateTime().getDisplayValue()
+
+        const prompt =
+            scope === 'financer'
+                ? 'You are ServiceNow Now Assist for KonnectFest Finance. Based ONLY on the JSON metrics below, write 3 concise bullet points (each under 22 words) covering: (1) top-up verification health, (2) UTR anomaly/fraud risk, and (3) vendor settlement priority. Never invent numbers.\n\nMetrics JSON:\n' +
+                  JSON.stringify(metrics)
+                : 'You are ServiceNow Now Assist for KonnectFest Event Operations. Based ONLY on the JSON metrics below, write 3 concise bullet points (each under 22 words) covering: (1) revenue & AOV performance, (2) top vendor/category driver, and (3) operational action for the next peak window. Never invent numbers.\n\nMetrics JSON:\n' +
+                  JSON.stringify(metrics)
+
+        let aiText = ''
+        let provider = ''
+        let fallbackReason = ''
+
+        try {
+            const execReq = {
+                executionRequests: [
+                    {
+                        payload: { prompt },
+                        capabilityId: GENERIC_PROMPT_CAPABILITY_ID,
+                    },
+                ],
+            }
+            const res = OneExtendUtil.execute(execReq)
+            const capOut =
+                (res && res.capabilities && res.capabilities[GENERIC_PROMPT_CAPABILITY_ID]) ||
+                (res && res.executionResults && res.executionResults[0]) ||
+                res
+            if (capOut && capOut.response) {
+                aiText = String(capOut.response).trim()
+                provider = String(capOut.provider || 'ServiceNow OneExtend (Now Assist)')
+            } else if (capOut && (capOut.error || capOut.errorCode)) {
+                fallbackReason = String(capOut.error || capOut.errorCode)
+            } else if (res && res.error) {
+                fallbackReason = String(res.error)
+            } else {
+                fallbackReason = 'OneExtend returned: ' + JSON.stringify(res || {})
+            }
+        } catch (oaErr: any) {
+            fallbackReason = oaErr && oaErr.message ? String(oaErr.message) : 'GenerativeAIUtil execution failed'
+        }
+
+        if (aiText) {
+            return sendJson(response, 200, {
+                success: true,
+                mode: 'now_assist',
+                provider,
+                scope,
+                generatedAt,
+                brief: aiText,
+                kpis: metrics.kpis,
+            })
+        }
+
+        const fallbackBullets = (metrics.insights || [])
+            .slice(0, 3)
+            .map((ins: any) => `• ${ins.title}: ${ins.detail}`)
+            .join('\n')
+
+        return sendJson(response, 200, {
+            success: true,
+            mode: 'deterministic_fallback',
+            provider: 'KonnectFest Deterministic Engine',
+            scope,
+            generatedAt,
+            brief: fallbackBullets || '• No transactions recorded yet. Run a top-up and stall purchase to generate live insights.',
+            fallbackReason,
+            kpis: metrics.kpis,
+        })
+    } catch (ex: any) {
+        return sendJson(response, 500, { success: false, message: ex.message || 'Now Assist Brief error' })
+    }
 }
 
 export function handleAiInsights(request: any, response: any) {

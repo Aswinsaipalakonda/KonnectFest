@@ -36,6 +36,13 @@ const AI_INSIGHTS_HTML = `<?xml version="1.0" encoding="utf-8" ?>
       .row-item:last-child { border-bottom: none; }
       .bar-bg { height: 7px; background: #e2e8f0; border-radius: 999px; margin-top: 5px; overflow: hidden; }
       .bar-fill { height: 100%; background: #032d42; border-radius: 999px; }
+      .na-card { background: linear-gradient(135deg, #032d42 0%, #083d56 100%); color: #fff; border-radius: 14px; padding: 18px 20px; margin-bottom: 20px; border: 1px solid #0e4f6e; }
+      .na-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+      .na-title { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; margin: 0; }
+      .na-btn { background: #62d84e; color: #032d42; border: none; border-radius: 999px; padding: 8px 16px; font-size: 13px; font-weight: 700; cursor: pointer; }
+      .na-btn:disabled { opacity: 0.6; cursor: wait; }
+      .na-body { font-size: 13.5px; line-height: 1.6; color: #e2e8f0; white-space: pre-line; margin: 0; }
+      .na-meta { font-size: 11.5px; color: #94a3b8; margin-top: 8px; }
       @media (max-width: 820px) { .kpis { grid-template-columns: 1fr 1fr; } .grid { grid-template-columns: 1fr; } }
     </style>
   </head>
@@ -49,6 +56,14 @@ const AI_INSIGHTS_HTML = `<?xml version="1.0" encoding="utf-8" ?>
       </div>
     </header>
     <main class="wrap">
+      <section class="na-card">
+        <div class="na-head">
+          <h2 class="na-title">Now Assist Executive Brief <span class="badge-ai" id="naModeBadge">On-Demand</span></h2>
+          <button type="button" class="na-btn" id="naGenBtn" onclick="generateNowAssistBrief()">Generate Now Assist Brief</button>
+        </div>
+        <p class="na-body" id="naBody">Click "Generate Now Assist Brief" to synthesize a 3-point executive summary from live KonnectFest metrics via ServiceNow OneExtend.</p>
+        <div class="na-meta" id="naMeta"></div>
+      </section>
       <div class="kpis" id="kpiRow"></div>
       <div class="grid">
         <section class="card">
@@ -110,6 +125,38 @@ const AI_INSIGHTS_HTML = `<?xml version="1.0" encoding="utf-8" ?>
                 '<div class="row-item"><span>Pending Vendor Payouts</span><strong>₹' + (k.unsettledPayables || 0) + '</strong></div>';
             }
             document.getElementById('sideBox').innerHTML = sideHtml || '<p style="color:#64748b;font-size:13px;">No vendor sales recorded yet.</p>';
+          });
+      }
+      function generateNowAssistBrief() {
+        var btn = document.getElementById('naGenBtn');
+        var bodyEl = document.getElementById('naBody');
+        var badgeEl = document.getElementById('naModeBadge');
+        var metaEl = document.getElementById('naMeta');
+        btn.disabled = true;
+        btn.textContent = 'Generating...';
+        bodyEl.textContent = 'Calling ServiceNow Now Assist (OneExtend) for ' + currentScope + ' insights...';
+        metaEl.textContent = '';
+        fetch('/api/x_2327324_konnect/konnectfest/ai/now_assist_brief', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ scope: currentScope })
+        })
+          .then(function(r) { return r.json(); })
+          .then(function(res) {
+            var d = res.result || res;
+            bodyEl.textContent = d.brief || d.message || 'No brief returned.';
+            var isLive = d.mode === 'now_assist';
+            badgeEl.textContent = isLive ? 'Now Assist Live' : 'Deterministic Fallback';
+            metaEl.textContent = 'Source: ' + (d.provider || 'OneExtend') + ' | Scope: ' + (d.scope || currentScope) + ' | Generated: ' + (d.generatedAt || '') + (d.fallbackReason ? ' | Note: ' + d.fallbackReason : '');
+          })
+          .catch(function(err) {
+            badgeEl.textContent = 'Error';
+            bodyEl.textContent = 'Unable to reach Now Assist endpoint: ' + (err && err.message ? err.message : err);
+          })
+          .finally(function() {
+            btn.disabled = false;
+            btn.textContent = 'Generate Now Assist Brief';
           });
       }
       document.addEventListener('DOMContentLoaded', function() { loadScope('organizer'); });

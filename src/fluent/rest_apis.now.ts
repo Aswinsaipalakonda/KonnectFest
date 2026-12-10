@@ -37,7 +37,7 @@ import {
     handleGatewayVerifyCheckout,
     handleGatewayWebhook,
 } from '../server/gatewayService'
-import { handleAiInsights } from '../server/aiInsightsService'
+import { handleAiInsights, handleNowAssistBrief } from '../server/aiInsightsService'
 
 export const konnectfestApi = RestApi({
     $id: Now.ID['rest_konnectfest'],
@@ -509,6 +509,19 @@ export const konnectfestApi = RestApi({
             enforceAcl: [],
             script: handleAiInsights,
             shortDescription: 'AI Commerce Insights for Organizer, Financer, Vendor, and Participant scopes',
+        },
+        {
+            $id: Now.ID['route_ai_now_assist_brief'],
+            name: 'NowAssistCommerceBrief',
+            method: 'POST',
+            path: '/ai/now_assist_brief',
+            active: true,
+            authentication: true,
+            authorization: false,
+            internalRole: false,
+            enforceAcl: [],
+            script: handleNowAssistBrief,
+            shortDescription: 'On-demand Now Assist Executive Brief for Organizer and Financer scopes',
         },
     ],
 })

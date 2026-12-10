@@ -1363,6 +1363,10 @@ declare global {
                         table: 'sys_ws_operation'
                         id: '385e96674fe345a4995d19121f760a82'
                     }
+                    route_ai_now_assist_brief: {
+                        table: 'sys_ws_operation'
+                        id: '8bd2570bd6214021a8722c51c0e209a6'
+                    }
                     route_confirm_purchase: {
                         table: 'sys_ws_operation'
                         id: 'eaef220399cd45cb94e5e8e537d6f51e'
