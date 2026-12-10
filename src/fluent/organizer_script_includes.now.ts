@@ -436,15 +436,17 @@ KonnectFestOrganizerAPI.prototype = Object.extendsObject(global.AbstractAjaxProc
         }
 
         var userSysId = venGr.getValue('assigned_user') || '';
+        var loginUsername = email;
         if (userSysId) {
             var uExist = new GlideRecord('sys_user');
             if (uExist.get(userSysId)) {
-                if (uExist.getValue('active') + '' !== 'true' && uExist.getValue('active') + '' !== '1') {
-                    uExist.setValue('active', true);
-                }
+                uExist.setValue('active', true);
+                uExist.setValue('locked_out', false);
+                uExist.setValue('web_service_access_only', false);
                 uExist.user_password.setDisplayValue(tempPassword);
                 uExist.setValue('password_needs_reset', false);
                 uExist.update();
+                loginUsername = (uExist.getValue('user_name') || email).trim();
             } else {
                 userSysId = '';
             }
@@ -455,21 +457,26 @@ KonnectFestOrganizerAPI.prototype = Object.extendsObject(global.AbstractAjaxProc
             uGr.query();
             if (uGr.next()) {
                 userSysId = uGr.getUniqueValue();
-                if (uGr.getValue('active') + '' !== 'true' && uGr.getValue('active') + '' !== '1') {
-                    uGr.setValue('active', true);
-                }
+                uGr.setValue('active', true);
+                uGr.setValue('locked_out', false);
+                uGr.setValue('web_service_access_only', false);
                 uGr.user_password.setDisplayValue(tempPassword);
                 uGr.setValue('password_needs_reset', false);
                 uGr.update();
+                loginUsername = (uGr.getValue('user_name') || email).trim();
             } else {
                 var uByEmail = new GlideRecord('sys_user');
                 uByEmail.addQuery('email', email);
                 uByEmail.query();
                 if (uByEmail.next()) {
                     userSysId = uByEmail.getUniqueValue();
+                    uByEmail.setValue('active', true);
+                    uByEmail.setValue('locked_out', false);
+                    uByEmail.setValue('web_service_access_only', false);
                     uByEmail.user_password.setDisplayValue(tempPassword);
                     uByEmail.setValue('password_needs_reset', false);
                     uByEmail.update();
+                    loginUsername = (uByEmail.getValue('user_name') || email).trim();
                 } else {
                     uGr.initialize();
                     uGr.setValue('user_name', email);
@@ -477,15 +484,18 @@ KonnectFestOrganizerAPI.prototype = Object.extendsObject(global.AbstractAjaxProc
                     uGr.setValue('first_name', venGr.getValue('name') || 'Vendor');
                     uGr.user_password.setDisplayValue(tempPassword);
                     uGr.setValue('password_needs_reset', false);
+                    uGr.setValue('locked_out', false);
+                    uGr.setValue('web_service_access_only', false);
                     uGr.setValue('time_zone', 'Asia/Calcutta');
                     uGr.setValue('active', true);
                     userSysId = uGr.insert();
+                    loginUsername = email;
                 }
             }
         }
 
         if (userSysId) {
-            var roleNames = ['x_2327324_konnect.vendor', 'snc_internal'];
+            var roleNames = ['x_2327324_konnect.vendor', 'snc_internal', 'canvas_user'];
             for (var ri = 0; ri < roleNames.length; ri++) {
                 var roleGr = new GlideRecord('sys_user_role');
                 roleGr.addQuery('name', roleNames[ri]);
@@ -524,7 +534,7 @@ KonnectFestOrganizerAPI.prototype = Object.extendsObject(global.AbstractAjaxProc
         venGr.setValue('email_status', 'sent');
         venGr.update();
 
-        gs.eventQueue('x_2327324_konnect.vendor.login_email', venGr, email, tempPassword);
+        gs.eventQueue('x_2327324_konnect.vendor.login_email', venGr, loginUsername, tempPassword);
 
         return {
             success: true,

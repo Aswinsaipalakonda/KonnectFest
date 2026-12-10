@@ -138,6 +138,10 @@ declare global {
                         table: 'sys_security_acl'
                         id: 'd38fd5b66b08405f98f70b965e4e1c1d'
                     }
+                    acl_uipage_gateway_pay: {
+                        table: 'sys_security_acl'
+                        id: '205722c1d0d2436f9c70056bf1edafa0'
+                    }
                     acl_uipage_organizer: {
                         table: 'sys_security_acl'
                         id: '0b02e6ed466540768dd1f54cee65a543'
@@ -711,6 +715,7 @@ declare global {
                     da_org_open_ai_insights: {
                         table: 'sys_declarative_action_assignment'
                         id: 'cba2f4cde41844dc8d14a21b09632d6d'
+                        deleted: true
                     }
                     da_org_part_allocate_all: {
                         table: 'sys_declarative_action_assignment'
@@ -1744,6 +1749,10 @@ declare global {
                     ua_org_init_wallet: {
                         table: 'sys_ui_action'
                         id: '51428e9111c64a39947a838ea49cc507'
+                    }
+                    ua_org_open_ai_insights: {
+                        table: 'sys_ui_action'
+                        id: '9cd0ff486c44427bbb76cbbf9eaa4483'
                     }
                     ua_org_resend_part_email: {
                         table: 'sys_ui_action'
@@ -3925,6 +3934,19 @@ declare global {
                             value: 'pending_verification'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '1938fe41fcce4f7db1a338641905a40d'
+                        key: {
+                            sys_security_acl: '205722c1d0d2436f9c70056bf1edafa0'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -9052,6 +9074,13 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_page'
+                        id: '61cbb649f8a445e086ab73239a2c78dc'
+                        key: {
+                            endpoint: 'x_2327324_konnect_gateway_pay.do'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '61f058d04dfd47298c464ac2110a8521'
                         key: {
@@ -12792,6 +12821,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '95622bf57a54485290c387df7868c0fc'
+                        key: {
+                            sys_security_acl: '205722c1d0d2436f9c70056bf1edafa0'
+                            sys_user_role: {
+                                id: 'fc4c27ceff30432496a08f49e7313bee'
+                                key: {
+                                    name: 'x_2327324_konnect.participant'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '956cd688c563480ca95b74d8f6b2889d'
                         deleted: true
@@ -13889,6 +13931,19 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_vendor'
                             element: 'email'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: 'a1ecbdca173b4d908309a6652c698d57'
+                        key: {
+                            sys_ui_action: '9cd0ff486c44427bbb76cbbf9eaa4483'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
                         }
                     },
                     {
