@@ -474,29 +474,19 @@ const HOME_SERVER = `
     data.walletNumber = wGr.getValue('number') || 'Active';
     data.walletStatus = wGr.getValue('status') || 'active';
     data.walletStatusLabel = data.walletStatus.charAt(0).toUpperCase() + data.walletStatus.slice(1);
-    var recGr = new GlideRecord('x_2327324_konnect_wallet_ledger');
-    recGr.addQuery('wallet', wGr.getUniqueValue());
-    recGr.query();
-    var netBal = 0;
-    while (recGr.next()) {
-      var et = recGr.getValue('entry_type') || '';
-      var la = parseFloat(recGr.getValue('amount') || '0');
-      if (et === 'top_up' || et === 'initial_credit' || et === 'refund_release') netBal += la;
-      else if (et === 'purchase' || et === 'debit' || et === 'refund_reserve') netBal -= la;
-    }
-    netBal = Math.round(netBal * 100) / 100;
-    if (avail !== netBal && netBal >= 0) {
-      try {
-        var sess = gs.getSession();
-        if (sess && sess.putClientData) sess.putClientData('kf_allow_wallet_update', '1');
-      } catch (_e) {}
-      wGr.setValue('available_balance', netBal);
-      wGr.update();
-      try {
-        var sess2 = gs.getSession();
-        if (sess2 && sess2.putClientData) sess2.putClientData('kf_allow_wallet_update', '0');
-      } catch (_e2) {}
-      avail = netBal;
+    if (avail === 0) {
+      var recGr = new GlideRecord('x_2327324_konnect_wallet_ledger');
+      recGr.addQuery('wallet', wGr.getUniqueValue());
+      recGr.query();
+      var netBal = 0;
+      while (recGr.next()) {
+        var et = recGr.getValue('entry_type') || '';
+        var la = parseFloat(recGr.getValue('amount') || '0');
+        if (et === 'top_up' || et === 'initial_credit' || et === 'refund_release') netBal += la;
+        else if (et === 'purchase' || et === 'debit' || et === 'refund_reserve') netBal -= la;
+      }
+      netBal = Math.round(netBal * 100) / 100;
+      if (netBal > 0) avail = netBal;
     }
   }
   data.availableBalanceFormatted = avail.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -512,6 +502,7 @@ const HOME_SERVER = `
   while (txGr.next()) {
     var amt = parseFloat(txGr.getValue('amount') || '0');
     var st = txGr.getValue('status') || '';
+    var vName = txGr.getDisplayValue('vendor') || 'Event Stall';
     rows.push({
       sortKey: txGr.getValue('confirmed_at') || txGr.getValue('sys_created_on'),
       date: txGr.getDisplayValue('confirmed_at') || txGr.getDisplayValue('sys_created_on'),
