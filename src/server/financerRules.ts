@@ -133,6 +133,12 @@ export function guardImmutableParticipantAndAmounts(current: GlideRecord, previo
             return
         }
     } else if (tableName === 'x_2327324_konnect_wallet' && gs.isInteractive()) {
+        try {
+            const sess = gs.getSession()
+            if (sess && sess.getClientData && sess.getClientData('kf_allow_wallet_update') === '1') {
+                return
+            }
+        } catch (_e) {}
         const balFields = ['initial_amount', 'available_balance', 'reserved_balance', 'total_spent', 'total_refunded']
         for (let i = 0; i < balFields.length; i++) {
             const f = balFields[i]

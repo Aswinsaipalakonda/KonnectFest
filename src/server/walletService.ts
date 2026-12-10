@@ -1,5 +1,18 @@
 import { gs, GlideRecord, GlideDateTime } from '@servicenow/glide'
 
+function saveWalletWithGuard(walletGr: GlideRecord): string {
+    try {
+        const sess = gs.getSession()
+        if (sess && sess.putClientData) sess.putClientData('kf_allow_wallet_update', '1')
+    } catch (_e) {}
+    const res = walletGr.update()
+    try {
+        const sess = gs.getSession()
+        if (sess && sess.putClientData) sess.putClientData('kf_allow_wallet_update', '0')
+    } catch (_e) {}
+    return res
+}
+
 export interface WalletOperationResult {
     success: boolean
     message: string
@@ -125,7 +138,7 @@ export class KonnectFestWalletService {
         // Update Wallet Balance
         walletGr.setValue('available_balance', newAvailable)
         walletGr.setValue('last_transaction_date', new GlideDateTime().getValue())
-        walletGr.update()
+        saveWalletWithGuard(walletGr)
 
         // Update Payment record
         paymentGr.setValue('wallet_credit_status', 'credited')
@@ -212,7 +225,7 @@ export class KonnectFestWalletService {
         // Update Wallet
         walletGr.setValue('available_balance', newAvailable)
         walletGr.setValue('last_transaction_date', new GlideDateTime().getValue())
-        walletGr.update()
+        saveWalletWithGuard(walletGr)
 
         // Update Payment Status
         paymentGr.setValue('wallet_credit_status', 'credited')
@@ -358,7 +371,7 @@ export class KonnectFestWalletService {
         walletGr.setValue('available_balance', newAvailable)
         walletGr.setValue('total_spent', currentTotalSpent)
         walletGr.setValue('last_transaction_date', new GlideDateTime().getValue())
-        walletGr.update()
+        saveWalletWithGuard(walletGr)
 
         // 3. Create Vendor Ledger Credit
         const vendorLedgerGr = new GlideRecord('x_2327324_konnect_vendor_ledger')
@@ -494,7 +507,7 @@ export class KonnectFestWalletService {
         // 3. Update Wallet Balances
         walletGr.setValue('available_balance', newAvailable)
         walletGr.setValue('reserved_balance', newReserved)
-        walletGr.update()
+        saveWalletWithGuard(walletGr)
 
         return {
             success: true,
@@ -554,7 +567,7 @@ export class KonnectFestWalletService {
         // Update Wallet
         walletGr.setValue('reserved_balance', newReserved)
         walletGr.setValue('total_refunded', totalRefunded)
-        walletGr.update()
+        saveWalletWithGuard(walletGr)
 
         // Update Refund Request
         refGr.setValue('status', 'paid')
@@ -615,7 +628,7 @@ export class KonnectFestWalletService {
 
             walletGr.setValue('available_balance', newAvailable)
             walletGr.setValue('reserved_balance', newReserved)
-            walletGr.update()
+            saveWalletWithGuard(walletGr)
         }
 
         refGr.setValue('status', 'rejected')

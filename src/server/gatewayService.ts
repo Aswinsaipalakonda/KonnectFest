@@ -63,8 +63,19 @@ function creditWalletFromPayment(payGr: GlideRecord, paymentId: string, signatur
 
     const currentBal = parseFloat(walGr.getValue('available_balance') || '0')
     const newBal = Math.round((currentBal + amount) * 100) / 100
+    try {
+        const sess = gs.getSession()
+        if (sess && sess.putClientData) sess.putClientData('kf_allow_wallet_update', '1')
+    } catch (_e) {}
     walGr.setValue('available_balance', newBal)
-    walGr.update()
+    const walUpdated = walGr.update()
+    try {
+        const sess = gs.getSession()
+        if (sess && sess.putClientData) sess.putClientData('kf_allow_wallet_update', '0')
+    } catch (_e) {}
+    if (!walUpdated) {
+        return { success: false, message: 'Failed to update wallet balance.' }
+    }
 
     payGr.setValue('status', 'captured')
     payGr.setValue('gateway_status', 'captured')
