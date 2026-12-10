@@ -352,16 +352,22 @@ KonnectFestOrganizerAPI.prototype = Object.extendsObject(global.AbstractAjaxProc
         }
 
         var tempPassword = (partGr.getValue('access_password') || '').trim();
+        var needsSavePart = false;
         if (!tempPassword || tempPassword === 'Use your existing KonnectFest password') {
             tempPassword = 'Kf@' + Math.floor(100000 + Math.random() * 900000);
-            var userSysId = partGr.getValue('sys_user');
-            var uGr = new GlideRecord('sys_user');
-            if ((userSysId && uGr.get(userSysId)) || (uGr.addQuery('email', email) && uGr.query() && uGr.next())) {
-                uGr.user_password.setDisplayValue(tempPassword);
-                uGr.setValue('password_needs_reset', false);
-                uGr.update();
-                userSysId = uGr.getUniqueValue();
-            }
+            needsSavePart = true;
+        }
+        var userSysId = partGr.getValue('sys_user');
+        var uGr = new GlideRecord('sys_user');
+        if ((userSysId && uGr.get(userSysId)) || (uGr.addQuery('email', email) && uGr.query() && uGr.next())) {
+            uGr.user_password.setDisplayValue(tempPassword);
+            uGr.setValue('password_needs_reset', false);
+            uGr.setValue('locked_out', false);
+            uGr.setValue('active', true);
+            uGr.update();
+            userSysId = uGr.getUniqueValue();
+        }
+        if (needsSavePart || !partGr.getValue('sys_user')) {
             var updPart = new GlideRecord('x_2327324_konnect_participant');
             if (updPart.get(partId)) {
                 if (userSysId) updPart.setValue('sys_user', userSysId);
