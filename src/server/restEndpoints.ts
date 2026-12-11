@@ -2509,7 +2509,7 @@ export function handleVendorCreateQR(request: any, response: any) {
         const instanceUrl = gs.getProperty('glide.servlet.uri') || ''
         const base = instanceUrl.endsWith('/') ? instanceUrl : `${instanceUrl}/`
         const confirmUrl = result.qrToken
-            ? `${base}x_2327324_konnect_participant_portal.do?qr_token=${encodeURIComponent(result.qrToken)}`
+            ? `${base}konnectfest?id=konnectfest_scan&qr_token=${encodeURIComponent(result.qrToken)}`
             : ''
 
         response.setStatus(result.success ? 200 : 400)
@@ -3500,7 +3500,7 @@ export function handleVendorPosGenerateQR(request: any, response: any) {
         const instanceUrl = gs.getProperty('glide.servlet.uri') || 'https://dev495021.service-now.com/'
         const base = instanceUrl.endsWith('/') ? instanceUrl : `${instanceUrl}/`
         const confirmUrl = res.qrToken
-            ? `${base}x_2327324_konnect_participant_portal.do?qr_token=${encodeURIComponent(res.qrToken)}`
+            ? `${base}konnectfest?id=konnectfest_scan&qr_token=${encodeURIComponent(res.qrToken)}`
             : ''
 
         response.setStatus(res.success ? 200 : 400)

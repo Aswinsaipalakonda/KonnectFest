@@ -4955,6 +4955,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: '279fd6c343f54eb996a94b056a9b79e6'
+                        key: {
+                            name: 'x_2327324_konnect_settlement'
+                            element: 'payout_upi_id'
+                        }
+                    },
+                    {
                         table: 'sys_ui_section'
                         id: '27b86b5ec25048a992a7cc5fa77edf45'
                         deleted: true
@@ -8493,6 +8501,15 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_event'
                             element: 'description'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '5ad780ab67924a54852244dceea241f0'
+                        key: {
+                            name: 'x_2327324_konnect_settlement'
+                            element: 'payment_screenshot'
+                            language: 'en'
                         }
                     },
                     {
@@ -15238,6 +15255,14 @@ declare global {
                     },
                     {
                         table: 'sys_dictionary'
+                        id: 'aff68c0cf0954f2f921c71fd0344c538'
+                        key: {
+                            name: 'x_2327324_konnect_settlement'
+                            element: 'payment_screenshot'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
                         id: 'b017cd61cd0f4a60a91d4b0323ca96e3'
                         key: {
                             name: 'x_2327324_konnect_wallet_ledger'
@@ -16211,6 +16236,15 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_vendor_imp'
                             element: 'u_bank_ifsc'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'bc3ff2c7bc7a47a49b23cfe8f2e326c6'
+                        key: {
+                            name: 'x_2327324_konnect_settlement'
+                            element: 'payout_upi_id'
                             language: 'en'
                         }
                     },
@@ -19594,6 +19628,19 @@ declare global {
                                 id: 'b5097ac68b514c8da99cd643ea17f6bb'
                                 key: {
                                     name: 'x_495021_konnect.organizer_admin'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: 'e9ce61615016416986699ea173ef9bbe'
+                        key: {
+                            sys_security_acl: '149d8cf14f414b929e4d48fdd22b746f'
+                            sys_user_role: {
+                                id: 'fd005092a2ad4397945afc0fa039ae69'
+                                key: {
+                                    name: 'x_2327324_konnect.vendor'
                                 }
                             }
                         }

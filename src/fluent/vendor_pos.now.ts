@@ -598,11 +598,6 @@ body { background: var(--bg); color: var(--text); line-height: 1.45; min-height:
                     </div>
                 </div>
             </div>
-
-            <div class="ai-chip">
-                <span><strong>AI Stall Insights:</strong> <span id="aiStallText">Analyzing stall orders...</span></span>
-                <button type="button" class="btn-clear-link" style="color:var(--sn-navy);" onclick="loadVendorAiInsights()">Refresh</button>
-            </div>
         </section>
     </div>
 
@@ -976,7 +971,6 @@ function pollTransactionStatus(forceExpireFallback) {
                 badge.textContent = 'CONFIRMED';
                 document.getElementById('txParticipantInfo').textContent = 'Paid by ' + (d.participant_name || 'Participant');
                 showBanner('posBanner', 'Payment CONFIRMED for ' + (d.transaction_id || 'transaction') + '!', 'success');
-                loadVendorAiInsights();
             } else if (st === 'expired' || st === 'rejected' || st === 'cancelled' || forceExpireFallback) {
                 stopActiveTimers();
                 badge.className = 'status-pill status-expired';
@@ -1115,23 +1109,8 @@ function removeAndSaveItem(idx) {
     persistMenuItems(nextList, 'Removed "' + (removed ? cleanItemName(removed.name) : 'item') + '" from catalog.');
 }
 
-function loadVendorAiInsights() {
-    fetch('/api/x_2327324_konnect/konnectfest/ai/insights?scope=vendor', {
-        credentials: 'same-origin',
-        headers: apiHeaders(false)
-    })
-    .then(function(r) { return r.json(); })
-    .then(function(res) {
-        var d = res.result || res;
-        var el = document.getElementById('aiStallText');
-        if (el && d && d.summary) el.textContent = d.summary;
-    })
-    .catch(function() {});
-}
-
 document.addEventListener('DOMContentLoaded', function() {
     initVendorPos();
-    loadVendorAiInsights();
 });
 </script>
 </body>

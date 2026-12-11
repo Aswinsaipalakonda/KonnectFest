@@ -49,8 +49,8 @@ export const aclParticipantRead = Acl({
     type: 'record',
     table: 'x_2327324_konnect_participant',
     operation: 'read',
-    roles: [roleOrganizerAdmin, roleFinancer, roleParticipant],
-    description: 'Allow staff and participants to view participant profiles',
+    roles: [roleOrganizerAdmin, roleFinancer, roleParticipant, roleVendor],
+    description: 'Allow staff, vendors, and participants to view participant profiles',
 })
 
 export const aclParticipantWrite = Acl({

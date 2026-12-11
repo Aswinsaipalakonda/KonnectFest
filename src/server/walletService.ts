@@ -1,4 +1,5 @@
 import { gs, GlideRecord, GlideDateTime } from '@servicenow/glide'
+import { KonnectFestSettlementService } from './settlementService'
 
 function saveWalletWithGuard(walletGr: GlideRecord): string {
     try {
@@ -314,6 +315,11 @@ export class KonnectFestWalletService {
             }
         }
 
+        const evCheckGr = new GlideRecord('x_2327324_konnect_event')
+        if (evCheckGr.get(eventSysId) && evCheckGr.getValue('state') === 'completed') {
+            return { success: false, message: 'This event has ended. Purchases are closed.' }
+        }
+
         const walletStatus = walletGr.getValue('status')
         if (walletStatus !== 'active') {
             txGr.setValue('status', 'rejected')
@@ -384,6 +390,12 @@ export class KonnectFestWalletService {
         vendorLedgerGr.setValue('credit_amount', amount)
         vendorLedgerGr.setValue('status', 'unsettled')
         vendorLedgerGr.insert()
+
+        try {
+            KonnectFestSettlementService.syncVendorEventSettlement(eventSysId, vendorSysId)
+        } catch (se: any) {
+            gs.warn('[KonnectFest] syncVendorEventSettlement warning: ' + (se.message || se))
+        }
 
         // 4. Update Purchase Transaction
         txGr.setValue('status', 'success')

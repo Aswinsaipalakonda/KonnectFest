@@ -443,19 +443,34 @@ export const uaFinancerPaySettlement = UiAction({
     $id: Now.ID['ua_fin_pay_settlement'],
     table: 'x_2327324_konnect_settlement',
     actionName: 'record_settlement_payout',
-    name: 'Record Payout',
+    name: 'Record Payout (Mark Paid)',
     active: true,
     showUpdate: true,
     order: 200,
     roles: [roleFinancer, roleOrganizerAdmin],
-    hint: 'Mark settlement batch as PAID and mark linked vendor ledger entries as settled',
-    condition: "current.status == 'reviewed' || current.status == 'approved'",
+    hint: 'Verify UPI payout UTR and transaction screenshot, mark settlement PAID, and settle linked vendor ledger entries',
+    condition: "current.status == 'draft' || current.status == 'reviewed' || current.status == 'approved'",
     form: { showButton: true, style: 'primary' },
     workspace: { isConfigurableWorkspace: true, showFormButtonV2: true },
     script: `
         var payoutRef = (current.getValue('payout_reference') || '').trim();
         if (!payoutRef) {
             gs.addErrorMessage('Please enter Bank Payout Reference / UTR before recording settlement payout.');
+            action.setRedirectURL(current);
+            return;
+        }
+        var attGr = new GlideRecord('sys_attachment');
+        attGr.addQuery('table_name', 'x_2327324_konnect_settlement');
+        attGr.addQuery('table_sys_id', current.getUniqueValue());
+        attGr.orderByDesc('sys_created_on');
+        attGr.setLimit(1);
+        attGr.query();
+        var screenshotUrl = (current.getValue('payment_screenshot') || '').trim();
+        if (attGr.next()) {
+            screenshotUrl = '/sys_attachment.do?sys_id=' + attGr.getUniqueValue();
+            current.setValue('payment_screenshot', screenshotUrl);
+        } else if (!screenshotUrl) {
+            gs.addErrorMessage('Please attach the UPI transaction screenshot using the Attachments panel before marking as Paid.');
             action.setRedirectURL(current);
             return;
         }

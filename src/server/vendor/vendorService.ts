@@ -297,7 +297,7 @@ export class KonnectFestVendorService {
 
         const baseUrl = gs.getProperty('glide.servlet.uri') || ''
         const normalizedBase = baseUrl && !baseUrl.endsWith('/') ? `${baseUrl}/` : baseUrl
-        const confirmUrl = `${normalizedBase}x_2327324_konnect_participant_portal.do?qr_token=${encodeURIComponent(qrToken)}`
+        const confirmUrl = `${normalizedBase}konnectfest?id=konnectfest_scan&qr_token=${encodeURIComponent(qrToken)}`
 
         return {
             success: true,

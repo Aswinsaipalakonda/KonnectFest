@@ -205,6 +205,12 @@ const HOME_HTML = `
     </button>
   </div>
 
+  <!-- Event Ended Banner -->
+  <div class="kf-alert" ng-if="data.eventEnded" style="background:#fef2f2;color:#991b1b;border:1px solid #fecaca;">
+    <i class="fa fa-calendar-times-o"></i>
+    <span><strong>Event Ended:</strong> {{data.eventName}} has concluded. Wallet top-ups and Scan &amp; Pay are now closed.</span>
+  </div>
+
   <!-- Alert if not linked to a participant record -->
   <div class="kf-alert" ng-if="!data.hasParticipant">
     <i class="fa fa-info-circle"></i>
@@ -230,12 +236,20 @@ const HOME_HTML = `
         <div class="kf-balance-val">₹{{data.availableBalanceFormatted}}</div>
         <div class="kf-balance-lbl">Available Balance</div>
       </div>
-      <div class="kf-actions">
+      <div class="kf-actions" ng-if="!data.eventEnded">
         <a id="kf-topup" href="{{data.topUpUrl}}" class="kf-btn kf-btn-primary">
           <i class="fa fa-plus-circle"></i> Top-up Wallet
         </a>
         <a id="kf-scanpay" href="/konnectfest?id=konnectfest_scan" class="kf-btn kf-btn-outline">
           <i class="fa fa-qrcode"></i> Scan &amp; Pay
+        </a>
+      </div>
+      <div class="kf-actions" ng-if="data.eventEnded">
+        <button type="button" class="kf-btn kf-btn-outline" disabled style="opacity:0.55;cursor:not-allowed;">
+          <i class="fa fa-lock"></i> Event Ended
+        </button>
+        <a href="/konnectfest?id=konnectfest_history" class="kf-btn kf-btn-primary">
+          <i class="fa fa-history"></i> View History
         </a>
       </div>
     </div>
@@ -303,6 +317,23 @@ const HOME_HTML = `
     </div>
     <div class="kf-empty" ng-if="data.recentTx.length === 0">
       No transactions yet. Top up your wallet or scan a vendor QR to get started.
+    </div>
+  </div>
+
+  <!-- Event Ended Popup Modal -->
+  <div class="kf-tour-backdrop" ng-if="data.eventEnded && !c.eventEndedDismissed">
+    <div class="kf-tour-modal" role="dialog" aria-modal="true">
+      <div class="kf-tour-modal-head">
+        <h3><i class="fa fa-calendar-check-o" style="color:#dc2626;"></i> Event Has Ended</h3>
+        <button type="button" class="kf-tour-x" ng-click="c.eventEndedDismissed = true" aria-label="Close">&times;</button>
+      </div>
+      <p class="kf-tour-modal-desc" style="margin-top:12px;">
+        <strong>{{data.eventName}}</strong> has been marked as completed by the organizer. New top-ups and QR payments are closed, while your wallet balance and transaction history remain available.
+      </p>
+      <div class="kf-tour-modal-foot">
+        <a href="/konnectfest?id=konnectfest_history" class="kf-btn kf-btn-outline kf-btn-sm">View History</a>
+        <button type="button" class="kf-btn kf-btn-primary kf-btn-sm" ng-click="c.eventEndedDismissed = true">Got it</button>
+      </div>
     </div>
   </div>
 
@@ -441,6 +472,13 @@ const HOME_SERVER = `
   var pStatus = pGr.getValue('status') || 'active';
   data.participantStatusLabel = pStatus.charAt(0).toUpperCase() + pStatus.slice(1).replace(/_/g, ' ');
   data.eventName = pGr.getDisplayValue('event') || 'KonnectFest 2026';
+  data.eventEnded = false;
+  if (eventId) {
+    var evGr = new GlideRecord('x_2327324_konnect_event');
+    if (evGr.get(eventId) && evGr.getValue('state') === 'completed') {
+      data.eventEnded = true;
+    }
+  }
 
   // Dynamic Event Logo from sys_attachment
   data.eventLogoUrl = '';
@@ -544,7 +582,8 @@ const HOME_CLIENT = `
 function($scope, $timeout) {
   var c = this;
   var tourKey = 'kf_tour_seen_' + ((c.data && c.data.userEmail) || 'participant');
-  c.tourPhase = sessionStorage.getItem(tourKey) ? 'done' : 'welcome'; // 1 time per login session
+  c.eventEndedDismissed = false;
+  c.tourPhase = (c.data && c.data.eventEnded) ? 'done' : (sessionStorage.getItem(tourKey) ? 'done' : 'welcome'); // 1 time per login session
   c.stepIndex = 0;
   c.calloutStyle = {};
   c.refreshing = false;
@@ -644,12 +683,22 @@ const SCAN_HTML = `
     <h2>Scan &amp; Pay</h2>
   </div>
 
-  <div class="kf-card kf-scan-card">
+  <div class="kf-card kf-scan-card" ng-if="data.eventEnded">
+    <div class="kf-alert" style="margin-top:0;">
+      <i class="fa fa-calendar-times-o"></i>
+      <span><strong>Event Ended:</strong> {{data.eventName || 'This event'}} has concluded. QR payments are no longer accepted.</span>
+    </div>
+    <div style="margin-top:14px;">
+      <a href="/konnectfest" class="kf-btn kf-btn-primary">Back to Home</a>
+    </div>
+  </div>
+
+  <div class="kf-card kf-scan-card" ng-if="!data.eventEnded">
     <div class="kf-cam-box" ng-show="!c.tx">
       <video id="kf-cam-video" playsinline autoplay muted class="kf-video" ng-show="c.cameraActive"></video>
       <div class="kf-cam-placeholder" ng-show="!c.cameraActive">
         <i class="fa fa-camera"></i>
-        <p>{{c.cameraMsg || 'Click Start Camera to scan vendor QR code'}}</p>
+        <p>{{c.cameraMsg || 'Allow camera access in your browser to scan the vendor QR code.'}}</p>
       </div>
       <div class="kf-cam-controls">
         <button type="button" class="kf-btn kf-btn-primary" ng-click="c.startCamera()" ng-if="!c.cameraActive">
@@ -658,14 +707,6 @@ const SCAN_HTML = `
         <button type="button" class="kf-btn kf-btn-outline" ng-click="c.stopCamera()" ng-if="c.cameraActive">
           Stop Camera
         </button>
-      </div>
-
-      <div class="kf-manual-box">
-        <label>Or enter QR Token manually:</label>
-        <div class="kf-manual-row">
-          <input type="text" class="form-control" ng-model="c.manualToken" placeholder="Paste QR token..." />
-          <button type="button" class="kf-btn kf-btn-primary" ng-click="c.lookupToken(c.manualToken)">Load</button>
-        </div>
       </div>
     </div>
 
@@ -815,7 +856,7 @@ function($scope, $http, $timeout) {
   c.startCamera = function() {
     c.errorMsg = '';
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      c.cameraMsg = 'Camera API not supported in this browser. Please enter the QR token manually below.';
+      c.cameraMsg = 'Camera API is not supported in this browser or requires HTTPS.';
       return;
     }
     if (!('BarcodeDetector' in window)) {
@@ -839,7 +880,7 @@ function($scope, $http, $timeout) {
       .catch(function(err) {
         $scope.$applyAsync(function() {
           c.cameraActive = false;
-          c.cameraMsg = 'Camera permission denied or unavailable (' + (err && err.message ? err.message : 'no camera') + '). Enter QR token manually below.';
+          c.cameraMsg = 'Camera permission denied or unavailable (' + (err && err.message ? err.message : 'no camera') + '). Please allow camera access in your browser settings and tap Allow Camera & Scan QR.';
         });
       });
   };
@@ -898,11 +939,13 @@ function($scope, $http, $timeout) {
   };
 
   // Auto-request camera access on page open
-  var qm = (window.location.search || '').match(/qr_token=([^&]+)/i);
-  if (qm) {
-    c.lookupToken(decodeURIComponent(qm[1]));
-  } else {
-    $timeout(c.startCamera, 200);
+  if (!(c.data && c.data.eventEnded)) {
+    var qm = (window.location.search || '').match(/qr_token=([^&]+)/i);
+    if (qm) {
+      c.lookupToken(decodeURIComponent(qm[1]));
+    } else {
+      $timeout(c.startCamera, 50);
+    }
   }
 
   $scope.$on('$destroy', c.stopCamera);
@@ -1149,6 +1192,13 @@ const PROFILE_SERVER = `
   pGr.query();
   if (pGr.next()) {
     data.eventName = pGr.getDisplayValue('event') || 'KonnectFest 2026';
+  data.eventEnded = false;
+  if (eventId) {
+    var evGr = new GlideRecord('x_2327324_konnect_event');
+    if (evGr.get(eventId) && evGr.getValue('state') === 'completed') {
+      data.eventEnded = true;
+    }
+  }
     var wGr = new GlideRecord('x_2327324_konnect_wallet');
     wGr.addQuery('participant', pGr.getUniqueValue());
     wGr.orderByDesc('sys_created_on');
@@ -1299,12 +1349,35 @@ async function main() {
         client_script: HOME_CLIENT,
     });
 
+    const EVENT_CHECK_SERVER = `
+(function() {
+  data.eventEnded = false;
+  data.eventName = 'KonnectFest 2026';
+  var userId = gs.getUserID();
+  var pGr = new GlideRecord('x_2327324_konnect_participant');
+  pGr.addQuery('sys_user', userId);
+  pGr.orderByDesc('sys_created_on');
+  pGr.setLimit(1);
+  pGr.query();
+  if (pGr.next()) {
+    data.eventName = pGr.getDisplayValue('event') || 'KonnectFest 2026';
+    var evId = pGr.getValue('event');
+    if (evId) {
+      var evGr = new GlideRecord('x_2327324_konnect_event');
+      if (evGr.get(evId) && evGr.getValue('state') === 'completed') {
+        data.eventEnded = true;
+      }
+    }
+  }
+})();
+`;
+
     const wScanId = await upsert('sp_widget', 'id=konnectfest-scan-pay', {
         name: 'KonnectFest Scan & Pay',
         id: 'konnectfest-scan-pay',
         template: SCAN_HTML,
         css: SCAN_CSS,
-        script: '(function(){})();',
+        script: EVENT_CHECK_SERVER,
         client_script: SCAN_CLIENT,
     });
 
@@ -1329,9 +1402,9 @@ async function main() {
     const wTopupId = await upsert('sp_widget', 'id=konnectfest-topup', {
         name: 'KonnectFest Wallet Top-Up Wrapper',
         id: 'konnectfest-topup',
-        template: '<div class="kf-topup-frame-wrap"><iframe id="kfTopupFrame" src="/x_2327324_konnect_gateway_pay.do?return_url=%2Fkonnectfest" class="kf-topup-frame" scrolling="no" title="KonnectFest Wallet Top-Up"></iframe></div>',
+        template: '<div class="kf-topup-frame-wrap"><div ng-if="data.eventEnded" style="background:#fef2f2;color:#991b1b;border:1px solid #fecaca;padding:18px;border-radius:14px;font-family:sans-serif;"><h3 style="margin:0 0 8px;">Event Has Ended</h3><p style="margin:0 0 12px;">{{data.eventName}} has concluded. Wallet top-ups are no longer available.</p><a href="/konnectfest" style="display:inline-block;background:#0f294d;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600;">Back to Home</a></div><iframe ng-if="!data.eventEnded" id="kfTopupFrame" src="/x_2327324_konnect_gateway_pay.do?return_url=%2Fkonnectfest" class="kf-topup-frame" scrolling="no" title="KonnectFest Wallet Top-Up"></iframe></div>',
         css: '.kf-topup-frame-wrap{max-width:680px;margin:10px auto 32px;padding:0 12px;}.kf-topup-frame{width:100%;min-height:820px;height:820px;border:none;border-radius:16px;overflow:hidden;background:transparent;display:block;}',
-        script: '(function(){})();',
+        script: EVENT_CHECK_SERVER,
         client_script: `function() {
           window.addEventListener('message', function(ev) {
             if (ev && ev.data && ev.data.type === 'kfTopupHeight' && ev.data.height) {

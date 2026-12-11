@@ -33,7 +33,7 @@ export const financerListMenuConfig = UxListMenuConfig({
                     table: 'x_2327324_konnect_purchase_tx',
                     active: true,
                     order: 100,
-                    columns: 'number,transaction_id,event,vendor,participant,item_description,amount,status,confirmed_at',
+                    columns: 'number,transaction_id,event,vendor,participant,item_description,amount,status,sys_created_on,confirmed_at',
                     applicabilities: [{ $id: Now.ID['app_list_fin_tx'], applicability: financerWorkspaceApplicability, active: true, order: 100 }],
                 },
                 {
@@ -90,12 +90,12 @@ export const financerListMenuConfig = UxListMenuConfig({
             lists: [
                 {
                     $id: Now.ID['list_fin_set_queue'],
-                    title: 'Settlement Queue',
+                    title: 'Vendors to Settle',
                     table: 'x_2327324_konnect_settlement',
                     active: true,
                     order: 100,
                     condition: 'statusINdraft,reviewed,approved',
-                    columns: 'number,batch_id,vendor,event,total_credit_amount,adjustments_amount,net_payable_amount,status',
+                    columns: 'number,vendor,event,payout_upi_id,total_credit_amount,net_payable_amount,status',
                     applicabilities: [{ $id: Now.ID['app_list_fin_setq'], applicability: financerWorkspaceApplicability, active: true, order: 100 }],
                 },
                 {
@@ -105,7 +105,7 @@ export const financerListMenuConfig = UxListMenuConfig({
                     active: true,
                     order: 200,
                     condition: 'status=paid',
-                    columns: 'number,batch_id,vendor,event,net_payable_amount,payout_reference,payout_date,status',
+                    columns: 'number,vendor,event,payout_upi_id,net_payable_amount,payout_reference,payout_date,status',
                     applicabilities: [{ $id: Now.ID['app_list_fin_setp'], applicability: financerWorkspaceApplicability, active: true, order: 100 }],
                 },
                 {
@@ -120,12 +120,12 @@ export const financerListMenuConfig = UxListMenuConfig({
                 },
                 {
                     $id: Now.ID['list_fin_vendors_settle'],
-                    title: 'Vendors (Generate Settlement)',
+                    title: 'Vendors & UPI Details',
                     table: 'x_2327324_konnect_vendor',
                     active: true,
                     order: 400,
                     condition: 'statusINactive,approved',
-                    columns: 'number,name,event,category,status',
+                    columns: 'number,name,event,category,upi_id,status',
                     applicabilities: [{ $id: Now.ID['app_list_fin_vend'], applicability: financerWorkspaceApplicability, active: true, order: 100 }],
                 },
             ],

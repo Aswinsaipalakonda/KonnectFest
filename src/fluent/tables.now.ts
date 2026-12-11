@@ -594,8 +594,10 @@ export const x_2327324_konnect_settlement = Table({
             label: 'Reviewed By (Finance)',
             referenceTable: 'sys_user',
         }),
+        payout_upi_id: StringColumn({ label: 'Vendor Payout UPI ID', maxLength: 100 }),
         payout_reference: StringColumn({ label: 'Bank Payout Reference / UTR', maxLength: 100 }),
         payout_date: DateTimeColumn({ label: 'Payout Date' }),
+        payment_screenshot: StringColumn({ label: 'Payment Screenshot / Proof', maxLength: 500 }),
         notes: StringColumn({ label: 'Notes', maxLength: 255 }),
     },
 })
