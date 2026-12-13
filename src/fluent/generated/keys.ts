@@ -1226,6 +1226,7 @@ declare global {
                     par_w_fin_1: {
                         table: 'par_dashboard_widget'
                         id: 'f8d2df41e4ac422dab68e4c174d02796'
+                        deleted: true
                     }
                     par_w_fin_2: {
                         table: 'par_dashboard_widget'
@@ -1246,6 +1247,7 @@ declare global {
                     par_w_fin_6: {
                         table: 'par_dashboard_widget'
                         id: 'b034d06687c74130956ecc577e631370'
+                        deleted: true
                     }
                     par_w_fin_7: {
                         table: 'par_dashboard_widget'
@@ -10564,6 +10566,15 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_documentation'
+                        id: '73055da96e7348c08f092fb81f6c4e46'
+                        key: {
+                            name: 'x_2327324_konnect_settlement'
+                            element: 'payment_proof_image'
+                            language: 'en'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '7351171833774574b1aa023457aeef84'
                         key: {
@@ -17904,6 +17915,14 @@ declare global {
                             name: 'x_495021_konnect_refund_request'
                             element: 'reserved_amount'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'cf9e9b8b7b7f4ba6895d3f3df54a4694'
+                        key: {
+                            name: 'x_2327324_konnect_settlement'
+                            element: 'payment_proof_image'
                         }
                     },
                     {

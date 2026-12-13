@@ -1,19 +1,5 @@
 import { Record } from '@servicenow/sdk/core'
 
-export const w_fin_1 = Record({
-    $id: Now.ID['par_w_fin_1'],
-    table: 'par_dashboard_widget',
-    data: {
-        canvas: 'b2b1dfeacd4641798f0e30588ce6ae8c',
-        component: 'd24d53f60350de7a652caf3188a46ed2',
-        component_props: "{\"applyDateRange\":false,\"bareBorder\":false,\"colorConfig\":{\"type\":\"default\"},\"configVersion\":\"23.0.0-ci-SNAPSHOT\",\"dataSources\":[{\"allowRealTime\":true,\"dataCategories\":[\"trend\",\"group\",\"simple\"],\"filterQuery\":\"entry_type=top_up^status=posted^EQ\",\"id\":\"ds_Gateway_Top_Ups_Count\",\"isDatabaseView\":false,\"preferredVisualizations\":[\"d24d53f60350de7a652caf3188a46ed2\"],\"sourceType\":\"table\",\"tableOrViewName\":\"x_2327324_konnect_wallet_ledger\"}],\"enableDrilldown\":true,\"followFilters\":true,\"headerTitle\":\"Gateway Top-Ups (Count)\",\"metrics\":[{\"aggregateFunction\":\"COUNT\",\"axisId\":\"primary\",\"dataSource\":\"ds_Gateway_Top_Ups_Count\",\"id\":\"m_Gateway_Top_Ups_Count\",\"numberFormat\":{\"customFormat\":false}}],\"showBorder\":true,\"showHeader\":true,\"showHeaderSeparator\":true,\"showZero\":true}",
-        x: 0,
-        y: 0,
-        w: 12,
-        h: 12,
-    },
-})
-
 export const w_fin_2 = Record({
     $id: Now.ID['par_w_fin_2'],
     table: 'par_dashboard_widget',
@@ -64,20 +50,6 @@ export const w_fin_5 = Record({
         component: 'a2b0596cec6b9d49dd1ff9bf76b5084b',
         component_props: "{\"applyDateRange\":false,\"bareBorder\":false,\"colorConfig\":{\"type\":\"default\"},\"configVersion\":\"23.0.0-ci-SNAPSHOT\",\"dataLabelsType\":\"value\",\"dataSources\":[{\"allowRealTime\":true,\"dataCategories\":[\"group\",\"simple\",\"trend\"],\"filterQuery\":\"\",\"id\":\"ds_Settlements_by_Status\",\"isDatabaseView\":false,\"preferredVisualizations\":[\"a2b0596cec6b9d49dd1ff9bf76b5084b\"],\"sourceType\":\"table\",\"tableOrViewName\":\"x_2327324_konnect_settlement\"}],\"enableDrilldown\":true,\"followFilters\":true,\"groupBy\":[{\"groupBy\":[{\"dataSource\":\"ds_Settlements_by_Status\",\"groupByField\":\"status\",\"isChoice\":true,\"isPaBucket\":false,\"isRange\":false}],\"maxNumberOfGroups\":12,\"numberOfGroupsBasedOn\":\"NO_OF_GROUP_BASED_ON_PER_METRIC\",\"showOthers\":true}],\"headerTitle\":\"Settlements by Status\",\"metrics\":[{\"aggregateFunction\":\"COUNT\",\"axisId\":\"primary\",\"dataSource\":\"ds_Settlements_by_Status\",\"id\":\"m_Settlements_by_Status\",\"numberFormat\":{\"customFormat\":false}}],\"showBorder\":true,\"showDataLabels\":true,\"showHeader\":true,\"showHeaderSeparator\":true,\"showRegister\":true,\"showRegisterValue\":true,\"sortBy\":\"value\",\"sortByOrder\":\"desc\"}",
         x: 0,
-        y: 12,
-        w: 24,
-        h: 24,
-    },
-})
-
-export const w_fin_6 = Record({
-    $id: Now.ID['par_w_fin_6'],
-    table: 'par_dashboard_widget',
-    data: {
-        canvas: 'b2b1dfeacd4641798f0e30588ce6ae8c',
-        component: '2b1c080881e05dc63b917044290b233f',
-        component_props: "{\"table\":\"x_2327324_konnect_wallet_ledger\",\"listTitle\":\"Gateway Top-Up Feed\",\"columns\":\"number,wallet,participant,event,amount,status,sys_created_on\",\"fixedQuery\":\"entry_type=top_up\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
-        x: 24,
         y: 12,
         w: 24,
         h: 24,
@@ -254,7 +226,7 @@ export const w_org_9 = Record({
     data: {
         canvas: '7f33a22495944c4d8de3f4f6c3a927d7',
         component: '2b1c080881e05dc63b917044290b233f',
-        component_props: "{\"table\":\"x_2327324_konnect_purchase_tx\",\"listTitle\":\"Recent Transactions\",\"columns\":\"transaction_id,participant,vendor,item_description,amount,status\",\"fixedQuery\":\"\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
+        component_props: "{\"table\":\"x_2327324_konnect_purchase_tx\",\"listTitle\":\"Recent Transactions\",\"columns\":\"transaction_id,participant,vendor,item_description,amount,status,sys_created_on\",\"fixedQuery\":\"status=success^ORDERBYDESCsys_created_on\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
         x: 24,
         y: 36,
         w: 24,
@@ -392,7 +364,7 @@ export const w_ven_9 = Record({
     data: {
         canvas: '3b714256546a4291b452eb47accb6c9a',
         component: '2b1c080881e05dc63b917044290b233f',
-        component_props: "{\"table\":\"x_2327324_konnect_settlement\",\"listTitle\":\"My Event Settlements\",\"columns\":\"number,event,net_payable_amount,payout_upi_id,payout_reference,payment_screenshot,status\",\"fixedQuery\":\"\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
+        component_props: "{\"table\":\"x_2327324_konnect_settlement\",\"listTitle\":\"My Event Settlements\",\"columns\":\"number,event,net_payable_amount,payout_upi_id,payout_reference,payment_proof_image,status\",\"fixedQuery\":\"\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
         x: 24,
         y: 36,
         w: 24,

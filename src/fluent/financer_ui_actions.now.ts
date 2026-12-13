@@ -454,23 +454,30 @@ export const uaFinancerPaySettlement = UiAction({
     workspace: { isConfigurableWorkspace: true, showFormButtonV2: true },
     script: `
         var payoutRef = (current.getValue('payout_reference') || '').trim();
-        if (!payoutRef) {
-            gs.addErrorMessage('Please enter Bank Payout Reference / UTR before recording settlement payout.');
+        if (!/^\\d{12}$/.test(payoutRef)) {
+            gs.addErrorMessage('Bank Payout Reference / UTR must be an exact 12-digit numeric transaction ID (not a UPI ID).');
             action.setRedirectURL(current);
             return;
         }
         var attGr = new GlideRecord('sys_attachment');
-        attGr.addQuery('table_name', 'x_2327324_konnect_settlement');
+        attGr.addQuery('table_name', 'IN', 'x_2327324_konnect_settlement,ZZ_YYx_2327324_konnect_settlement');
         attGr.addQuery('table_sys_id', current.getUniqueValue());
         attGr.orderByDesc('sys_created_on');
         attGr.setLimit(1);
         attGr.query();
         var screenshotUrl = (current.getValue('payment_screenshot') || '').trim();
+        var proofImg = (current.getValue('payment_proof_image') || '').trim();
         if (attGr.next()) {
+            var sizeBytes = parseInt(attGr.getValue('size_bytes') || '0', 10);
+            if (sizeBytes > 5242880) {
+                gs.addErrorMessage('Payment proof screenshot exceeds 5 MB limit. Please upload an image under 5 MB.');
+                action.setRedirectURL(current);
+                return;
+            }
             screenshotUrl = '/sys_attachment.do?sys_id=' + attGr.getUniqueValue();
             current.setValue('payment_screenshot', screenshotUrl);
-        } else if (!screenshotUrl) {
-            gs.addErrorMessage('Please attach the UPI transaction screenshot using the Attachments panel before marking as Paid.');
+        } else if (!proofImg && !screenshotUrl) {
+            gs.addErrorMessage('Please upload the UPI payment proof screenshot (max 5 MB) before marking as Paid.');
             action.setRedirectURL(current);
             return;
         }

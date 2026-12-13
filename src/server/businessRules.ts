@@ -223,25 +223,32 @@ export function guardSettlementMarkPaid(current: GlideRecord, previous: GlideRec
     if (nextStatus !== 'paid' || prevStatus === 'paid') return
 
     const payoutRef = (current.getValue('payout_reference') || '').trim()
-    if (!payoutRef) {
-        gs.addErrorMessage('Please enter Bank Payout Reference / UTR before marking settlement as Paid.')
+    if (!/^\d{12}$/.test(payoutRef)) {
+        gs.addErrorMessage('Bank Payout Reference / UTR must be an exact 12-digit numeric transaction ID (e.g. 412345678901), not a UPI ID.')
         current.setAbortAction(true)
         return
     }
 
     const attGr = new GlideRecord('sys_attachment')
-    attGr.addQuery('table_name', 'x_2327324_konnect_settlement')
+    attGr.addQuery('table_name', 'IN', 'x_2327324_konnect_settlement,ZZ_YYx_2327324_konnect_settlement')
     attGr.addQuery('table_sys_id', current.getUniqueValue())
     attGr.orderByDesc('sys_created_on')
     attGr.setLimit(1)
     attGr.query()
 
     let screenshotUrl = (current.getValue('payment_screenshot') || '').trim()
+    const proofImg = (current.getValue('payment_proof_image') || '').trim()
     if (attGr.next()) {
+        const sizeBytes = parseInt(attGr.getValue('size_bytes') || '0', 10)
+        if (sizeBytes > 5242880) {
+            gs.addErrorMessage('Payment proof screenshot exceeds the 5 MB file size limit. Please upload an image under 5 MB.')
+            current.setAbortAction(true)
+            return
+        }
         screenshotUrl = '/sys_attachment.do?sys_id=' + attGr.getUniqueValue()
         current.setValue('payment_screenshot', screenshotUrl)
-    } else if (!screenshotUrl) {
-        gs.addErrorMessage('Please attach the UPI transaction screenshot using the Attachments panel before marking as Paid.')
+    } else if (!proofImg && !screenshotUrl) {
+        gs.addErrorMessage('Please upload the UPI payment proof screenshot (max 5 MB) before marking as Paid.')
         current.setAbortAction(true)
         return
     }

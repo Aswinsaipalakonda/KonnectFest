@@ -4,6 +4,7 @@ import {
     DecimalColumn,
     DateTimeColumn,
     ReferenceColumn,
+    GenericColumn,
 } from '@servicenow/sdk/core'
 
 /**
@@ -597,7 +598,8 @@ export const x_2327324_konnect_settlement = Table({
         payout_upi_id: StringColumn({ label: 'Vendor Payout UPI ID', maxLength: 100 }),
         payout_reference: StringColumn({ label: 'Bank Payout Reference / UTR', maxLength: 100 }),
         payout_date: DateTimeColumn({ label: 'Payout Date' }),
-        payment_screenshot: StringColumn({ label: 'Payment Screenshot / Proof', maxLength: 500 }),
+        payment_proof_image: GenericColumn({ columnType: 'file_attachment', label: 'Payment Proof Screenshot (Max 5MB)', maxLength: 40 }),
+        payment_screenshot: StringColumn({ label: 'Payment Screenshot URL', maxLength: 500 }),
         notes: StringColumn({ label: 'Notes', maxLength: 255 }),
     },
 })

@@ -49,7 +49,7 @@ export const financerListMenuConfig = UxListMenuConfig({
                     $id: Now.ID['list_fin_all_payments'],
                     title: 'Gateway Top-Up Payments',
                     table: 'x_2327324_konnect_payment',
-                    active: true,
+                    active: false,
                     order: 300,
                     columns: 'number,type,participant,event,requested_amount,verified_amount,payer_upi_id,utr_reference,status,wallet_credit_status,sys_created_on',
                     applicabilities: [{ $id: Now.ID['app_list_fin_allpay'], applicability: financerWorkspaceApplicability, active: true, order: 100 }],
@@ -115,7 +115,7 @@ export const financerListMenuConfig = UxListMenuConfig({
                     active: true,
                     order: 300,
                     condition: 'status=paid',
-                    columns: 'number,vendor,event,payout_upi_id,net_payable_amount,payout_reference,payment_screenshot,payout_date,status',
+                    columns: 'number,vendor,event,payout_upi_id,net_payable_amount,payout_reference,payment_proof_image,payout_date,status',
                     applicabilities: [{ $id: Now.ID['app_list_fin_setp'], applicability: financerWorkspaceApplicability, active: true, order: 100 }],
                 },
                 {
