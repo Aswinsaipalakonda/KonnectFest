@@ -56,6 +56,20 @@ export const w_fin_5 = Record({
     },
 })
 
+export const w_fin_6 = Record({
+    $id: Now.ID['par_w_fin_6'],
+    table: 'par_dashboard_widget',
+    data: {
+        canvas: 'b2b1dfeacd4641798f0e30588ce6ae8c',
+        component: '2b1c080881e05dc63b917044290b233f',
+        component_props: "{\"table\":\"x_2327324_konnect_wallet_ledger\",\"listTitle\":\"Gateway Top-Up Feed\",\"columns\":\"number,wallet,participant,event,amount,status,sys_created_on\",\"fixedQuery\":\"entry_type=top_up\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
+        x: 24,
+        y: 12,
+        w: 24,
+        h: 24,
+    },
+})
+
 export const w_fin_7 = Record({
     $id: Now.ID['par_w_fin_7'],
     table: 'par_dashboard_widget',
