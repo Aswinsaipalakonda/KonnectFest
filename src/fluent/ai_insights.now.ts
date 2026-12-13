@@ -78,11 +78,22 @@ const AI_INSIGHTS_HTML = `<?xml version="1.0" encoding="utf-8" ?>
     </main>
     <script>
       var currentScope = 'organizer';
+      function apiHeaders() {
+        var tok = window.g_ck || '';
+        if (!tok && window.parent) tok = window.parent.g_ck || '';
+        if (!tok && window.top) tok = window.top.g_ck || '';
+        var h = { 'Content-Type': 'application/json', 'Accept': 'application/json' };
+        if (tok) h['X-UserToken'] = tok;
+        return h;
+      }
       function loadScope(scope) {
         currentScope = scope;
         document.getElementById('tabOrg').className = 'tab' + (scope === 'organizer' ? ' active' : '');
         document.getElementById('tabFin').className = 'tab' + (scope === 'financer' ? ' active' : '');
-        fetch('/api/x_2327324_konnect/konnectfest/ai/insights?scope=' + scope, { credentials: 'same-origin' })
+        document.getElementById('naModeBadge').textContent = 'On-Demand';
+        document.getElementById('naBody').textContent = 'Click "Generate Now Assist Brief" to synthesize a 3-point executive summary from live KonnectFest metrics via ServiceNow OneExtend (' + scope + ').';
+        document.getElementById('naMeta').textContent = '';
+        fetch('/api/x_2327324_konnect/konnectfest/ai/insights?scope=' + scope, { credentials: 'same-origin', headers: apiHeaders() })
           .then(function(r) { return r.json(); })
           .then(function(res) {
             var d = res.result || res;
@@ -139,11 +150,16 @@ const AI_INSIGHTS_HTML = `<?xml version="1.0" encoding="utf-8" ?>
         fetch('/api/x_2327324_konnect/konnectfest/ai/now_assist_brief', {
           method: 'POST',
           credentials: 'same-origin',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          headers: apiHeaders(),
           body: JSON.stringify({ scope: currentScope })
         })
           .then(function(r) { return r.json(); })
           .then(function(res) {
+            if (res && res.error && res.error.message) {
+              badgeEl.textContent = 'Error';
+              bodyEl.textContent = 'Now Assist request error: ' + res.error.message;
+              return;
+            }
             var d = res.result || res;
             bodyEl.textContent = d.brief || d.message || 'No brief returned.';
             var isLive = d.mode === 'now_assist';
