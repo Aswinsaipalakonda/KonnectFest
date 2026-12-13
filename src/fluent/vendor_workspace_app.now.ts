@@ -112,7 +112,7 @@ export const vendorListMenuConfig = UxListMenuConfig({
                     table: 'x_2327324_konnect_settlement',
                     active: true,
                     order: 300,
-                    columns: 'number,event,total_credit_amount,net_payable_amount,payout_upi_id,payout_reference,payout_date,status',
+                    columns: 'number,event,total_credit_amount,net_payable_amount,payout_upi_id,payout_reference,payment_screenshot,payout_date,status',
                     applicabilities: [{ $id: Now.ID['app_list_ven_set'], applicability: vendorWorkspaceApplicability, active: true, order: 100 }],
                 },
             ],

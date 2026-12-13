@@ -7,6 +7,8 @@ import {
     guardDuplicateUtr,
     syncSettlementVendorUpi,
     propagateVendorUpiToSettlements,
+    guardSettlementMarkPaid,
+    settleVendorLedgerOnPaid,
 } from '../server/businessRules'
 
 /**
@@ -127,4 +129,34 @@ export const brVendorPropagateUpi = BusinessRule({
     order: 30,
     active: true,
     description: 'Updates payout_upi_id on pending settlements when vendor.upi_id changes',
+})
+
+/**
+ * 9. Validate UTR & Screenshot Proof When Settlement Marked Paid
+ */
+export const brSettlementGuardPaid = BusinessRule({
+    $id: Now.ID['br_settlement_guard_paid'],
+    name: 'KonnectFest_Settlement_GuardPaid',
+    table: 'x_2327324_konnect_settlement',
+    when: 'before',
+    action: ['update'],
+    script: guardSettlementMarkPaid,
+    order: 30,
+    active: true,
+    description: 'Requires UTR and attached payment screenshot when marking settlement Paid',
+})
+
+/**
+ * 10. Settle Linked Vendor Ledger Entries on Paid
+ */
+export const brSettlementSettleLedger = BusinessRule({
+    $id: Now.ID['br_settlement_settle_ledger'],
+    name: 'KonnectFest_Settlement_SettleLedger',
+    table: 'x_2327324_konnect_settlement',
+    when: 'after',
+    action: ['update'],
+    script: settleVendorLedgerOnPaid,
+    order: 40,
+    active: true,
+    description: 'Marks linked vendor_ledger entries settled when settlement becomes Paid',
 })

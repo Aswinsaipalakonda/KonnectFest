@@ -599,6 +599,14 @@ declare global {
                         table: 'sys_script'
                         id: 'd039d7f2d2f64ee097b16e64f7a4df15'
                     }
+                    br_settlement_guard_paid: {
+                        table: 'sys_script'
+                        id: '897a5a37f28648db9ef74e503fa097e1'
+                    }
+                    br_settlement_settle_ledger: {
+                        table: 'sys_script'
+                        id: 'a62ce1fa9fff47f792a912806c336eb0'
+                    }
                     br_settlement_sync_vendor_upi: {
                         table: 'sys_script'
                         id: '7a29f9b82c5b412d8aefd79a402fb648'
@@ -13741,6 +13749,19 @@ declare global {
                         key: {
                             name: 'x_2327324_konnect_purchase_tx'
                             element: 'status'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '9c8687564a8044da9c07ef219389655b'
+                        key: {
+                            sys_security_acl: '15b1a3b686ae4185a1f60bbe50441c5a'
+                            sys_user_role: {
+                                id: '754a6cdbfd7e4ce9b4882601c4b20bd8'
+                                key: {
+                                    name: 'x_2327324_konnect.financer'
+                                }
+                            }
                         }
                     },
                     {

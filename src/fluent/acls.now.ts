@@ -114,8 +114,8 @@ export const aclVendorWrite = Acl({
     type: 'record',
     table: 'x_2327324_konnect_vendor',
     operation: 'write',
-    roles: [roleOrganizerAdmin],
-    description: 'Allow Organizer/Admin to manage vendors',
+    roles: [roleOrganizerAdmin, roleFinancer],
+    description: 'Allow Organizer, Financer, and Admin to manage vendor details and UPI IDs',
 })
 
 // 5. PAYMENT ACLS

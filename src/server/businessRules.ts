@@ -212,3 +212,62 @@ export function propagateVendorUpiToSettlements(current: GlideRecord) {
         }
     }
 }
+
+/**
+ * Validates UTR and screenshot attachment when settlement transitions to Paid,
+ * and populates payment_screenshot, payout_date, and reviewed_by.
+ */
+export function guardSettlementMarkPaid(current: GlideRecord, previous: GlideRecord) {
+    const nextStatus = current.getValue('status')
+    const prevStatus = previous ? previous.getValue('status') : ''
+    if (nextStatus !== 'paid' || prevStatus === 'paid') return
+
+    const payoutRef = (current.getValue('payout_reference') || '').trim()
+    if (!payoutRef) {
+        gs.addErrorMessage('Please enter Bank Payout Reference / UTR before marking settlement as Paid.')
+        current.setAbortAction(true)
+        return
+    }
+
+    const attGr = new GlideRecord('sys_attachment')
+    attGr.addQuery('table_name', 'x_2327324_konnect_settlement')
+    attGr.addQuery('table_sys_id', current.getUniqueValue())
+    attGr.orderByDesc('sys_created_on')
+    attGr.setLimit(1)
+    attGr.query()
+
+    let screenshotUrl = (current.getValue('payment_screenshot') || '').trim()
+    if (attGr.next()) {
+        screenshotUrl = '/sys_attachment.do?sys_id=' + attGr.getUniqueValue()
+        current.setValue('payment_screenshot', screenshotUrl)
+    } else if (!screenshotUrl) {
+        gs.addErrorMessage('Please attach the UPI transaction screenshot using the Attachments panel before marking as Paid.')
+        current.setAbortAction(true)
+        return
+    }
+
+    if (!current.getValue('payout_date')) {
+        current.setValue('payout_date', new GlideDateTime().getValue())
+    }
+    if (!current.getValue('reviewed_by')) {
+        current.setValue('reviewed_by', gs.getUserID())
+    }
+}
+
+/**
+ * Marks linked vendor_ledger entries as settled once settlement is Paid.
+ */
+export function settleVendorLedgerOnPaid(current: GlideRecord, previous: GlideRecord) {
+    const nextStatus = current.getValue('status')
+    const prevStatus = previous ? previous.getValue('status') : ''
+    if (nextStatus !== 'paid' || prevStatus === 'paid') return
+
+    const vlGr = new GlideRecord('x_2327324_konnect_vendor_ledger')
+    vlGr.addQuery('settlement_batch', current.getUniqueValue())
+    vlGr.addQuery('status', '!=', 'settled')
+    vlGr.query()
+    while (vlGr.next()) {
+        vlGr.setValue('status', 'settled')
+        vlGr.update()
+    }
+}

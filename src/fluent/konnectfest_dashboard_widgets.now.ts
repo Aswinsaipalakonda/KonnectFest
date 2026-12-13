@@ -90,7 +90,7 @@ export const w_fin_7 = Record({
     data: {
         canvas: 'b2b1dfeacd4641798f0e30588ce6ae8c',
         component: '2b1c080881e05dc63b917044290b233f',
-        component_props: "{\"table\":\"x_2327324_konnect_settlement\",\"listTitle\":\"Vendors to Settle\",\"columns\":\"number,vendor,event,payout_upi_id,net_payable_amount,status\",\"fixedQuery\":\"statusINdraft,reviewed,approved\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
+        component_props: "{\"table\":\"x_2327324_konnect_settlement\",\"listTitle\":\"Pending Settlements\",\"columns\":\"number,vendor,event,payout_upi_id,net_payable_amount,status\",\"fixedQuery\":\"statusINdraft,reviewed,approved\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
         x: 0,
         y: 36,
         w: 24,
@@ -392,7 +392,7 @@ export const w_ven_9 = Record({
     data: {
         canvas: '3b714256546a4291b452eb47accb6c9a',
         component: '2b1c080881e05dc63b917044290b233f',
-        component_props: "{\"table\":\"x_2327324_konnect_settlement\",\"listTitle\":\"My Event Settlements\",\"columns\":\"number,event,net_payable_amount,payout_upi_id,payout_reference,status\",\"fixedQuery\":\"\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
+        component_props: "{\"table\":\"x_2327324_konnect_settlement\",\"listTitle\":\"My Event Settlements\",\"columns\":\"number,event,net_payable_amount,payout_upi_id,payout_reference,payment_screenshot,status\",\"fixedQuery\":\"\",\"hideTitle\":false,\"hideHeader\":false,\"hideRefreshButton\":false,\"hideRowCount\":false,\"hideEmptyStateImage\":false}",
         x: 24,
         y: 36,
         w: 24,
