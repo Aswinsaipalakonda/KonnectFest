@@ -513,7 +513,7 @@ export const konnectfestApi = RestApi({
         {
             $id: Now.ID['route_ai_now_assist_brief'],
             name: 'NowAssistCommerceBrief',
-            method: 'POST',
+            method: 'GET',
             path: '/ai/now_assist_brief',
             active: true,
             authentication: false,

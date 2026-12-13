@@ -148,11 +148,10 @@ const AI_INSIGHTS_HTML = `<?xml version="1.0" encoding="utf-8" ?>
         btn.textContent = 'Generating...';
         bodyEl.textContent = 'Calling ServiceNow Now Assist (OneExtend) for ' + currentScope + ' insights...';
         metaEl.textContent = '';
-        fetch('/api/x_2327324_konnect/konnectfest/ai/now_assist_brief', {
-          method: 'POST',
+        fetch('/api/x_2327324_konnect/konnectfest/ai/now_assist_brief?scope=' + encodeURIComponent(currentScope), {
+          method: 'GET',
           credentials: 'same-origin',
-          headers: apiHeaders(),
-          body: JSON.stringify({ scope: currentScope })
+          headers: { 'Accept': 'application/json' }
         })
           .then(function(r) { return r.json(); })
           .then(function(res) {
