@@ -316,8 +316,11 @@ export class KonnectFestWalletService {
         }
 
         const evCheckGr = new GlideRecord('x_2327324_konnect_event')
-        if (evCheckGr.get(eventSysId) && evCheckGr.getValue('state') === 'completed') {
-            return { success: false, message: 'This event has ended. Purchases are closed.' }
+        if (evCheckGr.get(eventSysId)) {
+            const evSt = (evCheckGr.getValue('state') || '').toLowerCase()
+            if (evSt === 'completed' || evSt === 'closed') {
+                return { success: false, message: 'This event has ended/closed. Purchases are no longer accepted.' }
+            }
         }
 
         const walletStatus = walletGr.getValue('status')

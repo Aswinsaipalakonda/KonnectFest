@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KonnectFest — 10-Minute Video Storyboard &amp; 10s Google Flow Prompts</title>
+  <style>
+    :root {
+      --navy: #032d42;
+      --navy-dark: #021f2e;
+      --green: #62d84e;
+      --green-dark: #16a34a;
+      --bg: #f4f7f9;
+      --card: #ffffff;
+      --border: #dce4eb;
+      --text: #102a43;
+      --muted: #52667a;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #92400e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      color: #fff;
+      padding: 28px 20px;
+      border-bottom: 4px solid var(--green);
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    h1 { margin: 0 0 6px; font-size: 26px; font-weight: 800; }
+    .subtitle { margin: 0; color: #cbd5e1; font-size: 14px; }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 8px rgba(3,45,66,0.04);
+    }
+    .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat-val { font-size: 20px; font-weight: 800; color: var(--navy); margin-top: 4px; }
+    .alert-box {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 24px;
+      align-items: center;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 28px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-flow { background: #dcfce7; color: #166534; }
+    .badge-demo { background: #dbeafe; color: #1e40af; }
+    .badge-slide { background: #f3e8ff; color: #6b21a8; }
+    .badge-time { background: #e2e8f0; color: #0f172a; }
+    .bible-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .char-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .char-name { font-weight: 800; font-size: 16px; color: var(--navy); }
+    .char-role { font-size: 12px; font-weight: 700; color: var(--green-dark); margin: 2px 0 8px; }
+    .char-desc { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+    .ref-pill {
+      display: inline-block;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--navy);
+    }
+    .scene-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(3,45,66,0.04);
+    }
+    .scene-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eef2f6;
+    }
+    .scene-title { font-size: 16px; font-weight: 800; color: var(--navy); margin: 0; }
+    .scene-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .vo-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--navy);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+    .vo-label { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--navy); letter-spacing: 0.5px; margin-bottom: 4px; }
+    .prompt-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      position: relative;
+    }
+    .prompt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .prompt-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--green); letter-spacing: 0.5px; }
+    .copy-btn {
+      background: var(--green);
+      color: #032d42;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .copy-btn:hover { opacity: 0.9; }
+    .prompt-text { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; white-space: pre-wrap; color: #f8fafc; }
+    .demo-steps { margin: 8px 0 0 18px; padding: 0; font-size: 13.5px; color: var(--muted); }
+    .demo-steps li { margin-bottom: 4px; }
+    .hidden { display: none !important; }
+    footer { text-align: center; padding: 28px 16px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>KonnectFest — Complete Video Storyboard &amp; 10s Google Flow Clips</h1>
+      <p class="subtitle">SNU HackNow India Submission • Total Runtime: 9m 40s (16 × 10s Google Flow Clips + 6m 50s Live ServiceNow Demo)</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">Total Runtime</div>
+        <div class="stat-val">9m 40s / 10m</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Google Flow Clips</div>
+        <div class="stat-val">16 Clips (10s each)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Live App Demo</div>
+        <div class="stat-val">6m 50s (~71%)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Deadlines</div>
+        <div class="stat-val">Dec 15 / Dec 17</div>
+      </div>
+    </div>
+
+    <div class="alert-box">
+      <strong>Team Action Plan:</strong> Instance deactivates on <strong>Dec 15, 2026</strong> — record Act 3 (Live ServiceNow Demo) first! Upload final edited video (≤ 10 min) to Google Drive (<em>Anyone with link</em>) and submit before <strong>Dec 17, 2026, 5:00 PM IST</strong>.
+    </div>
+
+    <h2 class="section-title">Team Character &amp; Reference Image Bible</h2>
+    <div class="bible-grid">
+      <div class="char-card">
+        <div class="char-name">Sagarika (Female)</div>
+        <div class="char-role">Event Organizer</div>
+        <p class="char-desc">Long dark side braid, small bindi, gold earrings, dark emerald-green floral-embroidered Anarkali kurta &amp; dupatta, cream juttis.</p>
+        <span class="ref-pill">sagaa.jpeg</span>
+      </div>
+      <div class="char-card">
+        <div class="char-name">Keerthi (Female)</div>
+        <div class="char-role">Festival Participant</div>
+        <p class="char-desc">Long wavy dark hair half-tied back, silver jhumkas, bright turquoise floral-printed Anarkali kurta &amp; dupatta, cream juttis.</p>
+        <span class="ref-pill">keerthi.jpeg</span>
+      </div>
+      <div class="char-card">
+        <div class="char-name">Thanu (Female)</div>
+        <div class="char-role">Financer</div>
+        <p class="char-desc">Hair tied up neatly, small bindi, gold jhumkas, bright orange-and-gold patterned Anarkali kurta &amp; dupatta, cream juttis (no glasses).</p>
+        <span class="ref-pill">thanuu.jpeg</span>
+      </div>
+      <div class="char-card">
+        <div class="char-name">Santosh (Male)</div>
+        <div class="char-role">Food Stall Vendor</div>
+        <p class="char-desc">Tousled wavy dark hair, light beard, crimson-red collared sweatshirt with cream collar/cuffs, khaki cargo pants, black smartwatch, white sneakers.</p>
+        <span class="ref-pill">santosh.jpeg</span>
+      </div>
+      <div class="char-card">
+        <div class="char-name">Aswin (Male)</div>
+        <div class="char-role">Toy &amp; Badge Vendor</div>
+        <p class="char-desc">Neatly styled dark hair, thin mustache, beige button-down shirt with rolled sleeves, cream trousers, white sneakers.</p>
+        <span class="ref-pill">aswin.jpeg</span>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <strong style="font-size:14px;">Filter View:</strong>
+      <button class="filter-btn active" onclick="filterCards('all', this)">All Scenes (22)</button>
+      <button class="filter-btn" onclick="filterCards('flow', this)">10s Google Flow Clips Only (16)</button>
+      <button class="filter-btn" onclick="filterCards('demo', this)">Live App Demo Roadmap (5)</button>
+    </div>
+
+    <!-- ACT 1 -->
+    <h2 class="section-title act-header" data-act="1">Act 1: The Fest Chaos — Opening 10s Cartoon Clips (0:00 – 1:30)</h2>
+
+    <div class="scene-card" data-type="flow">
+      <div class="scene-head">
+        <h3 class="scene-title">Clip 1.1 — Campus Fest Rush &amp; Coupon Chaos (Sagarika)</h3>
+        <div class="scene-tags">
+          <span class="badge badge-time">0:00 – 0:10 (10s)</span>
+          <span class="badge badge-flow">Google Flow</span>
+          <span class="ref-pill">Ref: sagaa.jpeg</span>
+        </div>
+      </div>
+      <div class="vo-box">
+        <div class="vo-label">Voiceover (~24 words • 10s)</div>
+        "Every college festival begins with huge excitement and energy—until money enters the picture. Meet Sagarika, our fest organizer, already buried in paper chaos."
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Google Flow Prompt (10s)</span>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <p class="prompt-text">Clean 2D anime-inspired cartoon animation, 16:9, 10 seconds, matching the character in the reference image. On a crowded colorful Indian college campus festival ground, Sagarika (wearing her dark emerald-green floral-embroidered Anarkali kurta and dupatta, long side braid) holds a clipboard while stacks of paper coupon booklets blow in the wind around her. Warm afternoon sunlight, smooth camera push-in, expressive overwhelmed reaction.</p>
+      </div>
+    </div>
+
+    <div class="scene-card" data-type="flow">
+      <div class="scene-head">
+        <h3 class="scene-title">Clip 1.2 — Organizer Overwhelmed by Cash &amp; Stalls (Sagarika)</h3>
+        <div class="scene-tags">
+          <span class="badge badge-time">0:10 – 0:20 (10s)</span>
+          <span class="badge badge-flow">Google Flow</span>
+          <span class="ref-pill">Ref: sagaa.jpeg</span>
+        </div>
+      </div>
+      <div class="vo-box">
+        <div class="vo-label">Voiceover (~24 words • 10s)</div>
+        "Managing thousands of students, coordinating dozens of independent stalls, and tracking bundles of printed paper coupons turns into pure confusion well before noon."
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Google Flow Prompt (10s)</span>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <p class="prompt-text">Clean 2D anime-inspired cartoon animation, 16:9, 10 seconds, matching the character in the reference image. Sagarika (dark emerald-green floral Anarkali kurta and dupatta, long side braid) stands at a busy campus fest registration desk surrounded by impatient students waving cash notes and paper coupon sheets, shaking her head in stress as papers pile up.</p>
+      </div>
+    </div>
+
+    <div class="scene-card" data-type="flow">
+      <div class="scene-head">
+        <h3 class="scene-title">Clip 1.3 — Long Food Queue &amp; Crumpled Coupons (Keerthi)</h3>
+        <div class="scene-tags">
+          <span class="badge badge-time">0:20 – 0:30 (10s)</span>
+          <span class="badge badge-flow">Google Flow</span>
+          <span class="ref-pill">Ref: keerthi.jpeg</span>
+        </div>
+      </div>
+      <div class="vo-box">
+        <div class="vo-label">Voiceover (~24 words • 10s)</div>
+        "For participants like Keerthi, half the festival is wasted standing in slow-moving lines—hunting for exact cash change and guarding torn, easily lost paper coupons."
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Google Flow Prompt (10s)</span>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <p class="prompt-text">Clean 2D anime-inspired cartoon animation, 16:9, 10 seconds, matching the character in the reference image. At a packed college fest food stall, Keerthi (wearing her bright turquoise floral Anarkali kurta and dupatta, long wavy hair) stands annoyed in a long snaking queue, looking down at crumpled paper coupons in her hand as the crowd shifts impatiently.</p>
+      </div>
+    </div>
+
+    <div class="scene-card" data-type="flow">
+      <div class="scene-head">
+        <h3 class="scene-title">Clip 1.4 — Failed UPI Spinner on Weak Campus Wi-Fi (Keerthi)</h3>
+        <div class="scene-tags">
+          <span class="badge badge-time">0:30 – 0:40 (10s)</span>
+          <span class="badge badge-flow">Google Flow</span>
+          <span class="ref-pill">Ref: keerthi.jpeg</span>
+        </div>
+      </div>
+      <div class="vo-box">
+        <div class="vo-label">Voiceover (~24 words • 10s)</div>
+        "And when she tries paying digitally, she's stuck staring at failed UPI loading spinners the moment crowded campus Wi-Fi or mobile data drops."
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Google Flow Prompt (10s)</span>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <p class="prompt-text">Clean 2D anime-inspired cartoon animation, 16:9, 10 seconds, matching the character in the reference image. Close-up medium shot of Keerthi (turquoise floral Anarkali kurta and dupatta) holding her smartphone showing a red payment failed and spinning loading icon, sighing in frustration as noisy fest stalls blur in the background.</p>
+      </div>
+    </div>
+
+    <div class="scene-card" data-type="flow">
+      <div class="scene-head">
+        <h3 class="scene-title">Clip 1.5 — Food Stall Manual Billing Bottleneck (Santosh)</h3>
+        <div class="scene-tags">
+          <span class="badge badge-time">0:40 – 0:50 (10s)</span>
+          <span class="badge badge-flow">Google Flow</span>
+          <span class="ref-pill">Ref: santosh.jpeg</span>
+        </div>
+      </div>
+      <div class="vo-box">
+        <div class="vo-label">Voiceover (~23 words • 10s)</div>
+        "Meanwhile, food stall owner Santosh is drowning in handwritten order slips, shouting out orders with zero live tracking or automated billing speed."
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Google Flow Prompt (10s)</span>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <p class="prompt-text">Clean 2D anime-inspired cartoon animation, 16:9, 10 seconds, matching the character in the reference image. Behind a busy campus food stall counter, Santosh (wearing his crimson-red collared sweatshirt with cream cuffs, khaki cargo pants, black smartwatch) frantically juggles snack trays while trying to read messy handwritten paper order chits as students crowd the counter.</p>
+      </div>
+    </div>
+
+    <div class="scene-card" data-type="flow">
+      <div class="scene-head">
+        <h3 class="scene-title">Clip 1.6 — Toy &amp; Badge Stall Cash Confusion (Aswin)</h3>
+        <div class="scene-tags">
+          <span class="badge badge-time">0:50 – 1:00 (10s)</span>
+          <span class="badge badge-flow">Google Flow</span>
+          <span class="ref-pill">Ref: aswin.jpeg</span>
+        </div>
+      </div>
+      <div class="vo-box">
+        <div class="vo-label">Voiceover (~24 words • 10s)</div>
+        "Over at the toy and badge stall, Aswin juggles loose cash and paper chits with no clarity on inventory or total stall earnings."
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Google Flow Prompt (10s)</span>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <p class="prompt-text">Clean 2D anime-inspired cartoon animation, 16:9, 10 seconds, matching the character in the reference image. Behind a colorful college fest toy and badge stall, Aswin (wearing his beige button-down shirt with rolled sleeves and cream trousers) holds a handful of crumpled cash notes and paper chits, looking confused while counting on a notepad.</p>
+      </div>
+    </div>
+
+    <div class="scene-card" data-type="flow">
+      <div class="scene-head">
+        <h3 class="scene-title">Clip 1.7 — Late-Night Receipt Mountain (Thanu)</h3>
+        <div class="scene-tags">
+          <span class="badge badge-time">1:00 – 1:10 (10s)</span>
+          <span class="badge badge-flow">Google Flow</span>
+          <span class="ref-pill">Ref: thanuu.jpeg</span>
+        </div>
+      </div>
+      <div class="vo-box">
+        <div class="vo-label">Voiceover (~23 words • 10s)</div>
+        "And when the festival lights go down, Thanu, our financer, faces the most exhausting job of all—sorting through mountains of paper receipts."
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Google Flow Prompt (10s)</span>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <p class="prompt-text">Clean 2D anime-inspired cartoon animation, 16:9, 10 seconds, matching the character in the reference image. Late evening under warm desk lamp light, Thanu (wearing her bright orange-and-gold patterned Anarkali kurta and dupatta, hair tied up, no glasses) sits at a table buried under tall stacks of paper receipts and crumpled bills, looking exhausted.</p>
+      </div>
+    </div>
+
+    <div class="scene-card" data-type="flow">
+      <div class="scene-head">
+        <h3 class="scene-title">Clip 1.8 — Manual Reconciliation &amp; Missing Proofs (Thanu)</h3>
+        <div class="scene-tags">
+          <span class="badge badge-time">1:10 – 1:20 (10s)</span>
+          <span class="badge badge-flow">Google Flow</span>
+          <span class="ref-pill">Ref: thanuu.jpeg</span>
+        </div>
+      </div>
+      <div class="vo-box">
+        <div class="vo-label">Voiceover (~23 words • 10s)</div>
+        "Manually reconciling hundreds of transactions across every stall, chasing vendor UPI IDs, and resolving disputes over missing payout records and unverified proofs."
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Google Flow Prompt (10s)</span>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <p class="prompt-text">Clean 2D anime-inspired cartoon animation, 16:9, 10 seconds, matching the character in the reference image. Close-up of Thanu (orange-and-gold patterned Anarkali kurta, hair tied up, no glasses) rubbing her forehead while comparing messy handwritten tally sheets against a red error spreadsheet on her laptop.</p>
+      </div>
+    </div>
+
+    <div class="scene-card" data-type="flow">
+      <div class="scene-head">
+        <h3 class="scene-title">Clip 1.9 — Digital Transformation Ripple</h3>
+        <div class="scene-tags">
+          <span class="badge badge-time">1:20 – 1:30 (10s)</span>
+          <span class="badge badge-flow">Google Flow</span>
+          <span class="ref-pill">No Ref Needed</span>
+        </div>
+      </div>
+      <div class="vo-box">
+        <div class="vo-label">Voiceover (~22 words • 10s)</div>
+        "What if one unified ServiceNow platform could eliminate cash handling, paper coupons, and late-night manual reconciliation—for every single role at once?"
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Google Flow Prompt (10s)</span>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <p class="prompt-text">Clean 2D anime-inspired cartoon animation, 16:9, 10 seconds. Dramatic wide pull-back shot over the Indian college festival ground as a glowing emerald-green and deep-navy digital energy wave sweeps across the campus, dissolving floating paper coupons and cash into sleek glowing QR codes and clean digital wallets.</p>
+      </div>
+    </div>
+
+    <!-- ACT 2 -->
+    <h2 class="section-title act-header" data-act="2">Act 2: Meet KonnectFest — Solution &amp; Architecture (1:30 – 2:00)</h2>
+
+    <div class="scene-card" data-type="flow">
+      <div class="scene-head">
+        <h3 class="scene-title">Clip 2.1 — KonnectFest App Reveal</h3>
+        <div class="scene-tags">
+          <span class="badge badge-time">1:30 – 1:40 (10s)</span>
+          <span class="badge badge-flow">Google Flow</span>
+          <span class="ref-pill">No Ref Needed</span>
+        </div>
+      </div>
+      <div class="vo-box">
+        <div class="vo-label">Voiceover (~22 words • 10s)</div>
+        "Introducing KonnectFest—a cashless, QR-powered event commerce, live digital wallet, and automated vendor settlement platform built natively on the Now Platform."
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Google Flow Prompt (10s)</span>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <p class="prompt-text">Clean 2D anime-inspired tech animation, 16:9, 10 seconds. A glowing smartphone rises smoothly in the center displaying a sleek dark-navy and emerald-green digital wallet and QR scanner UI, surrounded by four floating glowing role badges labeled Organizer, Participant, Vendor, and Financer against a clean campus fest backdrop.</p>
+      </div>
+    </div>
+
+    <div class="scene-card" data-type="flow">
+      <div class="scene-head">
+        <h3 class="scene-title">Clip 2.2 — Four Personas Connected</h3>
+        <div class="scene-tags">
+          <span class="badge badge-time">1:40 – 1:50 (10s)</span>
+          <span class="badge badge-flow">Google Flow</span>
+          <span class="ref-pill">Optional: All 5 Refs</span>
+        </div>
+      </div>
+      <div class="vo-box">
+        <div class="vo-label">Voiceover (~23 words • 10s)</div>
+        "Instead of forcing everyone into one generic screen, KonnectFest gives Sagarika, Keerthi, Santosh, Aswin, and Thanu their own purpose-built, role-isolated experience."
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Google Flow Prompt (10s)</span>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <p class="prompt-text">Clean 2D anime-inspired cartoon animation, 16:9, 10 seconds. Dynamic four-panel split screen connected by glowing emerald-green data lines: Organizer Sagarika on a dashboard, Participant Keerthi with a mobile wallet, Vendors Santosh and Aswin at clean digital stalls, and Financer Thanu reviewing a clean settlement screen, all smiling with confidence.</p>
+      </div>
+    </div>
+
+    <div class="scene-card" data-type="demo">
+      <div class="scene-head">
+        <h3 class="scene-title">Slide 2.3 — Architecture &amp; End-to-End Flowchart</h3>
+        <div class="scene-tags">
+          <span class="badge badge-time">1:50 – 2:00 (10s)</span>
+          <span class="badge badge-slide">Architecture Slide</span>
+        </div>
+      </div>
+      <div class="vo-box">
+        <div class="vo-label">Voiceover (~25 words • 10s)</div>
+        "Configurable Workspaces for Sagarika and Thanu, a dedicated POS for Santosh and Aswin, and a mobile Service Portal for Keerthi—all backed by atomic ledgers."
+      </div>
+      <ul class="demo-steps">
+        <li>Show a clean static slide of your KonnectFest 4-Role Architecture / Mermaid Flowchart while speaking.</li>
+      </ul>
+    </div>
+
+    <!-- ACT 3 -->
+    <h2 class="section-title act-header" data-act="3">Act 3: Live Application Demo Roadmap (2:00 – 8:50 | 6m 50s)</h2>
+
+    <div class="scene-card" data-type="demo">
+      <div class="scene-head">
+        <h3 class="scene-title">Scene 3.1 — Organizer Setup &amp; Email Onboarding (Sagarika)</h3>
+        <div class="scene-tags">
+          <span class="badge badge-time">2:00 – 3:15 (1m 15s)</span>
+          <span class="badge badge-demo">Live Screen Recording</span>
+        </div>
+      </div>
+      <div class="vo-box">
+        <div class="vo-label">Voiceover (~155 words • 1m 15s)</div>
+        "Let's walk through the live ServiceNow application from start to finish. First, Sagarika, our organizer, logs into her dedicated Organizer Workspace. Notice the read-only KPI dashboard—giving her live visibility into total events, active vendors, registered participants, and overall revenue, with edit permissions locked down for governance.<br><br>
+        She opens the KonnectFest 2026 event record, where the event logo, dates, and organizer UPI ID are configured. Next, she navigates to the Vendors and Participants lists, where Santosh's food stall, Aswin's toy store, and participant Keerthi are bulk-imported via CSV. Each row automatically provisions a ServiceNow user account, assigns the right scoped role, creates a digital wallet, and tracks email delivery status.<br><br>
+        With one click on Send Emails—or Resend Email for any individual record—KonnectFest dispatches a styled SMTP onboarding email containing temporary login credentials and a direct link to each user's portal or workspace."
+      </div>
+      <ul class="demo-steps">
+        <li>Log in as <strong>Sagarika</strong> → <code>/x/2327324/konnectfest-organizer</code>.</li>
+        <li>Show read-only KPI dashboard &amp; open <strong>KonnectFest 2026</strong> event record (logo, dates, organizer UPI ID).</li>
+        <li>Open <strong>Vendors</strong> &amp; <strong>Participants</strong> lists → show Email Status column &amp; <strong>Send Emails / Resend Email</strong> buttons → flash sample SMTP email.</li>
+      </ul>
+    </div>
+
+    <div class="scene-card" data-type="demo">
+      <div class="scene-head">
+        <h3 class="scene-title">Scene 3.2 — Mobile Service Portal &amp; Wallet Top-Up (Keerthi)</h3>
+        <div class="scene-tags">
+          <span class="badge badge-time">3:15 – 4:30 (1m 15s)</span>
+          <span class="badge badge-demo">Live Screen Recording</span>
+        </div>
+      </div>
+      <div class="vo-box">
+        <div class="vo-label">Voiceover (~150 words • 1m 15s)</div>
+        "Now let's switch to Keerthi, our festival participant. Because students aren't enterprise ServiceNow users, we built a clean, mobile-first Service Portal instead of a complex workspace. When Keerthi clicks the link in her welcome email, she lands directly on KonnectFest Home.<br><br>
+        On her first visit, a one-time guided tour walks her through the key actions. Right at the top, she sees the event logo, her live Available Balance, her unique Wallet ID with a one-tap Copy button, and a clean bottom navigation bar for Home, Scan &amp; Pay, Top-Up, History, and Profile.<br><br>
+        She taps Top-up Wallet, enters ₹300 on the integrated payment gateway, completes the top-up, and returns to Home—where her balance and wallet ledger update in real time. She can also update her password anytime from the Profile tab."
+      </div>
+      <ul class="demo-steps">
+        <li>Open <code>/konnectfest</code> as <strong>Keerthi</strong> in mobile viewport (<code>390x844</code>).</li>
+        <li>Show Home card (Event Logo, Available Balance, Wallet ID + Copy, bottom mobile menu).</li>
+        <li>Tap <strong>Top-up Wallet</strong> → pay ₹300 → return to Home and show updated balance + briefly show <strong>Profile</strong> &amp; <strong>History</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="scene-card" data-type="demo">
+      <div class="scene-head">
+        <h3 class="scene-title">Scene 3.3 — Vendor POS, QR Generation &amp; Live Scan &amp; Pay (Santosh, Aswin &amp; Keerthi)</h3>
+        <div class="scene-tags">
+          <span class="badge badge-time">4:30 – 6:25 (1m 55s)</span>
+          <span class="badge badge-demo">Live Screen Recording</span>
+        </div>
+      </div>
+      <div class="vo-box">
+        <div class="vo-label">Voiceover (~230 words • 1m 55s)</div>
+        "Now let's watch a live stall purchase in action. Santosh logs into his Vendor Workspace and launches his dedicated Vendor POS. Under Manage Selling Items, he can add, edit, or remove menu items in seconds, and every change syncs directly with his workspace catalog.<br><br>
+        Switching to POS Billing, Santosh selects Keerthi's food items, verifies the cart total, and clicks Generate QR. ServiceNow immediately creates a pending transaction with a strict 120-second countdown timer and encodes a direct Scan &amp; Pay URL inside the QR code.<br><br>
+        On Keerthi's mobile portal, she taps Scan &amp; Pay. Notice that the browser automatically prompts for camera access—no manual QR token typing needed. She scans Santosh's QR, reviews the vendor name, items, and amount, and taps Confirm &amp; Pay.<br><br>
+        Behind the scenes, ServiceNow validates that the event is active, the QR hasn't expired, and her wallet has sufficient balance. It atomically deducts her wallet, records a digital coupon receipt, and flips Santosh's POS screen to CONFIRMED—displaying 'Paid by Keerthi'.<br><br>
+        We see the exact same seamless flow at Aswin's toy and badge store. Back in the Vendor Workspace, Recent Transactions, Completed Sales, and Expired &amp; Rejected lists all show Keerthi's name and accurate IST timestamps."
+      </div>
+      <ul class="demo-steps">
+        <li>Open <strong>Santosh's</strong> Vendor Workspace (<code>/x/2327324/konnectfest-vendor</code>) → launch <strong>POS</strong> (<code>x_2327324_konnect_vendor_pos.do</code>).</li>
+        <li>Show <strong>Manage Selling Items</strong>, switch to <strong>POS Billing</strong>, select items, click <strong>Generate QR (Valid 120s)</strong>.</li>
+        <li>On <strong>Keerthi's</strong> phone, tap <strong>Scan &amp; Pay</strong> (show camera prompt) → scan/confirm → show <strong>CONFIRMED (Paid by Keerthi)</strong> on Santosh's POS.</li>
+        <li>Show a quick sale at <strong>Aswin's</strong> toy store, then show Vendor Workspace lists with Keerthi's name &amp; IST timestamps.</li>
+      </ul>
+    </div>
+
+    <div class="scene-card" data-type="demo">
+      <div class="scene-head">
+        <h3 class="scene-title">Scene 3.4 — Auto-Aggregated Settlements &amp; UPI Screenshot Proof (Thanu &amp; Santosh)</h3>
+        <div class="scene-tags">
+          <span class="badge badge-time">6:25 – 8:05 (1m 40s)</span>
+          <span class="badge badge-demo">Live Screen Recording</span>
+        </div>
+      </div>
+      <div class="vo-box">
+        <div class="vo-label">Voiceover (~195 words • 1m 40s)</div>
+        "Now let's see how KonnectFest solves end-of-day financial reconciliation. In Santosh's Vendor Workspace under My Event Settlements, he doesn't see dozens of confusing individual rows. Instead, every confirmed purchase automatically aggregates into one cumulative settlement for KonnectFest 2026—showing his total net payable amount and his registered UPI ID.<br><br>
+        Next, Thanu, our financer, logs into her Financer Workspace. She can audit every Purchase Transaction, Gateway Top-Up, and Unsettled Vendor Credit in real time. Under Vendors to Settle, she sees every vendor needing payout in one clean list along with their Payout UPI ID.<br><br>
+        Thanu transfers the aggregated amount to Santosh's UPI ID, opens his settlement record, enters the Bank Payout Reference UTR, attaches the UPI transaction screenshot directly on the record, and clicks Record Payout (Mark Paid).<br><br>
+        ServiceNow verifies that both the UTR and screenshot proof are present, marks the settlement Paid with an IST timestamp, and marks all linked vendor ledger entries as Settled. Refreshing Santosh's workspace, he immediately sees the Paid status, UTR, and uploaded screenshot proof."
+      </div>
+      <ul class="demo-steps">
+        <li>In <strong>Santosh's</strong> workspace, open <strong>My Event Settlements</strong> → show cumulative event amount &amp; UPI ID.</li>
+        <li>Log in as <strong>Thanu</strong> (<code>/x/2327324/konnectfest-financer</code>) → show <strong>Purchase Transactions</strong> &amp; <strong>Vendors to Settle</strong>.</li>
+        <li>Open Santosh's settlement → enter <strong>UTR</strong>, attach <strong>UPI Transaction Screenshot</strong>, click <strong>Record Payout (Mark Paid)</strong>.</li>
+        <li>Refresh Santosh's <strong>My Event Settlements</strong> → show <strong>Paid</strong> status, UTR, and linked screenshot proof.</li>
+      </ul>
+    </div>
+
+    <div class="scene-card" data-type="demo">
+      <div class="scene-head">
+        <h3 class="scene-title">Scene 3.5 — Organizer Event Closure &amp; Portal Lock (Sagarika &amp; Keerthi)</h3>
+        <div class="scene-tags">
+          <span class="badge badge-time">8:05 – 8:50 (45s)</span>
+          <span class="badge badge-demo">Live Screen Recording</span>
+        </div>
+      </div>
+      <div class="vo-box">
+        <div class="vo-label">Voiceover (~95 words • 45s)</div>
+        "Finally, when the festival wraps up, Sagarika returns to her Organizer Workspace and updates KonnectFest 2026's state to Completed.<br><br>
+        The moment she saves, KonnectFest enforces event closure across the entire platform. When Keerthi refreshes her Service Portal, she is greeted with a clear 'Event Has Ended' popup modal and top banner. Both Top-up Wallet and Scan &amp; Pay are locked—preventing any accidental post-event transactions—while her full transaction and top-up history remains available for complete transparency."
+      </div>
+      <ul class="demo-steps">
+        <li>In <strong>Sagarika's</strong> Organizer Workspace, change <code>KonnectFest 2026</code> state to <strong>Completed</strong> and save.</li>
+        <li>Refresh <strong>Keerthi's</strong> Service Portal → show the <strong>Event Has Ended</strong> popup modal + banner and disabled Top-Up / Scan &amp; Pay buttons.</li>
+      </ul>
+    </div>
+
+    <!-- ACT 4 -->
+    <h2 class="section-title act-header" data-act="4">Act 4: Problem Solved — Ending 10s Cartoon Clips (8:50 – 9:40)</h2>
+
+    <div class="scene-card" data-type="flow">
+      <div class="scene-head">
+        <h3 class="scene-title">Clip 4.1 — Keerthi Pays in Seconds, Zero Queues</h3>
+        <div class="scene-tags">
+          <span class="badge badge-time">8:50 – 9:00 (10s)</span>
+          <span class="badge badge-flow">Google Flow</span>
+          <span class="ref-pill">Ref: keerthi.jpeg</span>
+        </div>
+      </div>
+      <div class="vo-box">
+        <div class="vo-label">Voiceover (~23 words • 10s)</div>
+        "No torn paper coupons, no exact-change headaches, and no stuck queues. Keerthi pays in one tap and enjoys every moment of the fest."
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Google Flow Prompt (10s)</span>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <p class="prompt-text">Clean 2D anime-inspired cartoon animation, 16:9, 10 seconds, matching the character in the reference image. On a bright, joyful college fest ground at golden sunset, Keerthi (wearing her bright turquoise floral Anarkali kurta and dupatta, long wavy hair) smiles happily holding her smartphone showing a glowing green Payment Successful checkmark.</p>
+      </div>
+    </div>
+
+    <div class="scene-card" data-type="flow">
+      <div class="scene-head">
+        <h3 class="scene-title">Clip 4.2 — Santosh &amp; Aswin Stress-Free at Clean Stalls</h3>
+        <div class="scene-tags">
+          <span class="badge badge-time">9:00 – 9:10 (10s)</span>
+          <span class="badge badge-flow">Google Flow</span>
+          <span class="ref-pill">Ref: santosh.jpeg, aswin.jpeg</span>
+        </div>
+      </div>
+      <div class="vo-box">
+        <div class="vo-label">Voiceover (~22 words • 10s)</div>
+        "Santosh and Aswin focus on serving happy customers at fast, queue-free stalls—with real-time sales visibility instead of messy handwritten slips."
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Google Flow Prompt (10s)</span>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <p class="prompt-text">Clean 2D anime-inspired cartoon animation, 16:9, 10 seconds, matching both characters in the reference images. Side-by-side neat, queue-free fest stalls at sunset: Santosh (crimson-red collared sweatshirt with cream cuffs, khaki cargo pants) and Aswin (beige button-down shirt, cream trousers) smile and high-five happily beside a clean tablet showing a QR code.</p>
+      </div>
+    </div>
+
+    <div class="scene-card" data-type="flow">
+      <div class="scene-head">
+        <h3 class="scene-title">Clip 4.3 — Thanu Settles Vendors with Verified UPI Proofs</h3>
+        <div class="scene-tags">
+          <span class="badge badge-time">9:10 – 9:20 (10s)</span>
+          <span class="badge badge-flow">Google Flow</span>
+          <span class="ref-pill">Ref: thanuu.jpeg</span>
+        </div>
+      </div>
+      <div class="vo-box">
+        <div class="vo-label">Voiceover (~23 words • 10s)</div>
+        "Thanu settles every vendor in minutes with auto-aggregated totals, verified UTR numbers, and uploaded UPI screenshot proofs—eliminating late-night manual reconciliation."
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Google Flow Prompt (10s)</span>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <p class="prompt-text">Clean 2D anime-inspired cartoon animation, 16:9, 10 seconds, matching the character in the reference image. In a clean, clutter-free organizer lounge, Thanu (orange-and-gold patterned Anarkali kurta and dupatta, hair tied up, no glasses) smiles and gives a relaxed thumbs-up beside her laptop displaying green Paid settlement badges.</p>
+      </div>
+    </div>
+
+    <div class="scene-card" data-type="flow">
+      <div class="scene-head">
+        <h3 class="scene-title">Clip 4.4 — Sagarika in Total Control of a Thriving Fest</h3>
+        <div class="scene-tags">
+          <span class="badge badge-time">9:20 – 9:30 (10s)</span>
+          <span class="badge badge-flow">Google Flow</span>
+          <span class="ref-pill">Ref: sagaa.jpeg</span>
+        </div>
+      </div>
+      <div class="vo-box">
+        <div class="vo-label">Voiceover (~22 words • 10s)</div>
+        "And Sagarika runs the entire festival from onboarding to final closure with complete, real-time control on ServiceNow."
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Google Flow Prompt (10s)</span>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <p class="prompt-text">Clean 2D anime-inspired cartoon animation, 16:9, 10 seconds, matching the character in the reference image. Sagarika (dark emerald-green floral Anarkali kurta and dupatta, long side braid) smiles proudly holding a tablet showing live fest analytics, looking out over a joyful, orderly evening college festival.</p>
+      </div>
+    </div>
+
+    <div class="scene-card" data-type="flow">
+      <div class="scene-head">
+        <h3 class="scene-title">Clip 4.5 — Team Sign-Off &amp; KonnectFest End-Card</h3>
+        <div class="scene-tags">
+          <span class="badge badge-time">9:30 – 9:40 (10s)</span>
+          <span class="badge badge-flow">Google Flow</span>
+          <span class="ref-pill">Ref: All 5 Images</span>
+        </div>
+      </div>
+      <div class="vo-box">
+        <div class="vo-label">Voiceover (~23 words • 10s)</div>
+        "KonnectFest—built natively on ServiceNow for transparent, cashless, and stress-free campus events. Thank you for watching, from Team Destini!"
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Google Flow Prompt (10s)</span>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <p class="prompt-text">Clean 2D anime-inspired cartoon animation, 16:9, 10 seconds, matching all five characters in the reference images. Sagarika (dark-green Anarkali), Keerthi (turquoise Anarkali), Thanu (orange-and-gold Anarkali), Santosh (crimson-red sweatshirt and khaki cargos), and Aswin (beige shirt and cream trousers) stand together waving and smiling on the glowing campus fest stage as the camera pulls back cleanly.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    KonnectFest • SNU HackNow India Video Production Guide • Share this HTML file directly with your team.
+  </footer>
+
+  <script>
+    function copyPrompt(btn) {
+      var text = btn.closest('.prompt-box').querySelector('.prompt-text').innerText;
+      navigator.clipboard.writeText(text).then(function() {
+        var old = btn.innerText;
+        btn.innerText = 'Copied!';
+        setTimeout(function() { btn.innerText = old; }, 1500);
+      });
+    }
+    function filterCards(mode, btn) {
+      document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelectorAll('.scene-card').forEach(function(card) {
+        if (mode === 'all') card.classList.remove('hidden');
+        else if (card.getAttribute('data-type') === mode) card.classList.remove('hidden');
+        else card.classList.add('hidden');
+      });
+      document.querySelectorAll('.act-header').forEach(function(h) {
+        if (mode === 'flow' && h.getAttribute('data-act') === '3') h.classList.add('hidden');
+        else if (mode === 'demo' && (h.getAttribute('data-act') === '1' || h.getAttribute('data-act') === '4')) h.classList.add('hidden');
+        else h.classList.remove('hidden');
+      });
+    }
+  </script>
+</body>
+</html>

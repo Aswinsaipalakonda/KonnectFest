@@ -53,13 +53,22 @@ export const aclParticipantRead = Acl({
     description: 'Allow staff, vendors, and participants to view participant profiles',
 })
 
+export const aclParticipantCreate = Acl({
+    $id: Now.ID['acl_participant_create'],
+    type: 'record',
+    table: 'x_2327324_konnect_participant',
+    operation: 'create',
+    roles: [roleOrganizerAdmin],
+    description: 'Allow Organizer Admin to add new participants',
+})
+
 export const aclParticipantWrite = Acl({
     $id: Now.ID['acl_participant_write'],
     type: 'record',
     table: 'x_2327324_konnect_participant',
     operation: 'write',
-    roles: ['admin'],
-    description: 'Participant records are read-only for Organizer and Financer; only system/server logic updates status',
+    roles: ['admin', roleOrganizerAdmin],
+    description: 'Allow Organizer Admin and Admin to create/update participant profiles',
 })
 
 // 3. REGISTRATION ACLS

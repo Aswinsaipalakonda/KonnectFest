@@ -5,6 +5,8 @@ import {
     onPaymentStatusVerified,
     guardPurchaseTxState,
     guardDuplicateUtr,
+    syncSettlementVendorUpi,
+    propagateVendorUpiToSettlements,
 } from '../server/businessRules'
 
 /**
@@ -95,4 +97,34 @@ export const brPaymentDuplicateUtr = BusinessRule({
     order: 50,
     active: true,
     description: 'Prevents reusing an already-verified 12-digit UTR reference',
+})
+
+/**
+ * 7. Auto-sync Vendor UPI ID onto Settlement
+ */
+export const brSettlementSyncVendorUpi = BusinessRule({
+    $id: Now.ID['br_settlement_sync_vendor_upi'],
+    name: 'KonnectFest_Settlement_SyncVendorUpi',
+    table: 'x_2327324_konnect_settlement',
+    when: 'before',
+    action: ['insert', 'update'],
+    script: syncSettlementVendorUpi,
+    order: 20,
+    active: true,
+    description: 'Auto-populates payout_upi_id from vendor.upi_id on settlement insert/update',
+})
+
+/**
+ * 8. Propagate Vendor UPI ID Updates to Unsettled Settlements
+ */
+export const brVendorPropagateUpi = BusinessRule({
+    $id: Now.ID['br_vendor_propagate_upi'],
+    name: 'KonnectFest_Vendor_PropagateUpi',
+    table: 'x_2327324_konnect_vendor',
+    when: 'after',
+    action: ['update'],
+    script: propagateVendorUpiToSettlements,
+    order: 30,
+    active: true,
+    description: 'Updates payout_upi_id on pending settlements when vendor.upi_id changes',
 })

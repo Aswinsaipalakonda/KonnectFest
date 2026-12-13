@@ -475,8 +475,11 @@ const HOME_SERVER = `
   data.eventEnded = false;
   if (eventId) {
     var evGr = new GlideRecord('x_2327324_konnect_event');
-    if (evGr.get(eventId) && evGr.getValue('state') === 'completed') {
-      data.eventEnded = true;
+    if (evGr.get(eventId)) {
+      var evSt = (evGr.getValue('state') || '').toLowerCase();
+      if (evSt === 'completed' || evSt === 'closed') {
+        data.eventEnded = true;
+      }
     }
   }
 
@@ -1195,8 +1198,11 @@ const PROFILE_SERVER = `
   data.eventEnded = false;
   if (eventId) {
     var evGr = new GlideRecord('x_2327324_konnect_event');
-    if (evGr.get(eventId) && evGr.getValue('state') === 'completed') {
-      data.eventEnded = true;
+    if (evGr.get(eventId)) {
+      var evSt = (evGr.getValue('state') || '').toLowerCase();
+      if (evSt === 'completed' || evSt === 'closed') {
+        data.eventEnded = true;
+      }
     }
   }
     var wGr = new GlideRecord('x_2327324_konnect_wallet');
@@ -1364,8 +1370,11 @@ async function main() {
     var evId = pGr.getValue('event');
     if (evId) {
       var evGr = new GlideRecord('x_2327324_konnect_event');
-      if (evGr.get(evId) && evGr.getValue('state') === 'completed') {
-        data.eventEnded = true;
+      if (evGr.get(evId)) {
+        var evSt = (evGr.getValue('state') || '').toLowerCase();
+        if (evSt === 'completed' || evSt === 'closed') {
+          data.eventEnded = true;
+        }
       }
     }
   }

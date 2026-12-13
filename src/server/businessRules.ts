@@ -178,3 +178,37 @@ export function guardDuplicateUtr(current: GlideRecord) {
         current.setAbortAction(true)
     }
 }
+
+/**
+ * Auto-populates payout_upi_id on x_2327324_konnect_settlement from vendor.upi_id.
+ */
+export function syncSettlementVendorUpi(current: GlideRecord) {
+    const vendorId = current.getValue('vendor')
+    if (!vendorId) return
+    const currentUpi = (current.getValue('payout_upi_id') || '').trim()
+    if (!currentUpi || current.vendor.changes()) {
+        const vGr = new GlideRecord('x_2327324_konnect_vendor')
+        if (vGr.get(vendorId)) {
+            const upi = (vGr.getValue('upi_id') || '').trim()
+            if (upi) current.setValue('payout_upi_id', upi)
+        }
+    }
+}
+
+/**
+ * Propagates vendor.upi_id updates to unsettled settlement records.
+ */
+export function propagateVendorUpiToSettlements(current: GlideRecord) {
+    const upi = (current.getValue('upi_id') || '').trim()
+    if (!upi) return
+    const setGr = new GlideRecord('x_2327324_konnect_settlement')
+    setGr.addQuery('vendor', current.getUniqueValue())
+    setGr.addQuery('status', 'IN', 'draft,reviewed,approved')
+    setGr.query()
+    while (setGr.next()) {
+        if ((setGr.getValue('payout_upi_id') || '').trim() !== upi) {
+            setGr.setValue('payout_upi_id', upi)
+            setGr.update()
+        }
+    }
+}

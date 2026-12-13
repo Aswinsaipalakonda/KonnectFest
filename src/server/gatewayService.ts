@@ -153,6 +153,10 @@ export function handleGatewayCreateOrder(request: any, response: any) {
         if (eventId) {
             const evGr = new GlideRecord('x_2327324_konnect_event')
             if (evGr.get(eventId)) {
+                const evState = (evGr.getValue('state') || '').toLowerCase()
+                if (evState === 'completed' || evState === 'closed') {
+                    return sendJson(response, 403, { success: false, message: 'This event has ended/closed. Wallet top-ups are no longer available.' })
+                }
                 eventUpiId = (evGr.getValue('upi_id') || eventUpiId).trim()
                 eventPayeeName = (evGr.getValue('upi_payee_name') || eventPayeeName).trim()
             }
@@ -227,8 +231,8 @@ export function handleGatewayVerifyCheckout(request: any, response: any) {
         if (!orderId || !paymentId) {
             return sendJson(response, 400, { success: false, message: 'orderId and paymentId are required.' })
         }
-        if (!/^[A-Za-z0-9]{10,30}$/.test(utrRef) || /^(.)\1+$/.test(utrRef) || utrRef === '123456789012') {
-            return sendJson(response, 400, { success: false, message: 'Invalid UTR reference. Enter a valid 10-22 character bank UTR.' })
+        if (!/^\d{12}$/.test(utrRef) || /^(.)\1+$/.test(utrRef) || utrRef === '123456789012') {
+            return sendJson(response, 400, { success: false, message: 'Invalid UTR reference. Please enter an exact 12-digit numeric UTR.' })
         }
         const dupGr = new GlideRecord('x_2327324_konnect_payment')
         dupGr.addQuery('utr_reference', utrRef)
@@ -253,6 +257,17 @@ export function handleGatewayVerifyCheckout(request: any, response: any) {
         payGr.query()
         if (!payGr.next()) {
             return sendJson(response, 404, { success: false, message: 'Payment record not found for order: ' + orderId })
+        }
+
+        const payEventId = payGr.getValue('event')
+        if (payEventId) {
+            const evCheck = new GlideRecord('x_2327324_konnect_event')
+            if (evCheck.get(payEventId)) {
+                const evState = (evCheck.getValue('state') || '').toLowerCase()
+                if (evState === 'completed' || evState === 'closed') {
+                    return sendJson(response, 403, { success: false, message: 'This event has ended/closed. Wallet top-ups are no longer available.' })
+                }
+            }
         }
 
         if (payerUpi) payGr.setValue('payer_upi_id', payerUpi)

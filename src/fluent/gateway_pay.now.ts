@@ -33,6 +33,26 @@ const GATEWAY_PAY_HTML = `<?xml version="1.0" encoding="utf-8" ?>
       .msg { font-size: 13px; margin-top: 10px; padding: 10px 12px; border-radius: 10px; display: none; }
       .msg.err { display: block; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
       .msg.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+      .result-box { display: none; text-align: center; padding: 10px 4px 4px; }
+      .result-icon { width: 58px; height: 58px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; margin-bottom: 10px; }
+      .result-icon.ok { background: #dcfce7; color: #16a34a; }
+      .result-icon.fail { background: #fee2e2; color: #dc2626; }
+      .result-title { margin: 0 0 6px; font-size: 19px; font-weight: 800; color: #032d42; }
+      .result-sub { margin: 0 0 14px; font-size: 13.5px; color: #475569; line-height: 1.45; }
+      .result-summary { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; text-align: left; margin-bottom: 16px; }
+      .result-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #eef2f6; font-size: 13px; gap: 8px; }
+      .result-row:last-child { border-bottom: none; }
+      .result-k { color: #64748b; font-weight: 600; }
+      .result-v { color: #032d42; font-weight: 800; word-break: break-all; text-align: right; }
+      .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .result-actions .btn-primary, .result-actions .btn-sec { margin-bottom: 0; }
+      @media (max-width: 420px) {
+        html, body { padding: 4px 6px 20px; }
+        .head { padding: 14px 16px; }
+        .body { padding: 14px 16px; }
+        .chips { grid-template-columns: repeat(2, 1fr); }
+        .result-actions { grid-template-columns: 1fr; }
+      }
     </style>
   </head>
   <body>
@@ -66,12 +86,37 @@ const GATEWAY_PAY_HTML = `<?xml version="1.0" encoding="utf-8" ?>
           <label class="lbl" for="payerUpi">Your UPI ID (e.g. name@okaxis)</label>
           <input type="text" id="payerUpi" class="inp" placeholder="yourname@upi" />
           <label class="lbl" for="utrRef">12-Digit UPI UTR / Reference Number</label>
-          <input type="text" id="utrRef" class="inp" placeholder="Enter 12-digit UTR from UPI app" maxlength="30" />
+          <input type="text" id="utrRef" class="inp" inputmode="numeric" maxlength="12" placeholder="Enter exact 12-digit UTR" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,12)" />
           <button type="button" class="btn-primary" id="btnVerify" onclick="verifyUpi()">Verify &amp; Credit Coupons</button>
         </div>
 
+        <div id="stepSuccess" class="result-box">
+          <div class="result-icon ok">&#10003;</div>
+          <h2 class="result-title">Top-Up Successful!</h2>
+          <p class="result-sub">Your digital coupons have been credited to your KonnectFest wallet.</p>
+          <div class="result-summary">
+            <div class="result-row"><span class="result-k">Amount Credited</span><span class="result-v" id="okAmount">₹0</span></div>
+            <div class="result-row"><span class="result-k">UTR Reference</span><span class="result-v" id="okUtr">-</span></div>
+            <div class="result-row"><span class="result-k">New Balance</span><span class="result-v" id="okBalance">-</span></div>
+          </div>
+          <div class="result-actions">
+            <button type="button" class="btn-sec" onclick="resetTopUp()">Top Up Again</button>
+            <button type="button" class="btn-primary" onclick="goBack()">Go to Home</button>
+          </div>
+        </div>
+
+        <div id="stepFailure" class="result-box">
+          <div class="result-icon fail">&#10007;</div>
+          <h2 class="result-title">Top-Up Failed</h2>
+          <p class="result-sub" id="failReason">Payment verification could not be completed.</p>
+          <div class="result-actions">
+            <button type="button" class="btn-primary" onclick="retryUpi()">Try Again</button>
+            <button type="button" class="btn-sec" onclick="goBack()">Go to Home</button>
+          </div>
+        </div>
+
         <div id="statusMsg" class="msg"></div>
-        <button type="button" class="btn-sec" style="margin-top:10px;" onclick="goBack()">Back to Participant Portal</button>
+        <button type="button" id="btnBackBottom" class="btn-sec" style="margin-top:10px;" onclick="goBack()">Back to Participant Portal</button>
       </div>
     </div>
     <script>
@@ -170,6 +215,44 @@ const GATEWAY_PAY_HTML = `<?xml version="1.0" encoding="utf-8" ?>
             btn.textContent = 'Proceed to Pay via UPI';
           });
       }
+      function resetTopUp() {
+        clearMsg();
+        currentOrder = null;
+        document.getElementById('payerUpi').value = '';
+        document.getElementById('utrRef').value = '';
+        document.getElementById('stepSuccess').style.display = 'none';
+        document.getElementById('stepFailure').style.display = 'none';
+        document.getElementById('stepUpi').style.display = 'none';
+        document.getElementById('stepAmount').style.display = 'block';
+        document.getElementById('btnBackBottom').style.display = 'block';
+        setTimeout(syncFrameHeight, 50);
+      }
+      function retryUpi() {
+        clearMsg();
+        document.getElementById('stepFailure').style.display = 'none';
+        document.getElementById('stepUpi').style.display = 'block';
+        document.getElementById('btnBackBottom').style.display = 'block';
+        setTimeout(syncFrameHeight, 50);
+      }
+      function showResult(isOk, reason, newBal) {
+        clearMsg();
+        document.getElementById('stepAmount').style.display = 'none';
+        document.getElementById('stepUpi').style.display = 'none';
+        document.getElementById('btnBackBottom').style.display = 'none';
+        if (isOk) {
+          document.getElementById('okAmount').textContent = '₹' + (currentOrder ? currentOrder.amount : '0');
+          document.getElementById('okUtr').textContent = (document.getElementById('utrRef').value || '').trim();
+          document.getElementById('okBalance').textContent = (typeof newBal === 'number') ? ('₹' + newBal.toFixed(2)) : 'Updated';
+          document.getElementById('stepSuccess').style.display = 'block';
+          document.getElementById('stepFailure').style.display = 'none';
+        } else {
+          document.getElementById('failReason').textContent = reason || 'Payment verification failed. Please check your UTR and try again.';
+          document.getElementById('stepFailure').style.display = 'block';
+          document.getElementById('stepSuccess').style.display = 'none';
+        }
+        setTimeout(syncFrameHeight, 50);
+        setTimeout(syncFrameHeight, 200);
+      }
       function verifyUpi() {
         clearMsg();
         if (!currentOrder) return;
@@ -178,8 +261,8 @@ const GATEWAY_PAY_HTML = `<?xml version="1.0" encoding="utf-8" ?>
         if (!upi || upi.indexOf('@') === -1) {
           return showMsg('Please enter a valid UPI ID (e.g. name@okaxis).', false);
         }
-        if (!utr || Math.max(8, utr.length) !== utr.length) {
-          return showMsg('Please enter a valid UPI UTR / Reference number.', false);
+        if (!/^\d{12}$/.test(utr)) {
+          return showMsg('Please enter an exact 12-digit numeric UPI UTR / Reference number.', false);
         }
         var btn = document.getElementById('btnVerify');
         btn.disabled = true;
@@ -199,13 +282,12 @@ const GATEWAY_PAY_HTML = `<?xml version="1.0" encoding="utf-8" ?>
           .then(function(res) {
             var d = res.result || res;
             if (!d.success) {
-              showMsg(d.message || 'Payment verification failed.', false);
+              showResult(false, d.message || 'Payment verification failed.');
               return;
             }
-            showMsg('Wallet credited with ₹' + currentOrder.amount + '! Returning to Portal...', true);
-            setTimeout(goBack, 1400);
+            showResult(true, '', d.newBalance);
           })
-          .catch(function() { showMsg('Network error verifying payment.', false); })
+          .catch(function() { showResult(false, 'Network error verifying payment. Please try again.'); })
           .finally(function() {
             btn.disabled = false;
             btn.textContent = 'Verify & Credit Coupons';

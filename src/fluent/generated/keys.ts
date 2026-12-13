@@ -74,6 +74,10 @@ declare global {
                         table: 'sys_security_acl'
                         id: '348761b4b2344036b88f32f4651097cc'
                     }
+                    acl_participant_create: {
+                        table: 'sys_security_acl'
+                        id: '3f2b4975b8f6402f8b77412405f576f9'
+                    }
                     acl_participant_read: {
                         table: 'sys_security_acl'
                         id: '149d8cf14f414b929e4d48fdd22b746f'
@@ -595,6 +599,10 @@ declare global {
                         table: 'sys_script'
                         id: 'd039d7f2d2f64ee097b16e64f7a4df15'
                     }
+                    br_settlement_sync_vendor_upi: {
+                        table: 'sys_script'
+                        id: '7a29f9b82c5b412d8aefd79a402fb648'
+                    }
                     br_vendor_auto_provision: {
                         table: 'sys_script'
                         id: '8064f82d72394f47834198dfa379cec0'
@@ -622,6 +630,10 @@ declare global {
                     br_vendor_ledger_immutable: {
                         table: 'sys_script'
                         id: 'cfb90010b31346b0816fa5e87b83146b'
+                    }
+                    br_vendor_propagate_upi: {
+                        table: 'sys_script'
+                        id: '0fe725bba7be44589282dbbff2cdba2b'
                     }
                     br_wallet_balance_guard: {
                         table: 'sys_script'
@@ -7607,6 +7619,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '4cbf6942602149648bc4a18c04328aa2'
+                        key: {
+                            sys_security_acl: '3f2b4975b8f6402f8b77412405f576f9'
+                            sys_user_role: {
+                                id: 'd79e2a65d31043c0859847c2b6b91c93'
+                                key: {
+                                    name: 'x_2327324_konnect.organizer_admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '4cfa405c764a41dea7346f7f25868893'
                         deleted: true
@@ -13213,7 +13238,7 @@ declare global {
                     {
                         table: 'sys_security_acl_role'
                         id: '96f29935c33a49fa93cea880e2d7cd09'
-                        deleted: true
+                        deleted: false
                         key: {
                             sys_security_acl: '2cdd3979b8e049c9b30176130de5f0b4'
                             sys_user_role: {

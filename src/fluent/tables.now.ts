@@ -58,15 +58,15 @@ export const x_2327324_konnect_participant = Table({
     },
     schema: {
         number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true, default: 'javascript:global.getNextObjNumberPadded();' }),
-        name: StringColumn({ label: 'Full Name', maxLength: 100, mandatory: true, readOnly: true }),
-        email: StringColumn({ label: 'Email', maxLength: 100, mandatory: true, readOnly: true }),
-        phone: StringColumn({ label: 'Phone Number', maxLength: 20, readOnly: true }),
-        college_organization: StringColumn({ label: 'College / Organization', maxLength: 150, readOnly: true }),
-        participant_id_code: StringColumn({ label: 'Participant ID / Student Code', maxLength: 50, readOnly: true }),
+        name: StringColumn({ label: 'Full Name', maxLength: 100, mandatory: true }),
+        email: StringColumn({ label: 'Email', maxLength: 100, mandatory: true }),
+        phone: StringColumn({ label: 'Phone Number', maxLength: 20 }),
+        college_organization: StringColumn({ label: 'College / Organization', maxLength: 150 }),
+        participant_id_code: StringColumn({ label: 'Participant ID / Student Code', maxLength: 50 }),
         event: ReferenceColumn({
             label: 'Event',
             referenceTable: 'x_2327324_konnect_event',
-            mandatory: true, readOnly: true,
+            mandatory: true,
         }),
         sys_user: ReferenceColumn({
             label: 'Linked ServiceNow User',
