@@ -516,7 +516,7 @@ export const konnectfestApi = RestApi({
             method: 'POST',
             path: '/ai/now_assist_brief',
             active: true,
-            authentication: true,
+            authentication: false,
             authorization: false,
             internalRole: false,
             enforceAcl: [],
