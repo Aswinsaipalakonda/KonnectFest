@@ -75,14 +75,14 @@ export const tmParticipantImport = Record({
   evGr.query();
   if (!evGr.next()) {
     // Fallback: match by event number or whitespace/case-insensitive name (e.g. KonnectFest2026 vs KonnectFest 2026)
-    var normalizedTarget = eventName.replace(/\s+/g, '').toLowerCase();
+    var normalizedTarget = eventName.replace(/\\s+/g, '').toLowerCase();
     var evScan = new GlideRecord('x_2327324_konnect_event');
     evScan.orderByDesc('sys_created_on');
     evScan.query();
     var matchedSysId = '';
     while (evScan.next()) {
-      var evNameNorm = (evScan.getValue('name') || '').replace(/\s+/g, '').toLowerCase();
-      var evNumNorm = (evScan.getValue('number') || '').replace(/\s+/g, '').toLowerCase();
+      var evNameNorm = (evScan.getValue('name') || '').replace(/\\s+/g, '').toLowerCase();
+      var evNumNorm = (evScan.getValue('number') || '').replace(/\\s+/g, '').toLowerCase();
       if (evNameNorm === normalizedTarget || evNumNorm === normalizedTarget) {
         matchedSysId = evScan.getUniqueValue();
         break;
