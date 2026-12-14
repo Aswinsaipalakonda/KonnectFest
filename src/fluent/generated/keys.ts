@@ -1247,7 +1247,7 @@ declare global {
                     par_w_fin_6: {
                         table: 'par_dashboard_widget'
                         id: 'b034d06687c74130956ecc577e631370'
-                        deleted: true
+                        deleted: false
                     }
                     par_w_fin_7: {
                         table: 'par_dashboard_widget'
